@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Presentation - Interactive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0e27;
+            color: #f1f5f9;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.5s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+
+        h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 42px;
+            margin-bottom: 50px;
+            color: #06b6d4;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 28px;
+            color: #f1f5f9;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #94a3b8;
+        }
+
+        /* Chat Interface Styles */
+        .chat-container {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-height: 600px;
+            border: 2px solid #334155;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: scroll;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Custom scrollbar */
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #0f172a;
+            border-radius: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        .chat-bubble {
+            padding: 16px 20px;
+            border-radius: 12px;
+            max-width: 80%;
+            animation: slideInMessage 0.3s ease;
+        }
+
+        @keyframes slideInMessage {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-bubble.user {
+            background: #7c3aed;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .chat-bubble.assistant {
+            background: #334155;
+            align-self: flex-start;
+        }
+
+        .chat-bubble.success {
+            background: #10b981;
+            align-self: flex-start;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+            padding: 20px;
+            border-top: 2px solid #334155;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #f1f5f9;
+            font-size: 16px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #06b6d4;
+        }
+
+        .send-btn {
+            background: #06b6d4;
+            border: none;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .send-btn:hover {
+            background: #0891b2;
+            transform: scale(1.05);
+        }
+
+        .helper-buttons {
+            padding: 0 20px 20px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .helper-btn {
+            background: #f59e0b;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .helper-btn:hover {
+            background: #d97706;
+            transform: scale(1.05);
+        }
+
+        .info-box {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 16px;
+            border-left: 4px solid #06b6d4;
+        }
+
+        .info-box ul {
+            list-style: none;
+        }
+
+        .info-box li {
+            padding: 8px 0;
+        }
+
+        .demo-instruction {
+            margin-top: 30px;
+            padding: 20px;
+            background: #0f172a;
+            border-radius: 8px;
+            border: 2px dashed #06b6d4;
+            font-size: 18px;
+            color: #06b6d4;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Flow Diagram for Tool Calling */
+        .dual-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1400px;
+            height: 70%;
+        }
+
+        .flow-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 30px;
+            background: #1e293b;
+            border-radius: 16px;
+            overflow-y: auto;
+        }
+
+        .flow-step {
+            background: #0f172a;
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 4px solid #334155;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s ease;
+        }
+
+        .flow-step.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .flow-step.active {
+            border-left-color: #06b6d4;
+            background: #1e3a5f;
+        }
+
+        .flow-step.completed {
+            border-left-color: #10b981;
+            opacity: 0.7;
+        }
+
+        .step-label {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .step-content {
+            font-size: 16px;
+            color: #f1f5f9;
+        }
+
+        .code-block {
+            background: #0a0e27;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin-top: 12px;
+            overflow-x: auto;
+            border: 1px solid #334155;
+        }
+
+        .json-key {
+            color: #06b6d4;
+        }
+
+        .json-string {
+            color: #10b981;
+        }
+
+        .json-number {
+            color: #f59e0b;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #06b6d4, #7c3aed);
+            border: none;
+            color: white;
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: transform 0.2s;
+            align-self: center;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Navigation Controls */
+        .controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: #334155;
+            border: none;
+            color: #f1f5f9;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: #06b6d4;
+            transform: scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-indicator {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #334155;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #06b6d4;
+            transform: scale(1.3);
+        }
+
+        .typing-indicator {
+            display: inline-flex;
+            gap: 4px;
+            padding: 8px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #94a3b8;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, #1e3a5f, #2d1b4e);
+            padding: 24px;
+            border-radius: 12px;
+            border: 2px solid #06b6d4;
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .highlight {
+            color: #06b6d4;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide-0">
+            <h1>MCP</h1>
+            <p class="subtitle">The Evolution of AI Context</p>
+        </div>
+
+        <!-- Slide 2: Just Chat - Interactive Demo -->
+        <div class="slide" id="slide-1">
+            <h2>In the Beginning... Just Chat</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; max-width: 1400px; height: 70%;">
+                <!-- Left: Progressive Explanations -->
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <div class="info-box">
+                        <!-- Explanation 1 -->
+                        <div class="explanation-step" id="explanation-0">
+                            <h3>🔒 LLM is Isolated</h3>
+                            <p style="font-size: 18px; line-height: 1.6; margin-top: 20px;">
+                                The LLM exists in a bubble. It can only:
+                            </p>
+                            <ul style="margin-top: 20px; font-size: 18px; line-height: 2;">
+                                <li>✅ Read the current conversation</li>
+                                <li>✅ Use its training data</li>
+                                <li>✅ Respond with text</li>
+                            </ul>
+                            <p style="font-size: 18px; line-height: 1.6; margin-top: 20px; color: #94a3b8;">
+                                Watch the chat on the right handle general questions...
+                            </p>
+                        </div>
+
+                        <!-- Explanation 2 -->
+                        <div class="explanation-step" id="explanation-1" style="display: none;">
+                            <h3>❌ No External Access</h3>
+                            <p style="font-size: 18px; line-height: 1.6; margin-top: 20px;">
+                                The LLM <strong>cannot</strong> access:
+                            </p>
+                            <ul style="margin-top: 20px; font-size: 18px; line-height: 2;">
+                                <li>❌ Your calendar</li>
+                                <li>❌ Your files or databases</li>
+                                <li>❌ External APIs</li>
+                                <li>❌ Real-time information</li>
+                            </ul>
+                            <p style="font-size: 18px; line-height: 1.6; margin-top: 20px; color: #94a3b8;">
+                                Let's test this limitation...
+                            </p>
+                        </div>
+
+                        <!-- Explanation 3 -->
+                        <div class="explanation-step" id="explanation-2" style="display: none;">
+                            <h3>💔 The Problem</h3>
+                            <p style="font-size: 18px; line-height: 1.6; margin-top: 20px;">
+                                The LLM breaks when asked about personal data.
+                            </p>
+                            <p style="font-size: 18px; line-height: 1.6; margin-top: 20px;">
+                                <strong>Workaround?</strong> Copy-paste the data into the conversation.
+                            </p>
+                            <p style="font-size: 18px; line-height: 1.6; margin-top: 20px; color: #94a3b8;">
+                                But this doesn't scale...
+                            </p>
+                        </div>
+
+                        <!-- Explanation 4 -->
+                        <div class="explanation-step" id="explanation-3" style="display: none;">
+                            <h3>💡 The Insight</h3>
+                            <div style="background: linear-gradient(135deg, #1e3a5f, #2d1b4e); padding: 24px; border-radius: 12px; border: 2px solid #06b6d4; margin-top: 20px;">
+                                <p style="font-size: 20px; line-height: 1.6;">
+                                    This is exactly how <span class="highlight">APIs</span> work!
+                                </p>
+                                <p style="font-size: 18px; line-height: 1.6; margin-top: 16px; color: #94a3b8;">
+                                    Applications need a standardized way to connect to external systems.
+                                </p>
+                                <p style="font-size: 18px; line-height: 1.6; margin-top: 16px;">
+                                    <strong>We need to give LLMs the ability to "call APIs"...</strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Control Buttons -->
+                        <div style="margin-top: 30px; display: flex; gap: 16px; justify-content: center;">
+                            <button class="action-btn" id="nextExplanationBtn" onclick="nextExplanation()">
+                                Next →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Auto-playing Chat with Scroll -->
+                <div style="display: flex; flex-direction: column; height: 100%;">
+                    <h3 style="text-align: center; margin-bottom: 20px;">Chat Interface</h3>
+                    <div class="chat-container" style="flex: 1; min-height: 0;">
+                        <div class="chat-messages" id="chatMessages1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Tool Calling Concept with Sequence Diagram -->
+        <div class="slide" id="slide-2">
+            <h2>Tool Calling: Bridging the Gap</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 30px; width: 100%; max-width: 1600px; height: 70%;">
+                <!-- Left: Key Terms -->
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="info-box" style="padding: 25px; height: fit-content;">
+                        <h3 style="margin-bottom: 16px; font-size: 22px;">🔧 Key Terms</h3>
+                        <div style="font-size: 16px; line-height: 2.2;">
+                            <p><span class="highlight">Client:</span><br/>Your application<br/><span style="font-size: 13px; color: #64748b;">(ChatGPT, Claude Desktop)</span></p>
+                            <p style="margin-top: 16px;"><span class="highlight">LLM Server:</span><br/>The AI model<br/><span style="font-size: 13px; color: #64748b;">(GPT-4, Claude)</span></p>
+                            <p style="margin-top: 16px;"><span class="highlight">Tool:</span><br/>A function Client executes</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="padding: 25px; flex: 1;">
+                        <h3 style="margin-bottom: 16px; font-size: 20px;">💡 How It Works</h3>
+                        <p style="font-size: 15px; line-height: 1.8; color: #cbd5e1;">
+                            Client sends LLM a list of available functions. LLM decides which to call. Client executes and returns results.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Center: Animated Sequence Diagram -->
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <svg id="sequenceDiagram" width="600" height="520" style="background: #1e293b; border-radius: 16px; border: 2px solid #334155;">
+                        <!-- Actors -->
+                        <g id="actors">
+                            <!-- User -->
+                            <rect x="20" y="15" width="70" height="45" rx="6" fill="#7c3aed" stroke="#a855f7" stroke-width="2"/>
+                            <text x="55" y="42" font-size="14" fill="#f1f5f9" text-anchor="middle" font-weight="600">User</text>
+
+                            <!-- Client -->
+                            <rect x="160" y="15" width="80" height="45" rx="6" fill="#0891b2" stroke="#06b6d4" stroke-width="2"/>
+                            <text x="200" y="38" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="600">Client</text>
+                            <text x="200" y="52" font-size="10" fill="#94a3b8" text-anchor="middle">(Your App)</text>
+
+                            <!-- LLM Server -->
+                            <rect x="330" y="15" width="80" height="45" rx="6" fill="#d97706" stroke="#f59e0b" stroke-width="2"/>
+                            <text x="370" y="38" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="600">LLM</text>
+                            <text x="370" y="52" font-size="10" fill="#94a3b8" text-anchor="middle">(Server)</text>
+
+                            <!-- External API -->
+                            <rect x="490" y="15" width="90" height="45" rx="6" fill="#059669" stroke="#10b981" stroke-width="2"/>
+                            <text x="535" y="42" font-size="12" fill="#f1f5f9" text-anchor="middle" font-weight="600">Calendar API</text>
+                        </g>
+
+                        <!-- Lifelines -->
+                        <line x1="55" y1="60" x2="55" y2="490" stroke="#475569" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="200" y1="60" x2="200" y2="490" stroke="#475569" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="370" y1="60" x2="370" y2="490" stroke="#475569" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="535" y1="60" x2="535" y2="490" stroke="#475569" stroke-width="2" stroke-dasharray="5,5"/>
+
+                        <!-- Messages (will be animated and clickable) -->
+                        <g id="messages">
+                            <!-- 1. User -> Client -->
+                            <g id="msg1" opacity="0" style="cursor: pointer;" onclick="showPayload(1)">
+                                <line x1="55" y1="100" x2="200" y2="100" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowhead)"/>
+                                <text x="127" y="92" font-size="11" fill="#f1f5f9" text-anchor="middle">User question</text>
+                            </g>
+
+                            <!-- 2. Client -> LLM (with tools) -->
+                            <g id="msg2" opacity="0" style="cursor: pointer;" onclick="showPayload(2)">
+                                <line x1="200" y1="155" x2="370" y2="155" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowhead)"/>
+                                <text x="285" y="147" font-size="11" fill="#f1f5f9" text-anchor="middle">Request + Tools</text>
+                            </g>
+
+                            <!-- 3. LLM -> Client (tool call request) -->
+                            <g id="msg3" opacity="0" style="cursor: pointer;" onclick="showPayload(3)">
+                                <line x1="370" y1="215" x2="200" y2="215" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowhead)"/>
+                                <text x="285" y="207" font-size="11" fill="#f1f5f9" text-anchor="middle">Tool Call</text>
+                            </g>
+
+                            <!-- 4. Client -> External API -->
+                            <g id="msg4" opacity="0" style="cursor: pointer;" onclick="showPayload(4)">
+                                <line x1="200" y1="275" x2="535" y2="275" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowhead)"/>
+                                <text x="367" y="267" font-size="11" fill="#f1f5f9" text-anchor="middle">Fetch Data</text>
+                            </g>
+
+                            <!-- 5. External API -> Client (data) -->
+                            <g id="msg5" opacity="0" style="cursor: pointer;" onclick="showPayload(5)">
+                                <line x1="535" y1="325" x2="200" y2="325" stroke="#10b981" stroke-width="3" marker-end="url(#arrowhead)"/>
+                                <text x="367" y="317" font-size="11" fill="#f1f5f9" text-anchor="middle">Return Data</text>
+                            </g>
+
+                            <!-- 6. Client -> LLM (results) -->
+                            <g id="msg6" opacity="0" style="cursor: pointer;" onclick="showPayload(6)">
+                                <line x1="200" y1="385" x2="370" y2="385" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowhead)"/>
+                                <text x="285" y="377" font-size="11" fill="#f1f5f9" text-anchor="middle">Tool Results</text>
+                            </g>
+
+                            <!-- 7. LLM -> User (response) -->
+                            <g id="msg7" opacity="0" style="cursor: pointer;" onclick="showPayload(7)">
+                                <line x1="370" y1="445" x2="55" y2="445" stroke="#10b981" stroke-width="3" marker-end="url(#arrowhead)"/>
+                                <text x="212" y="437" font-size="11" fill="#f1f5f9" text-anchor="middle">Response</text>
+                            </g>
+                        </g>
+
+                        <!-- Arrow marker definition -->
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#f1f5f9"/>
+                            </marker>
+                        </defs>
+                    </svg>
+
+                    <!-- Play button -->
+                    <button class="action-btn" id="playSequenceBtn" onclick="playSequenceDiagram()" style="margin-top: 15px; padding: 12px 30px; font-size: 16px;">
+                        ▶ Play Sequence
+                    </button>
+                </div>
+
+                <!-- Right: Payload Display (Always Visible) -->
+                <div class="info-box" style="padding: 25px; display: flex; flex-direction: column; height: 100%; overflow: hidden;">
+                    <h3 style="margin-bottom: 16px; font-size: 20px; flex-shrink: 0;">📦 Payload</h3>
+                    <div id="payloadDisplay" style="flex: 1; overflow-y: auto; background: #0a0e27; padding: 16px; border-radius: 8px; border: 1px solid #334155;">
+                        <pre id="payloadContent" style="font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.6; color: #10b981; white-space: pre-wrap; word-wrap: break-word; margin: 0;">Click on any arrow to see its payload...</pre>
+                    </div>
+                    <p style="margin-top: 12px; font-size: 13px; color: #64748b; text-align: center; flex-shrink: 0;">
+                        💡 Click arrows to inspect data
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Tool Calling Demo - Dual Panel Animation -->
+        <div class="slide" id="slide-3">
+            <h2>Tool Calling: The First Breakthrough</h2>
+            <div class="dual-panel">
+                <!-- Left: Architecture Flow -->
+                <div class="flow-panel">
+                    <h3 style="text-align: center; margin-bottom: 20px;">How It Works</h3>
+                    <div class="flow-step" id="step-0">
+                        <div class="step-label">1. USER REQUEST</div>
+                        <div class="step-content">
+                            User: "What's on my calendar today?"
+                        </div>
+                    </div>
+                    <div class="flow-step" id="step-1">
+                        <div class="step-label">2. CLIENT → LLM</div>
+                        <div class="step-content">
+                            Client sends request to LLM with available tools
+                        </div>
+                        <div class="code-block">
+<span class="json-key">"tools"</span>: [
+  {
+    <span class="json-key">"name"</span>: <span class="json-string">"get_calendar"</span>,
+    <span class="json-key">"description"</span>: <span class="json-string">"Get calendar events"</span>
+  }
+]</div>
+                    </div>
+                    <div class="flow-step" id="step-2">
+                        <div class="step-label">3. LLM DECIDES</div>
+                        <div class="step-content">
+                            LLM realizes it needs to call a tool
+                        </div>
+                    </div>
+                    <div class="flow-step" id="step-3">
+                        <div class="step-label">4. LLM → CLIENT (TOOL CALL)</div>
+                        <div class="step-content">
+                            LLM responds with tool call request
+                        </div>
+                        <div class="code-block">
+{
+  <span class="json-key">"tool"</span>: <span class="json-string">"get_calendar"</span>,
+  <span class="json-key">"parameters"</span>: {
+    <span class="json-key">"date"</span>: <span class="json-string">"2025-11-10"</span>
+  }
+}</div>
+                    </div>
+                    <div class="flow-step" id="step-4">
+                        <div class="step-label">5. CLIENT EXECUTES</div>
+                        <div class="step-content">
+                            Client runs the tool and gets data
+                        </div>
+                        <div class="code-block">
+{
+  <span class="json-key">"events"</span>: [
+    <span class="json-string">"9am: Team Standup"</span>,
+    <span class="json-string">"2pm: Design Review"</span>
+  ]
+}</div>
+                    </div>
+                    <div class="flow-step" id="step-5">
+                        <div class="step-label">6. CLIENT → LLM (RESULTS)</div>
+                        <div class="step-content">
+                            Client sends tool results back to LLM
+                        </div>
+                    </div>
+                    <div class="flow-step" id="step-6">
+                        <div class="step-label">7. LLM RESPONDS</div>
+                        <div class="step-content">
+                            LLM uses the data to form a natural response
+                        </div>
+                        <div class="code-block" style="background: #1e3a5f; border-color: #10b981;">
+<span class="json-string">"You have 2 meetings today:
+- 9am: Team Standup
+- 2pm: Design Review"</span></div>
+                    </div>
+                </div>
+
+                <!-- Right: Live Chat Simulation -->
+                <div style="display: flex; flex-direction: column;">
+                    <h3 style="text-align: center; margin-bottom: 20px;">Live Demo</h3>
+                    <div class="chat-container" style="flex: 1;">
+                        <div class="chat-messages" id="chatMessages2"></div>
+                    </div>
+                    <button class="action-btn" id="runToolDemo" onclick="runToolCallingDemo()">▶ Run Tool Calling Demo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="controls">
+            <button class="nav-btn" id="prevBtn" onclick="prevSlide()">←</button>
+            <div class="slide-indicator" id="indicator"></div>
+            <button class="nav-btn" id="nextBtn" onclick="nextSlide()">→</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 4;
+        let hasAskedCalendar = false;
+        let hasShownInsight = false;
+
+        // Slide Navigation
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlide();
+        }
+
+        // Initialize indicator dots
+        const indicator = document.getElementById('indicator');
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            if (i === 0) dot.classList.add('active');
+            dot.onclick = () => goToSlide(i);
+            indicator.appendChild(dot);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        // Helper Functions
+        function addMessage(container, text, type) {
+            console.log('Adding message:', container, type, text.substring(0, 50));
+            const messagesDiv = document.getElementById(container);
+            if (!messagesDiv) {
+                console.error('Messages div not found:', container);
+                return;
+            }
+            const bubble = document.createElement('div');
+            bubble.className = `chat-bubble ${type}`;
+            bubble.textContent = text;
+            messagesDiv.appendChild(bubble);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            console.log('Message added, scroll height:', messagesDiv.scrollHeight);
+        }
+
+        function addTypingIndicator(container) {
+            console.log('Adding typing indicator to:', container);
+            const messagesDiv = document.getElementById(container);
+            if (!messagesDiv) {
+                console.error('Messages div not found:', container);
+                return;
+            }
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble assistant';
+            bubble.innerHTML = '<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+            bubble.id = 'typing-indicator';
+            messagesDiv.appendChild(bubble);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            return bubble;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                console.log('Removing typing indicator');
+                indicator.remove();
+            }
+        }
+
+        // Slide 2: Progressive Explanation System
+        let currentExplanation = 0;
+        let hasStartedSlide2 = false;
+
+        async function nextExplanation() {
+            console.log('nextExplanation called, current:', currentExplanation);
+            const btn = document.getElementById('nextExplanationBtn');
+            
+            // Hide current explanation
+            const currentStep = document.getElementById(`explanation-${currentExplanation}`);
+            if (currentStep) {
+                currentStep.style.display = 'none';
+            }
+            
+            currentExplanation++;
+            console.log('Moving to explanation:', currentExplanation);
+            
+            // Show next explanation
+            const nextStep = document.getElementById(`explanation-${currentExplanation}`);
+            if (nextStep) {
+                nextStep.style.display = 'block';
+            }
+            
+            // Handle different stages
+            if (currentExplanation === 1) {
+                console.log('Stage 1: Preparing calendar question');
+                // Stage 2: Show limitation, prepare to ask about calendar
+                btn.textContent = '⚠️ Ask About Calendar';
+            } else if (currentExplanation === 2) {
+                console.log('Stage 2: Asking calendar question');
+                // Stage 3: Trigger calendar question
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+                await triggerCalendarQuestion();
+                btn.textContent = '📋 Paste Calendar Data';
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            } else if (currentExplanation === 3) {
+                console.log('Stage 3: Pasting calendar');
+                // Stage 4: Paste calendar and show insight
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+                await pasteCalendar();
+                btn.style.display = 'none';
+            }
+        }
+
+        async function triggerCalendarQuestion() {
+            console.log('Triggering calendar question');
+            addMessage('chatMessages1', "What's on my calendar today?", 'user');
+
+            await new Promise(resolve => setTimeout(resolve, 800));
+            const typing = addTypingIndicator('chatMessages1');
+
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            removeTypingIndicator();
+
+            addMessage('chatMessages1', "❌ I don't have access to your calendar. I can only respond based on information you provide in our conversation.", 'assistant');
+        }
+
+        async function pasteCalendar() {
+            console.log('Pasting calendar data');
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            const calendarData = `My calendar for today (Nov 10, 2025):
+- 9:00 AM: Team Standup
+- 2:00 PM: Design Review
+- 4:00 PM: 1-on-1 with Manager`;
+
+            addMessage('chatMessages1', calendarData, 'user');
+
+            await new Promise(resolve => setTimeout(resolve, 800));
+            const typing = addTypingIndicator('chatMessages1');
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            removeTypingIndicator();
+
+            addMessage('chatMessages1', "✅ Thanks! Based on your calendar, you have 3 meetings today: Team Standup at 9am, Design Review at 2pm, and a 1-on-1 with your manager at 4pm.", 'success');
+        }
+
+        // Auto-playing Chat Demo
+        let autoPlayConversation = [
+            { type: 'user', text: 'What is the capital of France?', delay: 500 },
+            { type: 'assistant', text: 'The capital of France is Paris.', delay: 1500 },
+            { type: 'user', text: 'How do I make a good pasta carbonara?', delay: 1000 },
+            { type: 'assistant', text: 'For a great carbonara: cook guanciale until crispy, mix eggs with pecorino, toss with hot pasta off heat. The key is the pasta heat cooking the eggs, not a pan!', delay: 2000 },
+            { type: 'user', text: 'What is quantum computing?', delay: 1000 },
+            { type: 'assistant', text: 'Quantum computing uses quantum mechanics principles like superposition and entanglement to process information in fundamentally different ways than classical computers, potentially solving certain problems exponentially faster.', delay: 2000 }
+        ];
+
+        let chatAutoPlayTimeout;
+        let isAutoPlayRunning = false;
+
+        async function startAutoPlayChat() {
+            if (isAutoPlayRunning) return;
+            isAutoPlayRunning = true;
+
+            const messagesDiv = document.getElementById('chatMessages1');
+            messagesDiv.innerHTML = '';
+
+            for (let i = 0; i < autoPlayConversation.length; i++) {
+                const message = autoPlayConversation[i];
+                
+                await new Promise(resolve => setTimeout(resolve, message.delay));
+                
+                if (message.type === 'assistant') {
+                    const typing = addTypingIndicator('chatMessages1');
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    removeTypingIndicator();
+                }
+                
+                addMessage('chatMessages1', message.text, message.type);
+            }
+            
+            isAutoPlayRunning = false;
+        }
+
+
+        // Trigger auto-play when slide 2 becomes active
+        const slide1Observer = new MutationObserver((mutations) => {
+            const slide1 = document.getElementById('slide-1');
+            if (slide1.classList.contains('active')) {
+                if (!hasStartedSlide2) {
+                    // Reset state
+                    currentExplanation = 0;
+                    document.getElementById('explanation-0').style.display = 'block';
+                    document.getElementById('nextExplanationBtn').textContent = 'Next →';
+                    document.getElementById('nextExplanationBtn').style.display = 'block';
+                    document.getElementById('nextExplanationBtn').disabled = false;
+                    document.getElementById('nextExplanationBtn').style.opacity = '1';
+                    
+                    // Hide other explanations
+                    for (let i = 1; i <= 3; i++) {
+                        document.getElementById(`explanation-${i}`).style.display = 'none';
+                    }
+                    
+                    hasStartedSlide2 = true;
+                    
+                    // Start auto-play chat after a brief delay
+                    if (!isAutoPlayRunning) {
+                        setTimeout(startAutoPlayChat, 800);
+                    }
+                }
+            } else {
+                hasStartedSlide2 = false;
+            }
+        });
+
+        slide1Observer.observe(document.getElementById('slide-1'), {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+
+        // Slide 3: Tool Calling Demo
+        async function runToolCallingDemo() {
+            const btn = document.getElementById('runToolDemo');
+            btn.disabled = true;
+            
+            // Clear chat
+            document.getElementById('chatMessages2').innerHTML = '';
+            
+            // Reset all steps
+            for (let i = 0; i <= 6; i++) {
+                const step = document.getElementById(`step-${i}`);
+                step.classList.remove('show', 'active', 'completed');
+            }
+
+            // Step 0: User request
+            await animateStep(0);
+            addMessage('chatMessages2', "What's on my calendar today?", 'user');
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Step 1: Client sends to LLM with tools
+            await animateStep(1);
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Step 2: LLM decides
+            await animateStep(2);
+            const typing = addTypingIndicator('chatMessages2');
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Step 3: LLM sends tool call
+            await animateStep(3);
+            removeTypingIndicator();
+            addMessage('chatMessages2', '🔧 Tool Call: get_calendar(date: "2025-11-10")', 'assistant');
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Step 4: Client executes
+            await animateStep(4);
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Step 5: Client sends results
+            await animateStep(5);
+            addMessage('chatMessages2', '📊 Tool Result: [9am: Team Standup, 2pm: Design Review]', 'assistant');
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Step 6: LLM responds
+            await animateStep(6);
+            const typing2 = addTypingIndicator('chatMessages2');
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            removeTypingIndicator();
+            addMessage('chatMessages2', 'You have 2 meetings today: Team Standup at 9am and Design Review at 2pm.', 'success');
+
+            btn.disabled = false;
+        }
+
+        async function animateStep(stepNum) {
+            // Complete previous steps
+            for (let i = 0; i < stepNum; i++) {
+                const step = document.getElementById(`step-${i}`);
+                step.classList.remove('active');
+                step.classList.add('completed', 'show');
+            }
+
+            // Activate current step
+            const currentStep = document.getElementById(`step-${stepNum}`);
+            currentStep.classList.add('show', 'active');
+            currentStep.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Slide 3: Sequence Diagram Animation
+        let isSequencePlaying = false;
+
+        // Payload data for each message
+        const payloads = {
+            1: {
+                title: "User Question",
+                content: `"What's on my calendar today?"`
+            },
+            2: {
+                title: "Client → LLM: Request with Tools",
+                content: `{
+  "messages": [
+    {
+      "role": "user",
+      "content": "What's on my calendar today?"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_calendar",
+      "description": "Retrieves calendar events for a given date",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Date in YYYY-MM-DD format"
+          }
+        }
+      }
+    }
+  ]
+}`
+            },
+            3: {
+                title: "LLM → Client: Tool Call Request",
+                content: `{
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_abc123",
+      "type": "function",
+      "function": {
+        "name": "get_calendar",
+        "arguments": "{\\"date\\": \\"2025-11-10\\"}"
+      }
+    }
+  ]
+}`
+            },
+            4: {
+                title: "Client → Calendar API",
+                content: `GET /calendar/events?date=2025-11-10
+Authorization: Bearer <token>
+Content-Type: application/json`
+            },
+            5: {
+                title: "Calendar API → Client: Data",
+                content: `{
+  "events": [
+    {
+      "time": "9:00 AM",
+      "title": "Team Standup",
+      "duration": "30 min"
+    },
+    {
+      "time": "2:00 PM",
+      "title": "Design Review",
+      "duration": "1 hour"
+    },
+    {
+      "time": "4:00 PM",
+      "title": "1-on-1 with Manager",
+      "duration": "30 min"
+    }
+  ]
+}`
+            },
+            6: {
+                title: "Client → LLM: Tool Results",
+                content: `{
+  "role": "tool",
+  "tool_call_id": "call_abc123",
+  "content": "[{\\"time\\":\\"9:00 AM\\",\\"title\\":\\"Team Standup\\"},
+             {\\"time\\":\\"2:00 PM\\",\\"title\\":\\"Design Review\\"},
+             {\\"time\\":\\"4:00 PM\\",\\"title\\":\\"1-on-1 with Manager\\"}]"
+}`
+            },
+            7: {
+                title: "LLM → User: Natural Response",
+                content: `{
+  "role": "assistant",
+  "content": "You have 3 meetings today:
+
+  • 9:00 AM - Team Standup (30 min)
+  • 2:00 PM - Design Review (1 hour)
+  • 4:00 PM - 1-on-1 with Manager (30 min)
+
+  Your afternoon looks busy with back-to-back meetings!"
+}`
+            }
+        };
+
+        function showPayload(msgNum) {
+            const payloadContent = document.getElementById('payloadContent');
+
+            if (payloads[msgNum]) {
+                payloadContent.textContent = `${payloads[msgNum].title}\n\n${payloads[msgNum].content}`;
+
+                // Highlight effect
+                const payloadDisplay = document.getElementById('payloadDisplay');
+                payloadDisplay.style.border = '2px solid #06b6d4';
+                payloadDisplay.style.transition = 'border 0.3s ease';
+                setTimeout(() => {
+                    payloadDisplay.style.border = '1px solid #334155';
+                }, 500);
+            }
+        }
+
+        async function playSequenceDiagram() {
+            if (isSequencePlaying) return;
+            isSequencePlaying = true;
+
+            const btn = document.getElementById('playSequenceBtn');
+            btn.disabled = true;
+
+            // Reset payload
+            document.getElementById('payloadContent').textContent = 'Animation starting...';
+
+            // Reset all messages
+            for (let i = 1; i <= 7; i++) {
+                const msg = document.getElementById(`msg${i}`);
+                if (msg) msg.setAttribute('opacity', '0');
+            }
+
+            // Animate each message sequentially
+            const delays = [800, 1200, 1200, 1000, 1000, 1200, 1200];
+
+            for (let i = 1; i <= 7; i++) {
+                await new Promise(resolve => setTimeout(resolve, delays[i-1]));
+                const msg = document.getElementById(`msg${i}`);
+                if (msg) {
+                    msg.setAttribute('opacity', '1');
+                    msg.style.transition = 'opacity 0.5s ease';
+
+                    // Auto-show payload
+                    showPayload(i);
+                }
+            }
+
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            btn.disabled = false;
+            btn.textContent = '🔄 Replay Sequence';
+            isSequencePlaying = false;
+        }
+
+        // Auto-play sequence diagram when slide 3 becomes active
+        let hasPlayedSequence = false;
+        const slide2Observer = new MutationObserver((mutations) => {
+            const slide2 = document.getElementById('slide-2');
+            if (slide2.classList.contains('active')) {
+                if (!hasPlayedSequence) {
+                    hasPlayedSequence = true;
+                    setTimeout(playSequenceDiagram, 1000);
+                }
+            } else {
+                hasPlayedSequence = false;
+            }
+        });
+
+        slide2Observer.observe(document.getElementById('slide-2'), {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    </script>
+</body>
+</html>
