@@ -857,6 +857,443 @@
             </div>
         </div>
 
+        <!-- Slide 6: Introducing MCP -->
+        <div class="slide" id="slide-5">
+            <h2 style="margin-bottom: 30px;">The Solution: Model Context Protocol</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 30px; width: 100%; max-width: 1600px; height: 70%;">
+
+                <!-- Left Panel: Progressive Explanation -->
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <div class="info-box">
+                        <!-- MCP Explanation 1 -->
+                        <div class="mcp-explanation-step" id="mcp-explanation-0">
+                            <h3>⚠️ The Problem</h3>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
+                                Every LLM vendor has different APIs for tool calling.
+                            </p>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
+                                Switching from OpenAI to Anthropic? <span style="color: #f59e0b; font-weight: 600;">Rewrite all integration code.</span>
+                            </p>
+                        </div>
+
+                        <!-- MCP Explanation 2 -->
+                        <div class="mcp-explanation-step" id="mcp-explanation-1" style="display: none;">
+                            <h3>💡 What is MCP?</h3>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
+                                <span class="highlight">Model Context Protocol</span> is an open-source standard for connecting AI applications to external systems.
+                            </p>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
+                                It provides a <strong>universal interface</strong> between AI apps and data sources, tools, and workflows.
+                            </p>
+                        </div>
+
+                        <!-- MCP Explanation 3 -->
+                        <div class="mcp-explanation-step" id="mcp-explanation-2" style="display: none;">
+                            <h3>🔌 The USB-C Analogy</h3>
+                            <div style="margin-top: 16px; background: linear-gradient(135deg, #1e3a5f, #2d1b4e); padding: 20px; border-radius: 10px; border: 2px solid #06b6d4;">
+                                <p style="font-size: 18px; line-height: 1.7; color: #f1f5f9;">
+                                    <span class="highlight">MCP is like USB-C for AI</span>
+                                </p>
+                                <p style="font-size: 15px; line-height: 1.7; margin-top: 12px; color: #94a3b8;">
+                                    Just as USB-C provides one standard connector for all devices, MCP provides one standard protocol for all AI applications.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- MCP Explanation 4 -->
+                        <div class="mcp-explanation-step" id="mcp-explanation-3" style="display: none;">
+                            <h3>🚀 The Impact</h3>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
+                                <span style="color: #10b981;">✓</span> <strong>Write once, use everywhere</strong><br/>
+                                Build integrations that work with any LLM
+                            </p>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 14px;">
+                                <span style="color: #10b981;">✓</span> <strong>Switch models freely</strong><br/>
+                                No code changes needed
+                            </p>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 14px;">
+                                <span style="color: #10b981;">✓</span> <strong>Rich ecosystem</strong><br/>
+                                Connect to any data source or tool
+                            </p>
+                        </div>
+
+                        <!-- Control Button -->
+                        <div style="margin-top: 30px; display: flex; gap: 16px; justify-content: center;">
+                            <button class="action-btn" id="nextMcpBtn" onclick="nextMcpExplanation()">
+                                Next →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Panel: Animated Architecture Diagram -->
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <svg id="mcpArchitecture" width="600" height="550" style="background: #1e293b; border-radius: 16px; border: 2px solid #334155;">
+                        <!-- AI Applications (Top Layer) -->
+                        <g id="ai-apps">
+                            <text x="300" y="30" font-size="14" fill="#94a3b8" text-anchor="middle" font-weight="600">AI Applications</text>
+
+                            <!-- Claude -->
+                            <rect id="app-claude" x="50" y="50" width="100" height="50" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2" opacity="0.3"/>
+                            <text x="100" y="75" font-size="13" fill="#a855f7" text-anchor="middle" font-weight="600">Claude</text>
+                            <text x="100" y="90" font-size="10" fill="#94a3b8" text-anchor="middle">Desktop</text>
+
+                            <!-- ChatGPT -->
+                            <rect id="app-chatgpt" x="180" y="50" width="100" height="50" rx="8" fill="#1e293b" stroke="#10a37f" stroke-width="2" opacity="0.3"/>
+                            <text x="230" y="75" font-size="13" fill="#10a37f" text-anchor="middle" font-weight="600">ChatGPT</text>
+                            <text x="230" y="90" font-size="10" fill="#94a3b8" text-anchor="middle">Plus</text>
+
+                            <!-- Your App -->
+                            <rect id="app-custom" x="320" y="50" width="100" height="50" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2" opacity="0.3"/>
+                            <text x="370" y="75" font-size="13" fill="#06b6d4" text-anchor="middle" font-weight="600">Your App</text>
+                            <text x="370" y="90" font-size="10" fill="#94a3b8" text-anchor="middle">Custom</text>
+
+                            <!-- More -->
+                            <rect id="app-more" x="450" y="50" width="100" height="50" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5" opacity="0.3"/>
+                            <text x="500" y="80" font-size="13" fill="#64748b" text-anchor="middle" font-weight="600">More...</text>
+                        </g>
+
+                        <!-- MCP Layer (Middle) -->
+                        <g id="mcp-layer">
+                            <rect id="mcp-box" x="50" y="180" width="500" height="80" rx="12" fill="url(#mcpGradient)" stroke="#06b6d4" stroke-width="3" opacity="0"/>
+                            <text x="300" y="215" font-size="24" fill="#f1f5f9" text-anchor="middle" font-weight="700" opacity="0" id="mcp-text">MCP</text>
+                            <text x="300" y="240" font-size="13" fill="#cbd5e1" text-anchor="middle" opacity="0" id="mcp-subtext">Universal Standard Protocol</text>
+                        </g>
+
+                        <!-- Connection Lines from Apps to MCP -->
+                        <g id="app-connections">
+                            <line id="line-app1" x1="100" y1="100" x2="100" y2="180" stroke="#a855f7" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                                <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                            </line>
+                            <line id="line-app2" x1="230" y1="100" x2="230" y2="180" stroke="#10a37f" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                                <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                            </line>
+                            <line id="line-app3" x1="370" y1="100" x2="370" y2="180" stroke="#06b6d4" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                                <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                            </line>
+                            <line id="line-app4" x1="500" y1="100" x2="500" y2="180" stroke="#64748b" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                                <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                            </line>
+                        </g>
+
+                        <!-- Resources (Bottom Layer) -->
+                        <g id="resources">
+                            <text x="300" y="310" font-size="14" fill="#94a3b8" text-anchor="middle" font-weight="600">Resources</text>
+
+                            <!-- Calendar -->
+                            <g id="resource-calendar" opacity="0.3">
+                                <rect x="40" y="330" width="90" height="60" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                                <text x="85" y="355" font-size="12" fill="#10b981" text-anchor="middle" font-weight="600">📅 Calendar</text>
+                                <text x="85" y="375" font-size="10" fill="#94a3b8" text-anchor="middle">Google Cal</text>
+                            </g>
+
+                            <!-- Files -->
+                            <g id="resource-files" opacity="0.3">
+                                <rect x="160" y="330" width="90" height="60" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+                                <text x="205" y="355" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="600">📁 Files</text>
+                                <text x="205" y="375" font-size="10" fill="#94a3b8" text-anchor="middle">Local FS</text>
+                            </g>
+
+                            <!-- Database -->
+                            <g id="resource-database" opacity="0.3">
+                                <rect x="280" y="330" width="90" height="60" rx="8" fill="#1e293b" stroke="#7c3aed" stroke-width="2"/>
+                                <text x="325" y="355" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="600">🗄️ Database</text>
+                                <text x="325" y="375" font-size="10" fill="#94a3b8" text-anchor="middle">PostgreSQL</text>
+                            </g>
+
+                            <!-- APIs -->
+                            <g id="resource-api" opacity="0.3">
+                                <rect x="400" y="330" width="90" height="60" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+                                <text x="445" y="355" font-size="12" fill="#06b6d4" text-anchor="middle" font-weight="600">🔌 APIs</text>
+                                <text x="445" y="375" font-size="10" fill="#94a3b8" text-anchor="middle">REST/GraphQL</text>
+                            </g>
+
+                            <!-- More -->
+                            <rect x="510" y="330" width="50" height="60" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5" opacity="0.3"/>
+                            <text x="535" y="365" font-size="11" fill="#64748b" text-anchor="middle" font-weight="600">...</text>
+                        </g>
+
+                        <!-- Connection Lines from MCP to Resources -->
+                        <g id="resource-connections">
+                            <line id="line-res1" x1="85" y1="260" x2="85" y2="330" stroke="#10b981" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                                <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                            </line>
+                            <line id="line-res2" x1="205" y1="260" x2="205" y2="330" stroke="#f59e0b" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                                <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                            </line>
+                            <line id="line-res3" x1="325" y1="260" x2="325" y2="330" stroke="#7c3aed" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                                <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                            </line>
+                            <line id="line-res4" x1="445" y1="260" x2="445" y2="330" stroke="#06b6d4" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                                <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                            </line>
+                        </g>
+
+                        <!-- Gradient definition -->
+                        <defs>
+                            <linearGradient id="mcpGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2d1b4e;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- Play button -->
+                    <button class="action-btn" id="playMcpBtn" onclick="playMcpAnimation()" style="margin-top: 15px; padding: 12px 30px; font-size: 16px;">
+                        ▶ Play Animation
+                    </button>
+                </div>
+
+                <!-- Right Panel: Benefits -->
+                <div class="info-box" style="padding: 25px; display: flex; flex-direction: column; justify-content: center;">
+                    <h3 style="margin-bottom: 20px; font-size: 22px; text-align: center;">What MCP Enables</h3>
+
+                    <div id="benefit-1" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
+                        <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #06b6d4;">
+                            <h4 style="font-size: 17px; color: #06b6d4; margin-bottom: 8px;">📊 Data Sources</h4>
+                            <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+                                Files, databases, APIs — all accessible through one standard interface
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="benefit-2" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
+                        <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #7c3aed;">
+                            <h4 style="font-size: 17px; color: #7c3aed; margin-bottom: 8px;">🔧 Tools</h4>
+                            <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+                                Search engines, calculators, external services — plug and play
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="benefit-3" style="opacity: 0.3; transition: opacity 0.5s;">
+                        <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #10b981;">
+                            <h4 style="font-size: 17px; color: #10b981; margin-bottom: 8px;">⚡ Workflows</h4>
+                            <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+                                Specialized prompts and automation pipelines — reusable across all LLMs
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: MCP in Action - Protex Example -->
+        <div class="slide" id="slide-6">
+            <h2 style="margin-bottom: 30px;">MCP in Action: The Protex Example</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 30px; width: 100%; max-width: 1600px; height: 70%;">
+
+                <!-- Left Panel: Progressive Explanation -->
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <div class="info-box">
+                        <!-- Protex Explanation 1 -->
+                        <div class="protex-explanation-step" id="protex-explanation-0">
+                            <h3>🔌 The Challenge</h3>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
+                                Protex has valuable functionality that developers need across different AI tools.
+                            </p>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
+                                <strong>Traditional approach:</strong> Build separate integrations for each tool.
+                            </p>
+                            <p style="font-size: 15px; line-height: 1.6; margin-top: 16px; color: #f59e0b;">
+                                ❌ VS Code plugin<br/>
+                                ❌ Cursor extension<br/>
+                                ❌ Claude Code integration<br/>
+                                ❌ Protex Intelligence connector
+                            </p>
+                        </div>
+
+                        <!-- Protex Explanation 2 -->
+                        <div class="protex-explanation-step" id="protex-explanation-1" style="display: none;">
+                            <h3>💡 The MCP Solution</h3>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
+                                Build <span class="highlight">one Protex MCP Server</span> that implements the MCP standard.
+                            </p>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
+                                Any MCP-compatible AI tool can instantly connect to it.
+                            </p>
+                            <div style="margin-top: 16px; background: linear-gradient(135deg, #1e3a5f, #2d1b4e); padding: 16px; border-radius: 10px; border: 2px solid #10b981;">
+                                <p style="font-size: 16px; color: #10b981; font-weight: 600;">
+                                    ✓ Write once, use everywhere
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Protex Explanation 3 -->
+                        <div class="protex-explanation-step" id="protex-explanation-2" style="display: none;">
+                            <h3>🚀 Universal Access</h3>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
+                                <span style="color: #10b981;">✓</span> <strong>Protex Intelligence</strong><br/>
+                                <span style="font-size: 14px; color: #94a3b8;">Native integration</span>
+                            </p>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 14px;">
+                                <span style="color: #10b981;">✓</span> <strong>VS Code Copilot</strong><br/>
+                                <span style="font-size: 14px; color: #94a3b8;">Works in your editor</span>
+                            </p>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 14px;">
+                                <span style="color: #10b981;">✓</span> <strong>Cursor IDE</strong><br/>
+                                <span style="font-size: 14px; color: #94a3b8;">Seamless integration</span>
+                            </p>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 14px;">
+                                <span style="color: #10b981;">✓</span> <strong>Claude Code</strong><br/>
+                                <span style="font-size: 14px; color: #94a3b8;">Direct access</span>
+                            </p>
+                        </div>
+
+                        <!-- Protex Explanation 4 -->
+                        <div class="protex-explanation-step" id="protex-explanation-3" style="display: none;">
+                            <h3>💼 The Impact</h3>
+                            <p style="font-size: 17px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
+                                One Protex MCP Server means:
+                            </p>
+                            <p style="font-size: 16px; line-height: 1.7; margin-top: 14px;">
+                                <span style="color: #10b981;">→</span> <strong>Less maintenance</strong><br/>
+                                <span style="font-size: 14px; color: #94a3b8;">Single codebase to update</span>
+                            </p>
+                            <p style="font-size: 16px; line-height: 1.7; margin-top: 14px;">
+                                <span style="color: #10b981;">→</span> <strong>More reach</strong><br/>
+                                <span style="font-size: 14px; color: #94a3b8;">Works with any MCP client</span>
+                            </p>
+                            <p style="font-size: 16px; line-height: 1.7; margin-top: 14px;">
+                                <span style="color: #10b981;">→</span> <strong>Future-proof</strong><br/>
+                                <span style="font-size: 14px; color: #94a3b8;">New tools work automatically</span>
+                            </p>
+                        </div>
+
+                        <!-- Control Button -->
+                        <div style="margin-top: 30px; display: flex; gap: 16px; justify-content: center;">
+                            <button class="action-btn" id="nextProtexBtn" onclick="nextProtexExplanation()">
+                                Next →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Panel: Connection Diagram -->
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <svg id="protexDiagram" width="700" height="550" style="background: #1e293b; border-radius: 16px; border: 2px solid #334155;">
+                        <!-- Protex MCP Server (Center) -->
+                        <g id="protex-server">
+                            <rect x="275" y="240" width="150" height="80" rx="12" fill="url(#protexGradient)" stroke="#10b981" stroke-width="4" opacity="0"/>
+                            <text x="350" y="270" font-size="20" fill="#f1f5f9" text-anchor="middle" font-weight="700" opacity="0" id="protex-text">Protex</text>
+                            <text x="350" y="290" font-size="16" fill="#10b981" text-anchor="middle" font-weight="600" opacity="0" id="protex-subtext">MCP Server</text>
+                            <text x="350" y="308" font-size="11" fill="#94a3b8" text-anchor="middle" opacity="0" id="protex-desc">One server, many clients</text>
+                        </g>
+
+                        <!-- AI Clients (Around the center) -->
+                        <!-- Top Left: Protex Intelligence -->
+                        <g id="client-protex-intel" opacity="0">
+                            <rect x="50" y="50" width="140" height="70" rx="10" fill="#1e293b" stroke="#7c3aed" stroke-width="3"/>
+                            <text x="120" y="75" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="600">Protex</text>
+                            <text x="120" y="95" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="600">Intelligence</text>
+                            <text x="120" y="112" font-size="10" fill="#94a3b8" text-anchor="middle">AI Assistant</text>
+                        </g>
+
+                        <!-- Top Right: VS Code Copilot -->
+                        <g id="client-vscode" opacity="0">
+                            <rect x="510" y="50" width="140" height="70" rx="10" fill="#1e293b" stroke="#0078d4" stroke-width="3"/>
+                            <text x="580" y="75" font-size="15" fill="#0078d4" text-anchor="middle" font-weight="600">VS Code</text>
+                            <text x="580" y="95" font-size="15" fill="#0078d4" text-anchor="middle" font-weight="600">Copilot</text>
+                            <text x="580" y="112" font-size="10" fill="#94a3b8" text-anchor="middle">Editor AI</text>
+                        </g>
+
+                        <!-- Bottom Left: Cursor -->
+                        <g id="client-cursor" opacity="0">
+                            <rect x="50" y="430" width="140" height="70" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/>
+                            <text x="120" y="460" font-size="15" fill="#f59e0b" text-anchor="middle" font-weight="600">Cursor</text>
+                            <text x="120" y="480" font-size="15" fill="#f59e0b" text-anchor="middle" font-weight="600">IDE</text>
+                            <text x="120" y="494" font-size="10" fill="#94a3b8" text-anchor="middle">AI-powered editor</text>
+                        </g>
+
+                        <!-- Bottom Right: Claude Code -->
+                        <g id="client-claude-code" opacity="0">
+                            <rect x="510" y="430" width="140" height="70" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="3"/>
+                            <text x="580" y="460" font-size="15" fill="#a855f7" text-anchor="middle" font-weight="600">Claude</text>
+                            <text x="580" y="480" font-size="15" fill="#a855f7" text-anchor="middle" font-weight="600">Code</text>
+                            <text x="580" y="494" font-size="10" fill="#94a3b8" text-anchor="middle">CLI Assistant</text>
+                        </g>
+
+                        <!-- Connection Lines -->
+                        <g id="protex-connections">
+                            <!-- Protex Intelligence Connection -->
+                            <line id="line-protex1" x1="190" y1="85" x2="290" y2="250" stroke="#7c3aed" stroke-width="4" opacity="0" stroke-dasharray="8,8">
+                                <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.5s" repeatCount="indefinite"/>
+                            </line>
+
+                            <!-- VS Code Connection -->
+                            <line id="line-protex2" x1="510" y1="85" x2="410" y2="250" stroke="#0078d4" stroke-width="4" opacity="0" stroke-dasharray="8,8">
+                                <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.5s" repeatCount="indefinite"/>
+                            </line>
+
+                            <!-- Cursor Connection -->
+                            <line id="line-protex3" x1="190" y1="465" x2="290" y2="310" stroke="#f59e0b" stroke-width="4" opacity="0" stroke-dasharray="8,8">
+                                <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.5s" repeatCount="indefinite"/>
+                            </line>
+
+                            <!-- Claude Code Connection -->
+                            <line id="line-protex4" x1="510" y1="465" x2="410" y2="310" stroke="#a855f7" stroke-width="4" opacity="0" stroke-dasharray="8,8">
+                                <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.5s" repeatCount="indefinite"/>
+                            </line>
+                        </g>
+
+                        <!-- Gradient definition -->
+                        <defs>
+                            <linearGradient id="protexGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#059669;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#047857;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- Play button -->
+                    <button class="action-btn" id="playProtexBtn" onclick="playProtexAnimation()" style="margin-top: 15px; padding: 12px 30px; font-size: 16px;">
+                        ▶ Show Connections
+                    </button>
+                </div>
+
+                <!-- Right Panel: Key Benefits -->
+                <div class="info-box" style="padding: 25px; display: flex; flex-direction: column; justify-content: center;">
+                    <h3 style="margin-bottom: 20px; font-size: 22px; text-align: center;">Why This Matters</h3>
+
+                    <div id="protex-benefit-1" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
+                        <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #10b981;">
+                            <h4 style="font-size: 17px; color: #10b981; margin-bottom: 8px;">📝 Write Once</h4>
+                            <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+                                Build one MCP server with all Protex functionality
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="protex-benefit-2" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
+                        <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #7c3aed;">
+                            <h4 style="font-size: 17px; color: #7c3aed; margin-bottom: 8px;">🌍 Use Everywhere</h4>
+                            <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+                                Works with any MCP-compatible AI tool automatically
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="protex-benefit-3" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
+                        <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #0078d4;">
+                            <h4 style="font-size: 17px; color: #0078d4; margin-bottom: 8px;">🔄 Always Updated</h4>
+                            <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+                                Update the server once, all clients benefit immediately
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="protex-benefit-4" style="opacity: 0.3; transition: opacity 0.5s;">
+                        <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #f59e0b;">
+                            <h4 style="font-size: 17px; color: #f59e0b; margin-bottom: 8px;">🚀 Future Ready</h4>
+                            <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+                                New MCP clients work with Protex without any changes
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Navigation Controls -->
         <div class="controls">
             <button class="nav-btn" id="prevBtn" onclick="prevSlide()">←</button>
@@ -867,7 +1304,7 @@
 
     <script>
         let currentSlide = 0;
-        const totalSlides = 5;
+        const totalSlides = 7;
         let hasAskedCalendar = false;
         let hasShownInsight = false;
 
@@ -1362,6 +1799,321 @@ Content-Type: application/json`
         });
 
         slide2Observer.observe(document.getElementById('slide-2'), {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+
+        // Slide 6: MCP Animation
+        let currentMcpExplanation = 0;
+        let isMcpAnimationPlaying = false;
+        let hasPlayedMcp = false;
+
+        async function nextMcpExplanation() {
+            const btn = document.getElementById('nextMcpBtn');
+
+            // Hide current explanation
+            const currentStep = document.getElementById(`mcp-explanation-${currentMcpExplanation}`);
+            if (currentStep) {
+                currentStep.style.display = 'none';
+            }
+
+            currentMcpExplanation++;
+
+            // Show next explanation
+            const nextStep = document.getElementById(`mcp-explanation-${currentMcpExplanation}`);
+            if (nextStep) {
+                nextStep.style.display = 'block';
+            }
+
+            // Handle final step
+            if (currentMcpExplanation >= 3) {
+                btn.style.display = 'none';
+            }
+        }
+
+        async function playMcpAnimation() {
+            if (isMcpAnimationPlaying) return;
+            isMcpAnimationPlaying = true;
+
+            const btn = document.getElementById('playMcpBtn');
+            btn.disabled = true;
+
+            // Reset all animations
+            const appConnections = ['line-app1', 'line-app2', 'line-app3', 'line-app4'];
+            const resourceConnections = ['line-res1', 'line-res2', 'line-res3', 'line-res4'];
+            const apps = ['app-claude', 'app-chatgpt', 'app-custom', 'app-more'];
+            const resources = ['resource-calendar', 'resource-files', 'resource-database', 'resource-api'];
+
+            // Reset opacities
+            appConnections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('opacity', '0');
+            });
+            resourceConnections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('opacity', '0');
+            });
+            document.getElementById('mcp-box').setAttribute('opacity', '0');
+            document.getElementById('mcp-text').setAttribute('opacity', '0');
+            document.getElementById('mcp-subtext').setAttribute('opacity', '0');
+
+            // Step 1: Highlight AI Apps (600ms)
+            await new Promise(resolve => setTimeout(resolve, 600));
+            for (let i = 0; i < apps.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, 200));
+                const app = document.getElementById(apps[i]);
+                if (app) {
+                    app.setAttribute('opacity', '1');
+                    app.style.transition = 'opacity 0.3s ease';
+                }
+            }
+
+            // Step 2: Show MCP Layer (1000ms)
+            await new Promise(resolve => setTimeout(resolve, 800));
+            document.getElementById('mcp-box').setAttribute('opacity', '1');
+            document.getElementById('mcp-box').style.transition = 'opacity 0.5s ease';
+
+            await new Promise(resolve => setTimeout(resolve, 200));
+            document.getElementById('mcp-text').setAttribute('opacity', '1');
+            document.getElementById('mcp-text').style.transition = 'opacity 0.5s ease';
+            document.getElementById('mcp-subtext').setAttribute('opacity', '1');
+            document.getElementById('mcp-subtext').style.transition = 'opacity 0.5s ease';
+
+            // Highlight benefit 1
+            document.getElementById('benefit-1').style.opacity = '1';
+
+            // Step 3: Connect Apps to MCP (800ms)
+            await new Promise(resolve => setTimeout(resolve, 800));
+            for (let i = 0; i < appConnections.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, 200));
+                const conn = document.getElementById(appConnections[i]);
+                if (conn) {
+                    conn.setAttribute('opacity', '1');
+                    conn.style.transition = 'opacity 0.3s ease';
+                }
+            }
+
+            // Step 4: Highlight Resources (600ms)
+            await new Promise(resolve => setTimeout(resolve, 600));
+            for (let i = 0; i < resources.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, 150));
+                const resource = document.getElementById(resources[i]);
+                if (resource) {
+                    resource.setAttribute('opacity', '1');
+                    resource.style.transition = 'opacity 0.3s ease';
+                }
+            }
+
+            // Highlight benefit 2
+            document.getElementById('benefit-2').style.opacity = '1';
+
+            // Step 5: Connect MCP to Resources (800ms)
+            await new Promise(resolve => setTimeout(resolve, 800));
+            for (let i = 0; i < resourceConnections.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, 200));
+                const conn = document.getElementById(resourceConnections[i]);
+                if (conn) {
+                    conn.setAttribute('opacity', '1');
+                    conn.style.transition = 'opacity 0.3s ease';
+                }
+            }
+
+            // Highlight benefit 3
+            await new Promise(resolve => setTimeout(resolve, 400));
+            document.getElementById('benefit-3').style.opacity = '1';
+
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            btn.disabled = false;
+            btn.textContent = '🔄 Replay Animation';
+            isMcpAnimationPlaying = false;
+        }
+
+        // Auto-play MCP animation when slide 6 becomes active
+        const slide5Observer = new MutationObserver((mutations) => {
+            const slide5 = document.getElementById('slide-5');
+            if (slide5.classList.contains('active')) {
+                if (!hasPlayedMcp) {
+                    hasPlayedMcp = true;
+
+                    // Reset MCP explanation state
+                    currentMcpExplanation = 0;
+                    document.getElementById('mcp-explanation-0').style.display = 'block';
+                    document.getElementById('nextMcpBtn').textContent = 'Next →';
+                    document.getElementById('nextMcpBtn').style.display = 'block';
+
+                    // Hide other explanations
+                    for (let i = 1; i <= 3; i++) {
+                        const step = document.getElementById(`mcp-explanation-${i}`);
+                        if (step) step.style.display = 'none';
+                    }
+
+                    // Reset benefits opacity
+                    document.getElementById('benefit-1').style.opacity = '0.3';
+                    document.getElementById('benefit-2').style.opacity = '0.3';
+                    document.getElementById('benefit-3').style.opacity = '0.3';
+
+                    // Auto-play animation after a delay
+                    setTimeout(playMcpAnimation, 1000);
+                }
+            } else {
+                hasPlayedMcp = false;
+            }
+        });
+
+        slide5Observer.observe(document.getElementById('slide-5'), {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+
+        // Slide 7: Protex MCP Example
+        let currentProtexExplanation = 0;
+        let isProtexAnimationPlaying = false;
+        let hasPlayedProtex = false;
+
+        async function nextProtexExplanation() {
+            const btn = document.getElementById('nextProtexBtn');
+
+            // Hide current explanation
+            const currentStep = document.getElementById(`protex-explanation-${currentProtexExplanation}`);
+            if (currentStep) {
+                currentStep.style.display = 'none';
+            }
+
+            currentProtexExplanation++;
+
+            // Show next explanation
+            const nextStep = document.getElementById(`protex-explanation-${currentProtexExplanation}`);
+            if (nextStep) {
+                nextStep.style.display = 'block';
+            }
+
+            // Handle final step
+            if (currentProtexExplanation >= 3) {
+                btn.style.display = 'none';
+            }
+        }
+
+        async function playProtexAnimation() {
+            if (isProtexAnimationPlaying) return;
+            isProtexAnimationPlaying = true;
+
+            const btn = document.getElementById('playProtexBtn');
+            btn.disabled = true;
+
+            const clients = ['client-protex-intel', 'client-vscode', 'client-cursor', 'client-claude-code'];
+            const connections = ['line-protex1', 'line-protex2', 'line-protex3', 'line-protex4'];
+
+            // Reset opacities
+            clients.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('opacity', '0');
+            });
+            connections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('opacity', '0');
+            });
+            document.getElementById('protex-server').querySelectorAll('*').forEach(el => {
+                if (el.hasAttribute('opacity')) el.setAttribute('opacity', '0');
+            });
+
+            // Step 1: Show Protex MCP Server (center)
+            await new Promise(resolve => setTimeout(resolve, 600));
+            const serverElements = ['protex-server'].concat(['protex-text', 'protex-subtext', 'protex-desc']);
+
+            const serverRect = document.querySelector('#protex-server rect');
+            if (serverRect) {
+                serverRect.setAttribute('opacity', '1');
+                serverRect.style.transition = 'opacity 0.5s ease';
+            }
+
+            await new Promise(resolve => setTimeout(resolve, 200));
+            document.getElementById('protex-text').setAttribute('opacity', '1');
+            document.getElementById('protex-text').style.transition = 'opacity 0.5s ease';
+
+            await new Promise(resolve => setTimeout(resolve, 150));
+            document.getElementById('protex-subtext').setAttribute('opacity', '1');
+            document.getElementById('protex-subtext').style.transition = 'opacity 0.5s ease';
+
+            await new Promise(resolve => setTimeout(resolve, 150));
+            document.getElementById('protex-desc').setAttribute('opacity', '1');
+            document.getElementById('protex-desc').style.transition = 'opacity 0.5s ease';
+
+            // Highlight benefit 1
+            document.getElementById('protex-benefit-1').style.opacity = '1';
+
+            // Step 2: Show all AI clients
+            await new Promise(resolve => setTimeout(resolve, 800));
+            for (let i = 0; i < clients.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, 250));
+                const client = document.getElementById(clients[i]);
+                if (client) {
+                    client.setAttribute('opacity', '1');
+                    client.style.transition = 'opacity 0.4s ease';
+                }
+            }
+
+            // Highlight benefit 2
+            await new Promise(resolve => setTimeout(resolve, 400));
+            document.getElementById('protex-benefit-2').style.opacity = '1';
+
+            // Step 3: Show connections
+            await new Promise(resolve => setTimeout(resolve, 800));
+            for (let i = 0; i < connections.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, 300));
+                const conn = document.getElementById(connections[i]);
+                if (conn) {
+                    conn.setAttribute('opacity', '1');
+                    conn.style.transition = 'opacity 0.4s ease';
+                }
+            }
+
+            // Highlight benefits 3 and 4
+            await new Promise(resolve => setTimeout(resolve, 400));
+            document.getElementById('protex-benefit-3').style.opacity = '1';
+
+            await new Promise(resolve => setTimeout(resolve, 400));
+            document.getElementById('protex-benefit-4').style.opacity = '1';
+
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            btn.disabled = false;
+            btn.textContent = '🔄 Replay Connections';
+            isProtexAnimationPlaying = false;
+        }
+
+        // Auto-play Protex animation when slide 7 becomes active
+        const slide6Observer = new MutationObserver((mutations) => {
+            const slide6 = document.getElementById('slide-6');
+            if (slide6.classList.contains('active')) {
+                if (!hasPlayedProtex) {
+                    hasPlayedProtex = true;
+
+                    // Reset Protex explanation state
+                    currentProtexExplanation = 0;
+                    document.getElementById('protex-explanation-0').style.display = 'block';
+                    document.getElementById('nextProtexBtn').textContent = 'Next →';
+                    document.getElementById('nextProtexBtn').style.display = 'block';
+
+                    // Hide other explanations
+                    for (let i = 1; i <= 3; i++) {
+                        const step = document.getElementById(`protex-explanation-${i}`);
+                        if (step) step.style.display = 'none';
+                    }
+
+                    // Reset benefits opacity
+                    document.getElementById('protex-benefit-1').style.opacity = '0.3';
+                    document.getElementById('protex-benefit-2').style.opacity = '0.3';
+                    document.getElementById('protex-benefit-3').style.opacity = '0.3';
+                    document.getElementById('protex-benefit-4').style.opacity = '0.3';
+
+                    // Auto-play animation after a delay
+                    setTimeout(playProtexAnimation, 1000);
+                }
+            } else {
+                hasPlayedProtex = false;
+            }
+        });
+
+        slide6Observer.observe(document.getElementById('slide-6'), {
             attributes: true,
             attributeFilter: ['class']
         });
