@@ -751,6 +751,112 @@
             </div>
         </div>
 
+        <!-- Slide 5: The Problem with Tool Calling -->
+        <div class="slide" id="slide-4">
+            <h2 style="margin-bottom: 25px; font-size: 38px;">The Problem: Fragmentation</h2>
+            <div style="display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1600px; height: 68%;">
+                <!-- Problem Statement -->
+                <div class="info-box" style="width: 100%; padding: 18px 30px; margin-bottom: 16px; text-align: center;">
+                    <h3 style="margin-bottom: 12px; font-size: 24px;">⚠️ Every LLM Vendor Has a Different API</h3>
+                    <p style="font-size: 17px; line-height: 1.6; color: #cbd5e1;">
+                        OpenAI, Anthropic, Google, Meta implement tool calling <span class="highlight">differently</span>. Switching models = rewriting integration code.
+                    </p>
+                </div>
+
+                <!-- Code Comparison -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; flex: 1; min-height: 0;">
+                    <!-- OpenAI -->
+                    <div class="info-box" style="padding: 20px; display: flex; flex-direction: column; overflow: hidden; min-height: 0;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; background: #10a37f; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px;">AI</div>
+                            <h3 style="font-size: 22px; margin: 0;">OpenAI</h3>
+                        </div>
+                        <div style="flex: 1; overflow-y: auto; background: #0a0e27; padding: 16px; border-radius: 10px; border: 2px solid #334155; min-height: 0;">
+                            <pre style="font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.5; color: #f1f5f9; margin: 0; white-space: pre-wrap; word-wrap: break-word;"><span style="color: #94a3b8;">// OpenAI Tool Calling</span>
+<span style="color: #06b6d4;">const</span> response = <span style="color: #06b6d4;">await</span> openai.chat.completions.<span style="color: #10b981;">create</span>({
+  <span style="color: #06b6d4;">model</span>: <span style="color: #f59e0b;">"gpt-4"</span>,
+  <span style="color: #06b6d4;">messages</span>: [
+    { <span style="color: #06b6d4;">role</span>: <span style="color: #f59e0b;">"user"</span>, <span style="color: #06b6d4;">content</span>: <span style="color: #f59e0b;">"What's the weather?"</span> }
+  ],
+  <span style="color: #06b6d4;">tools</span>: [
+    {
+      <span style="color: #06b6d4;">type</span>: <span style="color: #f59e0b;">"function"</span>,
+      <span style="color: #06b6d4;">function</span>: {
+        <span style="color: #06b6d4;">name</span>: <span style="color: #f59e0b;">"get_weather"</span>,
+        <span style="color: #06b6d4;">description</span>: <span style="color: #f59e0b;">"Get current weather"</span>,
+        <span style="color: #06b6d4;">parameters</span>: {
+          <span style="color: #06b6d4;">type</span>: <span style="color: #f59e0b;">"object"</span>,
+          <span style="color: #06b6d4;">properties</span>: {
+            <span style="color: #06b6d4;">location</span>: { <span style="color: #06b6d4;">type</span>: <span style="color: #f59e0b;">"string"</span> }
+          }
+        }
+      }
+    }
+  ]
+});
+
+<span style="color: #94a3b8;">// Handle tool call</span>
+<span style="color: #06b6d4;">const</span> toolCall = response.choices[<span style="color: #a855f7;">0</span>]
+  .message.<span style="color: #10b981;">tool_calls</span>[<span style="color: #a855f7;">0</span>];
+<span style="color: #06b6d4;">const</span> args = JSON.<span style="color: #10b981;">parse</span>(toolCall.function.<span style="color: #10b981;">arguments</span>);</pre>
+                        </div>
+                    </div>
+
+                    <!-- Anthropic -->
+                    <div class="info-box" style="padding: 20px; display: flex; flex-direction: column; overflow: hidden; min-height: 0;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #d4a574, #b87a4e); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">A</div>
+                            <h3 style="font-size: 22px; margin: 0;">Anthropic</h3>
+                        </div>
+                        <div style="flex: 1; overflow-y: auto; background: #0a0e27; padding: 16px; border-radius: 10px; border: 2px solid #334155; min-height: 0;">
+                            <pre style="font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.5; color: #f1f5f9; margin: 0; white-space: pre-wrap; word-wrap: break-word;"><span style="color: #94a3b8;">// Anthropic Tool Calling</span>
+<span style="color: #06b6d4;">const</span> response = <span style="color: #06b6d4;">await</span> anthropic.messages.<span style="color: #10b981;">create</span>({
+  <span style="color: #06b6d4;">model</span>: <span style="color: #f59e0b;">"claude-3-5-sonnet-20241022"</span>,
+  <span style="color: #06b6d4;">max_tokens</span>: <span style="color: #a855f7;">1024</span>,
+  <span style="color: #06b6d4;">messages</span>: [
+    { <span style="color: #06b6d4;">role</span>: <span style="color: #f59e0b;">"user"</span>, <span style="color: #06b6d4;">content</span>: <span style="color: #f59e0b;">"What's the weather?"</span> }
+  ],
+  <span style="color: #06b6d4;">tools</span>: [
+    {
+      <span style="color: #06b6d4;">name</span>: <span style="color: #f59e0b;">"get_weather"</span>,
+      <span style="color: #06b6d4;">description</span>: <span style="color: #f59e0b;">"Get current weather"</span>,
+      <span style="color: #06b6d4;">input_schema</span>: {
+        <span style="color: #06b6d4;">type</span>: <span style="color: #f59e0b;">"object"</span>,
+        <span style="color: #06b6d4;">properties</span>: {
+          <span style="color: #06b6d4;">location</span>: { <span style="color: #06b6d4;">type</span>: <span style="color: #f59e0b;">"string"</span> }
+        }
+      }
+    }
+  ]
+});
+
+<span style="color: #94a3b8;">// Handle tool call</span>
+<span style="color: #06b6d4;">const</span> toolUse = response.content.<span style="color: #10b981;">find</span>(
+  block => block.type === <span style="color: #f59e0b;">"tool_use"</span>
+);
+<span style="color: #06b6d4;">const</span> args = toolUse.<span style="color: #10b981;">input</span>;</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Differences Callout -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; width: 100%; margin-top: 14px; flex-shrink: 0;">
+                    <div style="background: #1e293b; padding: 12px 16px; border-radius: 8px; border-left: 4px solid #f59e0b; text-align: center;">
+                        <p style="font-size: 13px; font-weight: 600; color: #f59e0b; margin-bottom: 6px;">Different Structure</p>
+                        <p style="font-size: 12px; color: #94a3b8;">OpenAI: <code>function</code> wrapper<br/>Anthropic: Direct properties</p>
+                    </div>
+                    <div style="background: #1e293b; padding: 12px 16px; border-radius: 8px; border-left: 4px solid #f59e0b; text-align: center;">
+                        <p style="font-size: 13px; font-weight: 600; color: #f59e0b; margin-bottom: 6px;">Different Keys</p>
+                        <p style="font-size: 12px; color: #94a3b8;">OpenAI: <code>parameters</code><br/>Anthropic: <code>input_schema</code></p>
+                    </div>
+                    <div style="background: #1e293b; padding: 12px 16px; border-radius: 8px; border-left: 4px solid #f59e0b; text-align: center;">
+                        <p style="font-size: 13px; font-weight: 600; color: #f59e0b; margin-bottom: 6px;">Different Response</p>
+                        <p style="font-size: 12px; color: #94a3b8;">OpenAI: <code>tool_calls</code><br/>Anthropic: <code>content[].tool_use</code></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Navigation Controls -->
         <div class="controls">
             <button class="nav-btn" id="prevBtn" onclick="prevSlide()">←</button>
@@ -761,7 +867,7 @@
 
     <script>
         let currentSlide = 0;
-        const totalSlides = 4;
+        const totalSlides = 5;
         let hasAskedCalendar = false;
         let hasShownInsight = false;
 
