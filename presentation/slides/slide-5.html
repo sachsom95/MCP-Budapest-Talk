@@ -4,8 +4,8 @@
     <div style="display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 30px; width: 100%; max-width: 1600px; height: 70%;">
 
         <!-- Left Panel: Progressive Explanation -->
-        <div style="display: flex; flex-direction: column; justify-content: center;">
-            <div class="info-box">
+        <div class="flex flex-col justify-center">
+            <div class="glass-card p-6">
                 <!-- MCP Explanation 1 -->
                 <div class="mcp-explanation-step" id="mcp-explanation-0">
                     <h3>The Problem</h3>
@@ -13,7 +13,7 @@
                         Every LLM vendor has different APIs for tool calling.
                     </p>
                     <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
-                        Switching from OpenAI to Anthropic? <span style="color: #f59e0b; font-weight: 600;">Rewrite all integration code.</span>
+                        Switching from OpenAI to Anthropic? <span class="text-ios-orange font-semibold">Rewrite all integration code.</span>
                     </p>
                 </div>
 
@@ -30,12 +30,12 @@
 
                 <!-- MCP Explanation 3 -->
                 <div class="mcp-explanation-step" id="mcp-explanation-2" style="display: none;">
-                    <h3>The USB-C Analogy</h3>
-                    <div style="margin-top: 16px; background: linear-gradient(135deg, #1e3a5f, #2d1b4e); padding: 20px; border-radius: 10px; border: 2px solid #06b6d4;">
-                        <p style="font-size: 18px; line-height: 1.7; color: #f1f5f9;">
-                            <span class="highlight">MCP is like USB-C for AI</span>
+                    <h3 class="text-ios-blue">The USB-C Analogy</h3>
+                    <div class="mt-4 p-5 rounded-2xl bg-gradient-to-br from-ios-blue/10 to-ios-purple/10 border border-ios-blue/30">
+                        <p class="text-lg leading-relaxed text-white">
+                            <span class="text-ios-blue font-bold">MCP is like USB-C for AI</span>
                         </p>
-                        <p style="font-size: 15px; line-height: 1.7; margin-top: 12px; color: #94a3b8;">
+                        <p class="text-sm leading-relaxed mt-3 text-gray-400">
                             Just as USB-C provides one standard connector for all devices, MCP provides one standard protocol for all AI applications.
                         </p>
                     </div>
@@ -45,15 +45,15 @@
                 <div class="mcp-explanation-step" id="mcp-explanation-3" style="display: none;">
                     <h3>The Impact</h3>
                     <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
-                        <span style="color: #10b981;">✓</span> <strong>Write once, use everywhere</strong><br/>
+                        <span class="text-ios-green">✓</span> <strong>Write once, use everywhere</strong><br/>
                         Build integrations that work with any LLM
                     </p>
-                    <p style="font-size: 17px; line-height: 1.7; margin-top: 14px;">
-                        <span style="color: #10b981;">✓</span> <strong>Switch models freely</strong><br/>
+                    <p class="text-base leading-relaxed mt-3">
+                        <span class="text-ios-green">✓</span> <strong>Switch models freely</strong><br/>
                         No code changes needed
                     </p>
-                    <p style="font-size: 17px; line-height: 1.7; margin-top: 14px;">
-                        <span style="color: #10b981;">✓</span> <strong>Rich ecosystem</strong><br/>
+                    <p class="text-base leading-relaxed mt-3">
+                        <span class="text-ios-green">✓</span> <strong>Rich ecosystem</strong><br/>
                         Connect to any data source or tool
                     </p>
                 </div>
@@ -69,7 +69,7 @@
 
         <!-- Center Panel: Animated Architecture Diagram -->
         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-            <svg id="mcpArchitecture" width="600" height="550" style="background: #1e293b; border-radius: 16px; border: 2px solid #334155;">
+            <svg id="mcpArchitecture" width="600" height="500" viewBox="0 0 600 550" style="background: rgba(15, 15, 18, 0.9); border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);">
                 <!-- AI Applications (Top Layer) -->
                 <g id="ai-apps">
                     <text x="300" y="30" font-size="14" fill="#94a3b8" text-anchor="middle" font-weight="600">AI Applications</text>
@@ -186,31 +186,31 @@
         </div>
 
         <!-- Right Panel: Benefits -->
-        <div class="info-box" style="padding: 25px; display: flex; flex-direction: column; justify-content: center;">
+        <div class="glass-card" style="padding: 25px; display: flex; flex-direction: column; justify-content: center;">
             <h3 style="margin-bottom: 20px; font-size: 22px; text-align: center;">What MCP Enables</h3>
 
-            <div id="benefit-1" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
-                <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #06b6d4;">
-                    <h4 style="font-size: 17px; color: #06b6d4; margin-bottom: 8px;">Data Sources</h4>
-                    <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+            <div id="benefit-1" class="mb-5 opacity-30 transition-opacity duration-500">
+                <div class="bg-black/30 p-4 rounded-xl border-l-4 border-ios-blue">
+                    <h4 class="text-lg text-ios-blue mb-2 font-semibold">Data Sources</h4>
+                    <p class="text-sm leading-relaxed text-gray-300">
                         Files, databases, APIs — all accessible through one standard interface
                     </p>
                 </div>
             </div>
 
-            <div id="benefit-2" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
-                <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #7c3aed;">
-                    <h4 style="font-size: 17px; color: #7c3aed; margin-bottom: 8px;">Tools</h4>
-                    <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+            <div id="benefit-2" class="mb-5 opacity-30 transition-opacity duration-500">
+                <div class="bg-black/30 p-4 rounded-xl border-l-4 border-ios-purple">
+                    <h4 class="text-lg text-ios-purple mb-2 font-semibold">Tools</h4>
+                    <p class="text-sm leading-relaxed text-gray-300">
                         Search engines, calculators, external services — plug and play
                     </p>
                 </div>
             </div>
 
-            <div id="benefit-3" style="opacity: 0.3; transition: opacity 0.5s;">
-                <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #10b981;">
-                    <h4 style="font-size: 17px; color: #10b981; margin-bottom: 8px;">Workflows</h4>
-                    <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+            <div id="benefit-3" class="opacity-30 transition-opacity duration-500">
+                <div class="bg-black/30 p-4 rounded-xl border-l-4 border-ios-green">
+                    <h4 class="text-lg text-ios-green mb-2 font-semibold">Workflows</h4>
+                    <p class="text-sm leading-relaxed text-gray-300">
                         Specialized prompts and automation pipelines — reusable across all LLMs
                     </p>
                 </div>

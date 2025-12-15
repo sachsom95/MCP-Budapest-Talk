@@ -5,20 +5,20 @@
 
         <!-- Left Panel: Progressive Explanation -->
         <div style="display: flex; flex-direction: column; justify-content: center;">
-            <div class="info-box">
+            <div class="glass-card p-6">
                 <!-- Protex Explanation 1 -->
                 <div class="protex-explanation-step" id="protex-explanation-0">
                     <h3>Before MCP</h3>
                     <p style="font-size: 17px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
                         Every service needs custom integrations for every AI tool.
                     </p>
-                    <p style="font-size: 15px; line-height: 1.7; margin-top: 16px; color: #f59e0b;">
+                    <p class="text-sm leading-relaxed mt-4 text-ios-orange">
                         <strong>Device Doctor:</strong><br/>
                         VS Code plugin<br/>
                         Cursor integration<br/>
                         Claude Code connector
                     </p>
-                    <p style="font-size: 15px; line-height: 1.7; margin-top: 14px; color: #f59e0b;">
+                    <p class="text-sm leading-relaxed mt-3 text-ios-orange">
                         <strong>Hasura:</strong><br/>
                         Another set of plugins...<br/>
                         Duplicated effort
@@ -34,8 +34,8 @@
                     <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
                         Any MCP-compatible AI tool can connect to <strong>all of them</strong>.
                     </p>
-                    <div style="margin-top: 16px; background: linear-gradient(135deg, #1e3a5f, #2d1b4e); padding: 16px; border-radius: 10px; border: 2px solid #10b981;">
-                        <p style="font-size: 16px; color: #10b981; font-weight: 600;">
+                    <div class="mt-4 p-4 rounded-xl bg-gradient-to-br from-ios-green/10 to-ios-blue/10 border-2 border-ios-green/50">
+                        <p class="text-base text-ios-green font-semibold">
                             ✓ Many-to-many connections
                         </p>
                     </div>
@@ -47,13 +47,13 @@
                     <p style="font-size: 16px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
                         <strong>MCP Servers:</strong>
                     </p>
-                    <p style="font-size: 15px; line-height: 1.6; margin-top: 12px;">
-                        <span style="color: #10b981;">→</span> Device Doctor<br/>
-                        <span style="font-size: 13px; color: #94a3b8;">Mobile testing tools</span>
+                    <p class="text-sm leading-relaxed mt-3">
+                        <span class="text-ios-green">→</span> Device Doctor<br/>
+                        <span class="text-xs text-gray-400">Mobile testing tools</span>
                     </p>
-                    <p style="font-size: 15px; line-height: 1.6; margin-top: 12px;">
-                        <span style="color: #10b981;">→</span> Hasura MCP<br/>
-                        <span style="font-size: 13px; color: #94a3b8;">GraphQL & database access</span>
+                    <p class="text-sm leading-relaxed mt-3">
+                        <span class="text-ios-green">→</span> Hasura MCP<br/>
+                        <span class="text-xs text-gray-400">GraphQL & database access</span>
                     </p>
                     <p style="font-size: 16px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
                         <strong>AI Clients:</strong>
@@ -69,17 +69,17 @@
                     <p style="font-size: 17px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
                         MCP creates a marketplace:
                     </p>
-                    <p style="font-size: 16px; line-height: 1.7; margin-top: 14px;">
-                        <span style="color: #10b981;">→</span> <strong>For Server Builders</strong><br/>
-                        <span style="font-size: 14px; color: #94a3b8;">Build once, reach all AI tools</span>
+                    <p class="text-base leading-relaxed mt-3">
+                        <span class="text-ios-green">→</span> <strong>For Server Builders</strong><br/>
+                        <span class="text-sm text-gray-400">Build once, reach all AI tools</span>
                     </p>
-                    <p style="font-size: 16px; line-height: 1.7; margin-top: 14px;">
-                        <span style="color: #10b981;">→</span> <strong>For AI Tools</strong><br/>
-                        <span style="font-size: 14px; color: #94a3b8;">Access entire MCP ecosystem</span>
+                    <p class="text-base leading-relaxed mt-3">
+                        <span class="text-ios-green">→</span> <strong>For AI Tools</strong><br/>
+                        <span class="text-sm text-gray-400">Access entire MCP ecosystem</span>
                     </p>
-                    <p style="font-size: 16px; line-height: 1.7; margin-top: 14px;">
-                        <span style="color: #10b981;">→</span> <strong>For Users</strong><br/>
-                        <span style="font-size: 14px; color: #94a3b8;">Use any tool with any capability</span>
+                    <p class="text-base leading-relaxed mt-3">
+                        <span class="text-ios-green">→</span> <strong>For Users</strong><br/>
+                        <span class="text-sm text-gray-400">Use any tool with any capability</span>
                     </p>
                 </div>
 
@@ -94,7 +94,7 @@
 
         <!-- Center Panel: Connection Diagram -->
         <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-            <svg id="protexDiagram" width="700" height="550" style="background: #1e293b; border-radius: 16px; border: 2px solid #334155;">
+            <svg id="protexDiagram" width="650" height="500" viewBox="0 0 700 550" style="background: rgba(15, 15, 18, 0.9); border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);">
                 <!-- MCP Servers (Left Side) -->
                 <!-- Device Doctor MCP -->
                 <g id="server-device-doctor" opacity="0">
@@ -208,40 +208,40 @@
         </div>
 
         <!-- Right Panel: Key Benefits -->
-        <div class="info-box" style="padding: 25px; display: flex; flex-direction: column; justify-content: center;">
+        <div class="glass-card" style="padding: 25px; display: flex; flex-direction: column; justify-content: center;">
             <h3 style="margin-bottom: 20px; font-size: 22px; text-align: center;">Why This Matters</h3>
 
-            <div id="protex-benefit-1" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
-                <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #10b981;">
-                    <h4 style="font-size: 17px; color: #10b981; margin-bottom: 8px;">Write Once</h4>
-                    <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+            <div id="protex-benefit-1" class="mb-5 opacity-30 transition-opacity duration-500">
+                <div class="bg-black/30 p-4 rounded-xl border-l-4 border-ios-green">
+                    <h4 class="text-lg text-ios-green mb-2 font-semibold">Write Once</h4>
+                    <p class="text-sm leading-relaxed text-gray-300">
                         Build one MCP server with all Protex functionality
                     </p>
                 </div>
             </div>
 
-            <div id="protex-benefit-2" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
-                <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #7c3aed;">
-                    <h4 style="font-size: 17px; color: #7c3aed; margin-bottom: 8px;">Use Everywhere</h4>
-                    <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+            <div id="protex-benefit-2" class="mb-5 opacity-30 transition-opacity duration-500">
+                <div class="bg-black/30 p-4 rounded-xl border-l-4 border-ios-purple">
+                    <h4 class="text-lg text-ios-purple mb-2 font-semibold">Use Everywhere</h4>
+                    <p class="text-sm leading-relaxed text-gray-300">
                         Works with any MCP-compatible AI tool automatically
                     </p>
                 </div>
             </div>
 
-            <div id="protex-benefit-3" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
-                <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #0078d4;">
-                    <h4 style="font-size: 17px; color: #0078d4; margin-bottom: 8px;">Always Updated</h4>
-                    <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+            <div id="protex-benefit-3" class="mb-5 opacity-30 transition-opacity duration-500">
+                <div class="bg-black/30 p-4 rounded-xl border-l-4 border-ios-blue">
+                    <h4 class="text-lg text-ios-blue mb-2 font-semibold">Always Updated</h4>
+                    <p class="text-sm leading-relaxed text-gray-300">
                         Update the server once, all clients benefit immediately
                     </p>
                 </div>
             </div>
 
-            <div id="protex-benefit-4" style="opacity: 0.3; transition: opacity 0.5s;">
-                <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #f59e0b;">
-                    <h4 style="font-size: 17px; color: #f59e0b; margin-bottom: 8px;">Future Ready</h4>
-                    <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+            <div id="protex-benefit-4" class="opacity-30 transition-opacity duration-500">
+                <div class="bg-black/30 p-4 rounded-xl border-l-4 border-ios-orange">
+                    <h4 class="text-lg text-ios-orange mb-2 font-semibold">Future Ready</h4>
+                    <p class="text-sm leading-relaxed text-gray-300">
                         New MCP clients work with Protex without any changes
                     </p>
                 </div>
