@@ -42,7 +42,7 @@ function createIndicatorDots() {
 
     for (let i = 0; i < totalSlides; i++) {
         const dot = document.createElement('div');
-        dot.className = 'dot';
+        dot.className = 'dot-indicator';
         if (i === 0) dot.classList.add('active');
         dot.onclick = () => goToSlide(i);
         indicator.appendChild(dot);
@@ -65,15 +65,15 @@ function updateSlide() {
         // GSAP Animation for slide content
         if (typeof gsap !== 'undefined') {
             gsap.fromTo(
-                activeSlide.querySelectorAll('h1, h2, h3, p, .info-box, .chat-container, .glass, .glass-panel, button'),
-                { y: 20, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power2.out" }
+                activeSlide.querySelectorAll('h1, h2, h3, p, .info-box, .chat-container, .glass, .glass-panel, button, .code-block, .flow-panel'),
+                { y: 30, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: "power3.out" }
             );
         }
     }
 
     // Update indicator dots
-    document.querySelectorAll('.dot').forEach((dot, index) => {
+    document.querySelectorAll('.dot-indicator').forEach((dot, index) => {
         dot.classList.toggle('active', index === currentSlide);
     });
 

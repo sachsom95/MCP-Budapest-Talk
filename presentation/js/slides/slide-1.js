@@ -15,36 +15,56 @@ const autoPlayConversation = [
     { type: 'assistant', text: 'Quantum computing uses quantum mechanics principles like superposition and entanglement to process information in fundamentally different ways than classical computers, potentially solving certain problems exponentially faster.', delay: 2000 }
 ];
 
+function transitionStep(hideId, showId) {
+    const hideEl = document.getElementById(hideId);
+    const showEl = document.getElementById(showId);
+
+    if (hideEl) {
+        // Fade out
+        hideEl.style.opacity = '0';
+        hideEl.style.transform = 'translateX(-20px)';
+        setTimeout(() => {
+            hideEl.style.display = 'none';
+            if (showEl) {
+                // Prepare show
+                showEl.style.display = 'flex';
+                // Force reflow
+                void showEl.offsetWidth;
+                // Fade in
+                showEl.style.opacity = '1';
+                showEl.style.transform = 'translateX(0)';
+            }
+        }, 500);
+    } else if (showEl) {
+        showEl.style.display = 'flex';
+        void showEl.offsetWidth;
+        showEl.style.opacity = '1';
+        showEl.style.transform = 'translateX(0)';
+    }
+}
+
 // Progress through explanations
 async function nextExplanation() {
     console.log('nextExplanation called, current:', currentExplanation);
     const btn = document.getElementById('nextExplanationBtn');
-
-    // Hide current explanation
-    const currentStep = document.getElementById(`explanation-${currentExplanation}`);
-    if (currentStep) {
-        currentStep.style.display = 'none';
-    }
+    const btnText = btn.querySelector('span');
+    
+    // Transition
+    transitionStep(`explanation-${currentExplanation}`, `explanation-${currentExplanation + 1}`);
 
     currentExplanation++;
     console.log('Moving to explanation:', currentExplanation);
 
-    // Show next explanation
-    const nextStep = document.getElementById(`explanation-${currentExplanation}`);
-    if (nextStep) {
-        nextStep.style.display = 'block';
-    }
-
     // Handle different stages
     if (currentExplanation === 1) {
         console.log('Stage 1: Preparing calendar question');
-        btn.textContent = 'Ask About Calendar';
+        if (btnText) btnText.textContent = 'Ask About Calendar';
     } else if (currentExplanation === 2) {
         console.log('Stage 2: Asking calendar question');
         btn.disabled = true;
         btn.style.opacity = '0.5';
         await triggerCalendarQuestion();
-        btn.textContent = 'Paste Calendar Data';
+        if (btnText) btnText.textContent = 'Paste Calendar Data';
         btn.disabled = false;
         btn.style.opacity = '1';
     } else if (currentExplanation === 3) {
@@ -52,7 +72,9 @@ async function nextExplanation() {
         btn.disabled = true;
         btn.style.opacity = '0.5';
         await pasteCalendar();
-        btn.style.display = 'none';
+        // Fade out button
+        btn.style.opacity = '0';
+        setTimeout(() => btn.style.display = 'none', 500);
     }
 }
 
@@ -104,6 +126,12 @@ async function startAutoPlayChat() {
         const message = autoPlayConversation[i];
 
         await delay(message.delay);
+        
+        // Stop if we moved past initial explanation
+        if (currentExplanation > 0) {
+            isAutoPlayRunning = false;
+            return;
+        }
 
         if (message.type === 'assistant') {
             addTypingIndicator('chatMessages1');
@@ -127,21 +155,30 @@ function initSlide1Observer() {
             if (!hasStartedSlide2) {
                 // Reset state
                 currentExplanation = 0;
-                const exp0 = document.getElementById('explanation-0');
-                if (exp0) exp0.style.display = 'block';
+                
+                // Reset visibility
+                for (let i = 0; i <= 3; i++) {
+                    const exp = document.getElementById(`explanation-${i}`);
+                    if (exp) {
+                        if (i === 0) {
+                            exp.style.display = 'flex';
+                            exp.style.opacity = '1';
+                            exp.style.transform = 'translateX(0)';
+                        } else {
+                            exp.style.display = 'none';
+                            exp.style.opacity = '0';
+                            exp.style.transform = 'translateX(20px)';
+                        }
+                    }
+                }
 
                 const btn = document.getElementById('nextExplanationBtn');
                 if (btn) {
-                    btn.textContent = 'Next →';
-                    btn.style.display = 'block';
+                    const btnText = btn.querySelector('span');
+                    if (btnText) btnText.textContent = 'Next';
+                    btn.style.display = 'flex';
                     btn.disabled = false;
                     btn.style.opacity = '1';
-                }
-
-                // Hide other explanations
-                for (let i = 1; i <= 3; i++) {
-                    const exp = document.getElementById(`explanation-${i}`);
-                    if (exp) exp.style.display = 'none';
                 }
 
                 hasStartedSlide2 = true;

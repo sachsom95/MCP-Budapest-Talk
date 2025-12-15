@@ -7,7 +7,8 @@
       "Bash(git commit:*)",
       "Bash(grep:*)",
       "Bash(lsof:*)",
-      "Bash(xargs kill -9)"
+      "Bash(xargs kill -9)",
+      "Bash(python3:*)"
     ],
     "deny": [],
     "ask": []
