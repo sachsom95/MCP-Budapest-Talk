@@ -1,19 +1,19 @@
 <!-- Slide 4: The Problem with Tool Calling -->
 <div class="slide" id="slide-4">
-    <h2 class="bg-gradient-to-r from-white to-ios-gray bg-clip-text text-transparent text-4xl mb-6">The Problem: Fragmentation</h2>
-    <div style="display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1600px; height: 68%;">
+    <h2 class="bg-gradient-to-r from-white to-ios-gray bg-clip-text text-transparent text-4xl mb-4">The Problem: Fragmentation</h2>
+    <div style="display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1600px; height: calc(100vh - 220px); max-height: 700px;">
         <!-- Problem Statement -->
-        <div class="info-box" style="width: 100%; padding: 18px 30px; margin-bottom: 16px; text-align: center;">
-            <h3 style="margin-bottom: 12px; font-size: 24px;">Every LLM Vendor Has a Different API</h3>
-            <p style="font-size: 17px; line-height: 1.6; color: #cbd5e1;">
+        <div class="glass-card" style="width: 100%; padding: 14px 24px; margin-bottom: 12px; text-align: center;">
+            <h3 style="margin-bottom: 8px; font-size: 20px;">Every LLM Vendor Has a Different API</h3>
+            <p style="font-size: 15px; line-height: 1.5; color: #cbd5e1;">
                 OpenAI, Anthropic, Google, Meta implement tool calling <span class="highlight">differently</span>. Switching models = rewriting integration code.
             </p>
         </div>
 
         <!-- Code Comparison -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; flex: 1; min-height: 0;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; flex: 1; min-height: 0;">
             <!-- OpenAI -->
-            <div class="info-box" style="padding: 20px; display: flex; flex-direction: column; overflow: hidden; min-height: 0;">
+            <div class="glass-card" style="padding: 16px; display: flex; flex-direction: column; overflow: hidden; min-height: 300px;">
                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-shrink: 0;">
                     <div style="width: 36px; height: 36px; background: #10a37f; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px;">AI</div>
                     <h3 style="font-size: 22px; margin: 0;">OpenAI</h3>
@@ -50,7 +50,7 @@
             </div>
 
             <!-- Anthropic -->
-            <div class="info-box" style="padding: 20px; display: flex; flex-direction: column; overflow: hidden; min-height: 0;">
+            <div class="glass-card" style="padding: 16px; display: flex; flex-direction: column; overflow: hidden; min-height: 300px;">
                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-shrink: 0;">
                     <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #d4a574, #b87a4e); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px;">A</div>
                     <h3 style="font-size: 22px; margin: 0;">Anthropic</h3>

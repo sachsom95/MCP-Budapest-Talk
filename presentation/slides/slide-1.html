@@ -1,10 +1,10 @@
 <!-- Slide 1: Just Chat - Interactive Demo -->
 <div class="slide" id="slide-1">
     <h2 class="bg-gradient-to-r from-white to-ios-gray bg-clip-text text-transparent">In the Beginning... Just Chat</h2>
-    <div class="grid grid-cols-2 gap-12 w-full max-w-7xl" style="height: calc(100vh - 250px);">
+    <div class="grid grid-cols-2 gap-8 w-full max-w-6xl" style="height: calc(100vh - 280px); max-height: 600px;">
         <!-- Left: Progressive Explanations -->
         <div class="flex flex-col justify-center">
-            <div class="glass-card p-10 relative overflow-hidden h-[500px]">
+            <div class="glass-card p-8 relative overflow-hidden h-full max-h-[480px]">
                 <!-- Explanation 0 -->
                 <div class="explanation-step absolute inset-0 p-10 transition-all duration-500" id="explanation-0">
                     <h3 class="text-2xl font-semibold text-ios-purple mb-4">The Problem</h3>
@@ -79,10 +79,10 @@
         </div>
 
         <!-- Right: Auto-playing Chat with Scroll -->
-        <div class="flex flex-col h-full">
-            <div class="text-sm font-medium text-center text-ios-gray mb-4">Chat Interface</div>
-            <div class="chat-container flex-1 min-h-0">
-                <div class="chat-messages" id="chatMessages1"></div>
+        <div class="flex flex-col h-full overflow-hidden">
+            <div class="text-sm font-medium text-center text-ios-gray mb-3">Chat Interface</div>
+            <div class="chat-container flex-1 min-h-0 max-h-[450px] overflow-hidden">
+                <div class="chat-messages overflow-y-auto h-full" id="chatMessages1"></div>
             </div>
         </div>
     </div>
