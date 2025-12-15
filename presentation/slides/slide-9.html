@@ -1,0 +1,158 @@
+<!-- Slide 9: What Goes Into Context? -->
+<div class="slide" id="slide-9">
+    <div class="absolute top-24 left-8">
+        <span class="px-3 py-1 rounded-full bg-ios-blue/20 border border-ios-blue/30 text-ios-blue text-xs font-medium">
+            Module 1: The Context Window
+        </span>
+    </div>
+
+    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-8">
+        What Goes Into Context?
+    </h2>
+
+    <div class="grid grid-cols-2 gap-12 w-full max-w-6xl">
+        <!-- Left: Stacked Visual -->
+        <div class="flex items-center justify-center">
+            <div class="relative w-80">
+                <!-- Context Window Container -->
+                <div class="border-4 border-ios-blue rounded-3xl overflow-hidden bg-gradient-to-b from-ios-blue/5 to-transparent">
+                    <!-- Header -->
+                    <div class="bg-ios-blue/20 px-4 py-2 text-center border-b border-ios-blue/30">
+                        <span class="text-ios-blue text-sm font-semibold">Context Window</span>
+                    </div>
+
+                    <!-- Stacked Blocks -->
+                    <div class="p-3 space-y-2">
+                        <!-- System Instructions -->
+                        <div class="context-layer p-4 rounded-xl bg-ios-purple/80 border border-ios-purple">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph ph-gear text-white"></i>
+                                    <span class="text-white text-sm font-medium">System Instructions</span>
+                                </div>
+                                <span class="text-white/70 text-xs font-mono">~1K</span>
+                            </div>
+                        </div>
+
+                        <!-- Tool Definitions - HIGHLIGHTED -->
+                        <div class="context-layer p-4 rounded-xl bg-ios-orange/90 border-2 border-ios-orange relative">
+                            <div class="absolute -right-2 -top-2 w-6 h-6 rounded-full bg-ios-red flex items-center justify-center animate-pulse">
+                                <i class="ph ph-warning text-white text-xs"></i>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph ph-wrench text-white"></i>
+                                    <span class="text-white text-sm font-medium">Tool Definitions</span>
+                                </div>
+                                <span class="text-white/70 text-xs font-mono">~7.5K</span>
+                            </div>
+                        </div>
+
+                        <!-- Conversation History -->
+                        <div class="context-layer p-4 rounded-xl bg-ios-blue/80 border border-ios-blue">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph ph-chat-circle text-white"></i>
+                                    <span class="text-white text-sm font-medium">Conversation History</span>
+                                </div>
+                                <span class="text-white/70 text-xs font-mono">~2K</span>
+                            </div>
+                        </div>
+
+                        <!-- Tool Results - HIGHLIGHTED -->
+                        <div class="context-layer p-6 rounded-xl bg-ios-green/90 border-2 border-ios-green relative">
+                            <div class="absolute -right-2 -top-2 w-6 h-6 rounded-full bg-ios-red flex items-center justify-center animate-pulse">
+                                <i class="ph ph-warning text-white text-xs"></i>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph ph-file-text text-white"></i>
+                                    <span class="text-white text-sm font-medium">Tool Results</span>
+                                </div>
+                                <span class="text-white/70 text-xs font-mono">~50K</span>
+                            </div>
+                        </div>
+
+                        <!-- Current Query -->
+                        <div class="context-layer p-3 rounded-xl bg-white/20 border border-white/30">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph ph-question text-white"></i>
+                                    <span class="text-white text-sm font-medium">Current Query</span>
+                                </div>
+                                <span class="text-white/50 text-xs font-mono">~50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Explanation -->
+        <div class="flex flex-col justify-center">
+            <div class="glass-card p-8">
+                <h3 class="text-2xl font-bold text-white mb-6">Everything Gets Packed In</h3>
+
+                <p class="text-lg text-secondary leading-relaxed mb-6">
+                    Every request to an AI model includes <strong class="text-white">all of this</strong> in the context window:
+                </p>
+
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-3">
+                        <div class="w-3 h-3 rounded-full bg-ios-purple mt-1.5"></div>
+                        <div>
+                            <p class="text-white font-medium">System Instructions</p>
+                            <p class="text-sm text-secondary">How the AI should behave</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-3 h-3 rounded-full bg-ios-orange mt-1.5"></div>
+                        <div>
+                            <p class="text-white font-medium">Tool Definitions</p>
+                            <p class="text-sm text-secondary">Complete specs for every available tool</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-3 h-3 rounded-full bg-ios-blue mt-1.5"></div>
+                        <div>
+                            <p class="text-white font-medium">Conversation History</p>
+                            <p class="text-sm text-secondary">Previous messages in the chat</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-3 h-3 rounded-full bg-ios-green mt-1.5"></div>
+                        <div>
+                            <p class="text-white font-medium">Tool Results</p>
+                            <p class="text-sm text-secondary">Data returned from function calls</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Insight -->
+                <div class="p-5 rounded-2xl bg-gradient-to-r from-ios-orange/20 to-ios-red/20 border border-ios-orange/30">
+                    <div class="flex items-start gap-3">
+                        <i class="ph ph-lightbulb text-2xl text-ios-orange"></i>
+                        <div>
+                            <p class="text-white font-semibold mb-1">Where MCP creates problems</p>
+                            <p class="text-sm text-secondary">
+                                <span class="text-ios-orange font-medium">Tool definitions</span> and
+                                <span class="text-ios-green font-medium">tool results</span> are
+                                where context gets consumed the most.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.context-layer {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.context-layer:hover {
+    transform: translateX(5px);
+    box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+}
+</style>

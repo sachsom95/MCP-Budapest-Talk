@@ -1,0 +1,136 @@
+<!-- Slide 12: The Token Math -->
+<div class="slide" id="slide-12">
+    <div class="absolute top-24 left-8">
+        <span class="px-3 py-1 rounded-full bg-ios-purple/20 border border-ios-purple/30 text-ios-purple text-xs font-medium">
+            Module 2: Anatomy of an MCP Tool
+        </span>
+    </div>
+
+    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-8">
+        The Token Math
+    </h2>
+
+    <div class="w-full max-w-5xl">
+        <!-- Calculation Table -->
+        <div class="glass-card p-6 mb-6">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-ios-purple/20 flex items-center justify-center">
+                    <i class="ph ph-calculator text-xl text-ios-purple"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white">How Fast Does It Add Up?</h3>
+                    <p class="text-xs text-tertiary">Assuming ~150 tokens per tool definition</p>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="space-y-3">
+                <!-- Header -->
+                <div class="grid grid-cols-4 gap-4 px-4 py-2 text-sm text-tertiary font-medium">
+                    <div>Scenario</div>
+                    <div class="text-center">Tools</div>
+                    <div class="text-center">× Tokens</div>
+                    <div class="text-right">= Total</div>
+                </div>
+
+                <!-- Row 1: Single Server -->
+                <div class="token-math-row grid grid-cols-4 gap-4 p-4 rounded-xl bg-ios-blue/10 border border-ios-blue/20" style="opacity: 0; transform: translateX(-20px);">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-ios-blue/30 flex items-center justify-center">
+                            <i class="ph ph-hard-drive text-ios-blue"></i>
+                        </div>
+                        <span class="text-white font-medium">Single Server</span>
+                    </div>
+                    <div class="text-center text-white font-mono text-lg">25</div>
+                    <div class="text-center text-secondary font-mono">× 150</div>
+                    <div class="text-right text-ios-blue font-bold font-mono text-lg">3,750</div>
+                </div>
+
+                <!-- Row 2: Three Servers -->
+                <div class="token-math-row grid grid-cols-4 gap-4 p-4 rounded-xl bg-ios-purple/10 border border-ios-purple/20" style="opacity: 0; transform: translateX(-20px);">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-ios-purple/30 flex items-center justify-center">
+                            <i class="ph ph-stack text-ios-purple"></i>
+                        </div>
+                        <span class="text-white font-medium">Three Servers</span>
+                    </div>
+                    <div class="text-center text-white font-mono text-lg">75</div>
+                    <div class="text-center text-secondary font-mono">× 150</div>
+                    <div class="text-right text-ios-purple font-bold font-mono text-lg">11,250</div>
+                </div>
+
+                <!-- Row 3: Typical Setup -->
+                <div class="token-math-row grid grid-cols-4 gap-4 p-4 rounded-xl bg-ios-orange/10 border border-ios-orange/20" style="opacity: 0; transform: translateX(-20px);">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-ios-orange/30 flex items-center justify-center">
+                            <i class="ph ph-buildings text-ios-orange"></i>
+                        </div>
+                        <span class="text-white font-medium">Typical Setup</span>
+                    </div>
+                    <div class="text-center text-white font-mono text-lg">150</div>
+                    <div class="text-center text-secondary font-mono">× 150</div>
+                    <div class="text-right text-ios-orange font-bold font-mono text-lg">22,500</div>
+                </div>
+
+                <!-- Row 4: Enterprise -->
+                <div class="token-math-row grid grid-cols-4 gap-4 p-4 rounded-xl bg-ios-red/10 border border-ios-red/30 relative overflow-hidden" style="opacity: 0; transform: translateX(-20px);">
+                    <div class="absolute inset-0 bg-gradient-to-r from-ios-red/5 to-transparent"></div>
+                    <div class="flex items-center gap-3 relative">
+                        <div class="w-8 h-8 rounded-lg bg-ios-red/30 flex items-center justify-center">
+                            <i class="ph ph-factory text-ios-red"></i>
+                        </div>
+                        <span class="text-white font-medium">Enterprise</span>
+                    </div>
+                    <div class="text-center text-white font-mono text-lg relative">500</div>
+                    <div class="text-center text-secondary font-mono relative">× 150</div>
+                    <div class="text-right text-ios-red font-bold font-mono text-xl relative">75,000</div>
+                </div>
+            </div>
+
+            <!-- Play Button -->
+            <button id="playTokenMathBtn" onclick="playTokenMathAnimation()"
+                class="mt-6 w-full py-3 rounded-xl bg-ios-purple/20 border border-ios-purple/30 text-ios-purple font-medium hover:bg-ios-purple/30 transition-all flex items-center justify-center gap-2">
+                <i class="ph ph-play"></i>
+                <span>Calculate</span>
+            </button>
+        </div>
+
+        <!-- Warning Banner -->
+        <div class="token-math-warning p-6 rounded-2xl bg-gradient-to-r from-ios-red/20 via-ios-orange/20 to-ios-red/20 border border-ios-red/30" style="opacity: 0; transform: translateY(20px);">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-ios-red/30 flex items-center justify-center">
+                        <i class="ph ph-warning-octagon text-3xl text-ios-red"></i>
+                    </div>
+                    <div>
+                        <p class="text-xl font-bold text-white">75,000 tokens consumed</p>
+                        <p class="text-secondary">...before the user even asks a question!</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-3xl font-bold text-ios-red">37.5%</p>
+                    <p class="text-sm text-secondary">of 200K context</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Impact Cards -->
+        <div class="grid grid-cols-3 gap-4 mt-6">
+            <div class="token-impact-card glass-card p-4 text-center" style="opacity: 0; transform: translateY(20px);">
+                <i class="ph ph-currency-dollar text-3xl text-ios-green mb-2"></i>
+                <p class="text-white font-bold">Higher Costs</p>
+                <p class="text-sm text-secondary">Pay for tokens you didn't need</p>
+            </div>
+            <div class="token-impact-card glass-card p-4 text-center" style="opacity: 0; transform: translateY(20px);">
+                <i class="ph ph-timer text-3xl text-ios-orange mb-2"></i>
+                <p class="text-white font-bold">More Latency</p>
+                <p class="text-sm text-secondary">Longer processing time</p>
+            </div>
+            <div class="token-impact-card glass-card p-4 text-center" style="opacity: 0; transform: translateY(20px);">
+                <i class="ph ph-brain text-3xl text-ios-red mb-2"></i>
+                <p class="text-white font-bold">Less Room</p>
+                <p class="text-sm text-secondary">For actual work</p>
+            </div>
+        </div>
+    </div>
+</div>

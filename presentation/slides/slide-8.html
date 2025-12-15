@@ -1,0 +1,118 @@
+<!-- Slide 8: Context is Measured in Tokens -->
+<div class="slide" id="slide-8">
+    <div class="absolute top-24 left-8">
+        <span class="px-3 py-1 rounded-full bg-ios-blue/20 border border-ios-blue/30 text-ios-blue text-xs font-medium">
+            Module 1: The Context Window
+        </span>
+    </div>
+
+    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-8">
+        Context is Measured in Tokens
+    </h2>
+
+    <div class="w-full max-w-5xl">
+        <!-- Tokenization Demo -->
+        <div class="glass-card p-6 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-ios-purple/20 flex items-center justify-center">
+                    <i class="ph ph-text-aa text-xl text-ios-purple"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white">How Text Becomes Tokens</h3>
+                    <p class="text-xs text-tertiary">Tokens are chunks of text — roughly ¾ of a word on average</p>
+                </div>
+            </div>
+
+            <!-- Code-like display -->
+            <div class="p-4 rounded-xl bg-black/40 border border-white/10">
+                <p class="text-tertiary text-sm font-mono mb-3">// Example tokenization:</p>
+                <p class="text-secondary font-mono mb-4">"Hello, how are you doing today?"</p>
+                <div class="flex items-center gap-2 mb-3">
+                    <i class="ph ph-arrow-down text-ios-blue"></i>
+                    <span class="text-tertiary text-sm">becomes</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="token-box bg-ios-green">Hello</span>
+                    <span class="token-box bg-ios-purple">,</span>
+                    <span class="token-box bg-ios-blue"> how</span>
+                    <span class="token-box bg-ios-orange"> are</span>
+                    <span class="token-box bg-ios-green"> you</span>
+                    <span class="token-box bg-ios-purple"> doing</span>
+                    <span class="token-box bg-ios-blue"> today</span>
+                    <span class="token-box bg-ios-orange">?</span>
+                </div>
+                <p class="text-tertiary text-sm font-mono mt-4">
+                    <span class="text-white">"Hello, how are you doing today?"</span> = <span class="text-ios-green font-bold">8 tokens</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-3 gap-6 mb-8">
+            <div class="glass-card p-6 text-center">
+                <div class="text-5xl font-bold text-ios-blue mb-2">1</div>
+                <div class="text-lg text-white font-medium">word</div>
+                <div class="text-secondary text-sm mt-2">≈ 1.3 tokens</div>
+            </div>
+            <div class="glass-card p-6 text-center">
+                <div class="text-5xl font-bold text-ios-purple mb-2">1</div>
+                <div class="text-lg text-white font-medium">page</div>
+                <div class="text-secondary text-sm mt-2">≈ 500 tokens</div>
+            </div>
+            <div class="glass-card p-6 text-center">
+                <div class="text-5xl font-bold text-ios-orange mb-2">1</div>
+                <div class="text-lg text-white font-medium">book</div>
+                <div class="text-secondary text-sm mt-2">≈ 100,000 tokens</div>
+            </div>
+        </div>
+
+        <!-- Context Limits Comparison -->
+        <div class="glass-card p-6">
+            <h3 class="text-lg font-bold text-white mb-4">Context Window Sizes</h3>
+            <div class="flex items-end justify-center gap-8 h-40">
+                <div class="flex flex-col items-center">
+                    <div class="w-16 rounded-t-lg bg-gradient-to-t from-slate-600 to-slate-400" style="height: 30px;"></div>
+                    <div class="text-xs mt-2 text-center text-secondary">GPT-3.5<br/><span class="text-white font-mono">4K</span></div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 rounded-t-lg bg-gradient-to-t from-ios-blue to-blue-400" style="height: 60px;"></div>
+                    <div class="text-xs mt-2 text-center text-secondary">GPT-4<br/><span class="text-white font-mono">8K</span></div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 rounded-t-lg bg-gradient-to-t from-ios-green to-green-400" style="height: 100px;"></div>
+                    <div class="text-xs mt-2 text-center text-secondary">GPT-4 Turbo<br/><span class="text-white font-mono">128K</span></div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-16 rounded-t-lg bg-gradient-to-t from-ios-purple to-purple-400" style="height: 130px;"></div>
+                    <div class="text-xs mt-2 text-center text-secondary">Claude 3<br/><span class="text-white font-mono">200K</span></div>
+                </div>
+            </div>
+
+            <!-- Warning -->
+            <div class="mt-6 p-4 rounded-xl bg-ios-orange/10 border border-ios-orange/20">
+                <div class="flex items-start gap-3">
+                    <i class="ph ph-warning text-ios-orange text-xl mt-0.5"></i>
+                    <div>
+                        <p class="text-white font-medium">But here's the catch:</p>
+                        <p class="text-sm text-secondary mt-1">
+                            More tokens = <span class="text-ios-orange">more cost</span> + <span class="text-ios-orange">more latency</span>.
+                            Even with 200K available, using 150K when you only need 2K is wasteful.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.token-box {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+}
+</style>

@@ -2,13 +2,13 @@
 // ============================================
 
 let currentSlide = 0;
-const totalSlides = 7;
+const totalSlides = 16;
 
 // Load all slides dynamically
 async function loadSlides() {
     const container = document.getElementById('presentation');
 
-    for (let i = 0; i <= 6; i++) {
+    for (let i = 0; i <= 15; i++) {
         try {
             const response = await fetch(`slides/slide-${i}.html`);
             if (!response.ok) throw new Error(`Failed to load slide-${i}.html`);
@@ -132,4 +132,11 @@ function initializeSlideScripts() {
     if (typeof initSlide2Observer === 'function') initSlide2Observer();
     if (typeof initSlide5Observer === 'function') initSlide5Observer();
     if (typeof initSlide6Observer === 'function') initSlide6Observer();
+    if (typeof initSlide7Observer === 'function') initSlide7Observer();
+    if (typeof initSlide8Observer === 'function') initSlide8Observer();
+    if (typeof initSlide11Observer === 'function') initSlide11Observer();
+    if (typeof initSlide12Observer === 'function') initSlide12Observer();
+    if (typeof initSlide13Observer === 'function') initSlide13Observer();
+    if (typeof initSlide14Observer === 'function') initSlide14Observer();
+    if (typeof initSlide15Observer === 'function') initSlide15Observer();
 }

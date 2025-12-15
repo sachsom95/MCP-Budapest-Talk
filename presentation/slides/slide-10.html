@@ -1,0 +1,153 @@
+<!-- Slide 10: MCP Servers Expose Tools -->
+<div class="slide" id="slide-10">
+    <div class="absolute top-24 left-8">
+        <span class="px-3 py-1 rounded-full bg-ios-purple/20 border border-ios-purple/30 text-ios-purple text-xs font-medium">
+            Module 2: Anatomy of an MCP Tool
+        </span>
+    </div>
+
+    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-8">
+        MCP Servers Expose Tools
+    </h2>
+
+    <div class="grid grid-cols-2 gap-12 w-full max-w-6xl">
+        <!-- Left: Single MCP Server -->
+        <div class="flex flex-col justify-center">
+            <div class="glass-card p-6">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-ios-blue/20 flex items-center justify-center border border-ios-blue/30">
+                        <i class="ph ph-google-drive-logo text-2xl text-ios-blue"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Google Drive MCP Server</h3>
+                        <p class="text-sm text-tertiary">A typical MCP server</p>
+                    </div>
+                </div>
+
+                <!-- Tool Grid -->
+                <div class="grid grid-cols-2 gap-2 mb-4">
+                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                        <i class="ph ph-file text-ios-blue text-sm"></i>
+                        <span class="text-xs text-secondary font-mono">getDocument</span>
+                    </div>
+                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                        <i class="ph ph-magnifying-glass text-ios-blue text-sm"></i>
+                        <span class="text-xs text-secondary font-mono">searchFiles</span>
+                    </div>
+                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                        <i class="ph ph-plus text-ios-blue text-sm"></i>
+                        <span class="text-xs text-secondary font-mono">createFile</span>
+                    </div>
+                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                        <i class="ph ph-trash text-ios-blue text-sm"></i>
+                        <span class="text-xs text-secondary font-mono">deleteFile</span>
+                    </div>
+                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                        <i class="ph ph-share text-ios-blue text-sm"></i>
+                        <span class="text-xs text-secondary font-mono">shareFile</span>
+                    </div>
+                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                        <i class="ph ph-lock text-ios-blue text-sm"></i>
+                        <span class="text-xs text-secondary font-mono">getPermissions</span>
+                    </div>
+                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                        <i class="ph ph-folder text-ios-blue text-sm"></i>
+                        <span class="text-xs text-secondary font-mono">listFolders</span>
+                    </div>
+                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                        <i class="ph ph-arrows-left-right text-ios-blue text-sm"></i>
+                        <span class="text-xs text-secondary font-mono">moveFile</span>
+                    </div>
+                </div>
+
+                <div class="text-center p-3 rounded-xl bg-ios-blue/10 border border-ios-blue/20">
+                    <span class="text-ios-blue font-mono text-sm">+ 17 more tools...</span>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <span class="text-2xl font-bold text-white">25</span>
+                    <span class="text-secondary"> tools per server</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Multiple Servers -->
+        <div class="flex flex-col justify-center">
+            <div class="glass-card p-6">
+                <h3 class="text-xl font-bold text-white mb-4">Connect Multiple Servers...</h3>
+
+                <!-- Multiple MCP Servers -->
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-google-drive-logo text-xl text-ios-blue"></i>
+                            <span class="text-white font-medium">Google Drive</span>
+                        </div>
+                        <span class="text-secondary font-mono text-sm">25 tools</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-cloud text-xl text-ios-purple"></i>
+                            <span class="text-white font-medium">Salesforce</span>
+                        </div>
+                        <span class="text-secondary font-mono text-sm">32 tools</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-slack-logo text-xl text-ios-green"></i>
+                            <span class="text-white font-medium">Slack</span>
+                        </div>
+                        <span class="text-secondary font-mono text-sm">18 tools</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-github-logo text-xl text-white"></i>
+                            <span class="text-white font-medium">GitHub</span>
+                        </div>
+                        <span class="text-secondary font-mono text-sm">28 tools</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-database text-xl text-ios-orange"></i>
+                            <span class="text-white font-medium">PostgreSQL</span>
+                        </div>
+                        <span class="text-secondary font-mono text-sm">15 tools</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 border-dashed opacity-60">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-dots-three text-xl text-tertiary"></i>
+                            <span class="text-tertiary font-medium">More servers...</span>
+                        </div>
+                        <span class="text-tertiary font-mono text-sm">+ more</span>
+                    </div>
+                </div>
+
+                <!-- Total -->
+                <div class="p-4 rounded-xl bg-ios-orange/20 border border-ios-orange/30">
+                    <div class="flex items-center justify-between">
+                        <span class="text-white font-medium">Total tools exposed:</span>
+                        <span class="text-3xl font-bold text-ios-orange">118+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning -->
+            <div class="mt-4 p-4 rounded-xl bg-ios-red/10 border border-ios-red/20">
+                <p class="text-sm text-secondary text-center">
+                    <i class="ph ph-warning text-ios-red mr-2"></i>
+                    Enterprise setups can easily have <span class="text-ios-red font-bold">500+ tools</span> across dozens of servers
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.tool-item {
+    transition: all 0.2s ease;
+}
+.tool-item:hover {
+    background: rgba(41, 151, 255, 0.1);
+    border-color: rgba(41, 151, 255, 0.3);
+}
+</style>
