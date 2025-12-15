@@ -472,36 +472,28 @@ p, li {
     color: var(--text-primary);
 }
 
-/* Navigation Controls */
+/* Navigation Controls - Updated to Header */
 .controls {
-    position: fixed;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
     display: flex;
-    gap: 24px;
+    gap: 20px;
     align-items: center;
-    z-index: 100;
-    padding: 12px 24px;
-    border-radius: 999px;
-    background: rgba(20, 20, 20, 0.6);
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
     pointer-events: auto;
+    background: rgba(20, 20, 20, 0.3);
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.05);
 }
 
 .nav-btn {
     background: transparent;
     border: none;
     color: var(--text-secondary);
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     cursor: pointer;
-    font-size: 20px;
-    transition: all 0.3s var(--ease-out-expo);
+    font-size: 18px;
+    transition: all 0.2s var(--ease-out-expo);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -519,12 +511,13 @@ p, li {
 
 .slide-indicator {
     display: flex;
-    gap: 12px;
+    gap: 10px;
+    padding: 0 4px;
 }
 
 .dot-indicator {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
     background: rgba(255,255,255,0.2);
     cursor: pointer;
@@ -533,8 +526,8 @@ p, li {
 
 .dot-indicator.active {
     background: white;
-    transform: scale(1.2);
-    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    transform: scale(1.4);
+    box-shadow: 0 0 8px rgba(255,255,255,0.6);
 }
 
 /* Typing Indicator */
@@ -583,7 +576,7 @@ p, li {
     top: 0;
     left: 0;
     width: 100%;
-    padding: 2rem;
+    padding: 1.5rem 2.5rem; /* Increased padding for better spacing */
     z-index: 50;
     display: flex;
     justify-content: space-between;

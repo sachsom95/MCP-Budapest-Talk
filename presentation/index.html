@@ -66,23 +66,24 @@
             <div class="header-dot"></div>
             <span class="header-label">MCP Interactive</span>
         </div>
+
+        <!-- Navigation Controls (Moved to Header) -->
+        <div class="controls">
+            <button class="nav-btn" id="prevBtn" onclick="prevSlide()">
+                <i class="ph ph-caret-left"></i>
+            </button>
+            <div class="slide-indicator" id="indicator"></div>
+            <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
+                <i class="ph ph-caret-right"></i>
+            </button>
+        </div>
+
         <div class="header-slide-indicator" id="header-slide-indicator">01 / 07</div>
     </header>
 
     <!-- Presentation Container -->
     <div class="presentation" id="presentation">
         <!-- Slides will be loaded here dynamically -->
-    </div>
-
-    <!-- Navigation Controls -->
-    <div class="controls">
-        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">
-            <i class="ph ph-caret-left"></i>
-        </button>
-        <div class="slide-indicator" id="indicator"></div>
-        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
-            <i class="ph ph-caret-right"></i>
-        </button>
     </div>
 
     <!-- Core Scripts -->
