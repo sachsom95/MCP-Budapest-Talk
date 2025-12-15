@@ -1,0 +1,124 @@
+<!-- Slide 2: Tool Calling Concept with Sequence Diagram -->
+<div class="slide" id="slide-2">
+    <h2>Tool Calling: Bridging the Gap</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 30px; width: 100%; max-width: 1600px; height: 70%;">
+        <!-- Left: Key Terms -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="info-box" style="padding: 25px; height: fit-content;">
+                <h3 style="margin-bottom: 16px; font-size: 22px;">Key Terms</h3>
+                <div style="font-size: 16px; line-height: 2.2;">
+                    <p><span class="highlight">Client:</span><br/>Your application<br/><span style="font-size: 13px; color: #64748b;">(ChatGPT, Claude Desktop)</span></p>
+                    <p style="margin-top: 16px;"><span class="highlight">LLM Server:</span><br/>The AI model<br/><span style="font-size: 13px; color: #64748b;">(GPT-4, Claude)</span></p>
+                    <p style="margin-top: 16px;"><span class="highlight">Tool:</span><br/>A function Client executes</p>
+                </div>
+            </div>
+
+            <div class="info-box" style="padding: 25px; flex: 1;">
+                <h3 style="margin-bottom: 16px; font-size: 20px;">How It Works</h3>
+                <p style="font-size: 15px; line-height: 1.8; color: #cbd5e1;">
+                    Client sends LLM a list of available functions. LLM decides which to call. Client executes and returns results.
+                </p>
+            </div>
+        </div>
+
+        <!-- Center: Animated Sequence Diagram -->
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <svg id="sequenceDiagram" width="600" height="520" style="background: #1e293b; border-radius: 16px; border: 2px solid #334155;">
+                <!-- Actors -->
+                <g id="actors">
+                    <!-- User -->
+                    <rect x="20" y="15" width="70" height="45" rx="6" fill="#7c3aed" stroke="#a855f7" stroke-width="2"/>
+                    <text x="55" y="42" font-size="14" fill="#f1f5f9" text-anchor="middle" font-weight="600">User</text>
+
+                    <!-- Client -->
+                    <rect x="160" y="15" width="80" height="45" rx="6" fill="#0891b2" stroke="#06b6d4" stroke-width="2"/>
+                    <text x="200" y="38" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="600">Client</text>
+                    <text x="200" y="52" font-size="10" fill="#94a3b8" text-anchor="middle">(Your App)</text>
+
+                    <!-- LLM Server -->
+                    <rect x="330" y="15" width="80" height="45" rx="6" fill="#d97706" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="370" y="38" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="600">LLM</text>
+                    <text x="370" y="52" font-size="10" fill="#94a3b8" text-anchor="middle">(Server)</text>
+
+                    <!-- External API -->
+                    <rect x="490" y="15" width="90" height="45" rx="6" fill="#059669" stroke="#10b981" stroke-width="2"/>
+                    <text x="535" y="42" font-size="12" fill="#f1f5f9" text-anchor="middle" font-weight="600">Calendar API</text>
+                </g>
+
+                <!-- Lifelines -->
+                <line x1="55" y1="60" x2="55" y2="490" stroke="#475569" stroke-width="2" stroke-dasharray="5,5"/>
+                <line x1="200" y1="60" x2="200" y2="490" stroke="#475569" stroke-width="2" stroke-dasharray="5,5"/>
+                <line x1="370" y1="60" x2="370" y2="490" stroke="#475569" stroke-width="2" stroke-dasharray="5,5"/>
+                <line x1="535" y1="60" x2="535" y2="490" stroke="#475569" stroke-width="2" stroke-dasharray="5,5"/>
+
+                <!-- Messages (will be animated and clickable) -->
+                <g id="messages">
+                    <!-- 1. User -> Client -->
+                    <g id="msg1" opacity="0" style="cursor: pointer;" onclick="showPayload(1)">
+                        <line x1="55" y1="100" x2="200" y2="100" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowhead)"/>
+                        <text x="127" y="92" font-size="11" fill="#f1f5f9" text-anchor="middle">User question</text>
+                    </g>
+
+                    <!-- 2. Client -> LLM (with tools) -->
+                    <g id="msg2" opacity="0" style="cursor: pointer;" onclick="showPayload(2)">
+                        <line x1="200" y1="155" x2="370" y2="155" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowhead)"/>
+                        <text x="285" y="147" font-size="11" fill="#f1f5f9" text-anchor="middle">Request + Tools</text>
+                    </g>
+
+                    <!-- 3. LLM -> Client (tool call request) -->
+                    <g id="msg3" opacity="0" style="cursor: pointer;" onclick="showPayload(3)">
+                        <line x1="370" y1="215" x2="200" y2="215" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrowhead)"/>
+                        <text x="285" y="207" font-size="11" fill="#f1f5f9" text-anchor="middle">Tool Call</text>
+                    </g>
+
+                    <!-- 4. Client -> External API -->
+                    <g id="msg4" opacity="0" style="cursor: pointer;" onclick="showPayload(4)">
+                        <line x1="200" y1="275" x2="535" y2="275" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowhead)"/>
+                        <text x="367" y="267" font-size="11" fill="#f1f5f9" text-anchor="middle">Fetch Data</text>
+                    </g>
+
+                    <!-- 5. External API -> Client (data) -->
+                    <g id="msg5" opacity="0" style="cursor: pointer;" onclick="showPayload(5)">
+                        <line x1="535" y1="325" x2="200" y2="325" stroke="#10b981" stroke-width="3" marker-end="url(#arrowhead)"/>
+                        <text x="367" y="317" font-size="11" fill="#f1f5f9" text-anchor="middle">Return Data</text>
+                    </g>
+
+                    <!-- 6. Client -> LLM (results) -->
+                    <g id="msg6" opacity="0" style="cursor: pointer;" onclick="showPayload(6)">
+                        <line x1="200" y1="385" x2="370" y2="385" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowhead)"/>
+                        <text x="285" y="377" font-size="11" fill="#f1f5f9" text-anchor="middle">Tool Results</text>
+                    </g>
+
+                    <!-- 7. LLM -> User (response) -->
+                    <g id="msg7" opacity="0" style="cursor: pointer;" onclick="showPayload(7)">
+                        <line x1="370" y1="445" x2="55" y2="445" stroke="#10b981" stroke-width="3" marker-end="url(#arrowhead)"/>
+                        <text x="212" y="437" font-size="11" fill="#f1f5f9" text-anchor="middle">Response</text>
+                    </g>
+                </g>
+
+                <!-- Arrow marker definition -->
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                        <polygon points="0 0, 10 3, 0 6" fill="#f1f5f9"/>
+                    </marker>
+                </defs>
+            </svg>
+
+            <!-- Play button -->
+            <button class="action-btn" id="playSequenceBtn" onclick="playSequenceDiagram()" style="margin-top: 15px; padding: 12px 30px; font-size: 16px;">
+                ▶ Play Sequence
+            </button>
+        </div>
+
+        <!-- Right: Payload Display (Always Visible) -->
+        <div class="info-box" style="padding: 25px; display: flex; flex-direction: column; height: 100%; overflow: hidden;">
+            <h3 style="margin-bottom: 16px; font-size: 20px;">Payload</h3>
+            <div id="payloadDisplay" style="flex: 1; overflow-y: auto; background: #0a0e27; padding: 16px; border-radius: 8px; border: 1px solid #334155;">
+                <pre id="payloadContent" style="font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.6; color: #10b981; white-space: pre-wrap; word-wrap: break-word; margin: 0;">Click on any arrow to see its payload...</pre>
+            </div>
+            <p style="margin-top: 12px; font-size: 13px; color: #64748b; text-align: center; flex-shrink: 0;">
+                Click arrows to inspect data
+            </p>
+        </div>
+    </div>
+</div>

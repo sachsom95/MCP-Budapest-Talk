@@ -1,0 +1,86 @@
+<!-- Slide 3: Tool Calling Demo - Dual Panel Animation -->
+<div class="slide" id="slide-3">
+    <h2>Tool Calling: The First Breakthrough</h2>
+    <div class="dual-panel">
+        <!-- Left: Architecture Flow -->
+        <div class="flow-panel">
+            <h3 style="text-align: center; margin-bottom: 20px;">How It Works</h3>
+            <div class="flow-step" id="step-0">
+                <div class="step-label">1. USER REQUEST</div>
+                <div class="step-content">
+                    User: "What's on my calendar today?"
+                </div>
+            </div>
+            <div class="flow-step" id="step-1">
+                <div class="step-label">2. CLIENT → LLM</div>
+                <div class="step-content">
+                    Client sends request to LLM with available tools
+                </div>
+                <div class="code-block">
+<span class="json-key">"tools"</span>: [
+  {
+    <span class="json-key">"name"</span>: <span class="json-string">"get_calendar"</span>,
+    <span class="json-key">"description"</span>: <span class="json-string">"Get calendar events"</span>
+  }
+]</div>
+            </div>
+            <div class="flow-step" id="step-2">
+                <div class="step-label">3. LLM DECIDES</div>
+                <div class="step-content">
+                    LLM realizes it needs to call a tool
+                </div>
+            </div>
+            <div class="flow-step" id="step-3">
+                <div class="step-label">4. LLM → CLIENT (TOOL CALL)</div>
+                <div class="step-content">
+                    LLM responds with tool call request
+                </div>
+                <div class="code-block">
+{
+  <span class="json-key">"tool"</span>: <span class="json-string">"get_calendar"</span>,
+  <span class="json-key">"parameters"</span>: {
+    <span class="json-key">"date"</span>: <span class="json-string">"2025-11-10"</span>
+  }
+}</div>
+            </div>
+            <div class="flow-step" id="step-4">
+                <div class="step-label">5. CLIENT EXECUTES</div>
+                <div class="step-content">
+                    Client runs the tool and gets data
+                </div>
+                <div class="code-block">
+{
+  <span class="json-key">"events"</span>: [
+    <span class="json-string">"9am: Team Standup"</span>,
+    <span class="json-string">"2pm: Design Review"</span>
+  ]
+}</div>
+            </div>
+            <div class="flow-step" id="step-5">
+                <div class="step-label">6. CLIENT → LLM (RESULTS)</div>
+                <div class="step-content">
+                    Client sends tool results back to LLM
+                </div>
+            </div>
+            <div class="flow-step" id="step-6">
+                <div class="step-label">7. LLM RESPONDS</div>
+                <div class="step-content">
+                    LLM uses the data to form a natural response
+                </div>
+                <div class="code-block" style="background: #1e3a5f; border-color: #10b981;">
+<span class="json-string">"You have 2 meetings today:
+- 9am: Team Standup
+- 2pm: Design Review"</span></div>
+            </div>
+        </div>
+
+        <!-- Right: Live Chat Simulation -->
+        <div style="display: flex; flex-direction: column;">
+            <h3 style="text-align: center; margin-bottom: 20px;">Live Demo</h3>
+            <div class="chat-container" style="flex: 1;">
+                <div class="chat-messages" id="chatMessages2"></div>
+            </div>
+            <button class="action-btn" id="runToolDemo" onclick="runToolCallingDemo()">▶ Run Tool Calling Demo</button>
+        </div>
+    </div>
+</div>

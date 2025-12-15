@@ -1,0 +1,220 @@
+<!-- Slide 5: Introducing MCP -->
+<div class="slide" id="slide-5">
+    <h2 style="margin-bottom: 30px;">The Solution: Model Context Protocol</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 30px; width: 100%; max-width: 1600px; height: 70%;">
+
+        <!-- Left Panel: Progressive Explanation -->
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+            <div class="info-box">
+                <!-- MCP Explanation 1 -->
+                <div class="mcp-explanation-step" id="mcp-explanation-0">
+                    <h3>The Problem</h3>
+                    <p style="font-size: 17px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
+                        Every LLM vendor has different APIs for tool calling.
+                    </p>
+                    <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
+                        Switching from OpenAI to Anthropic? <span style="color: #f59e0b; font-weight: 600;">Rewrite all integration code.</span>
+                    </p>
+                </div>
+
+                <!-- MCP Explanation 2 -->
+                <div class="mcp-explanation-step" id="mcp-explanation-1" style="display: none;">
+                    <h3>What is MCP?</h3>
+                    <p style="font-size: 17px; line-height: 1.7; margin-top: 16px; color: #cbd5e1;">
+                        <span class="highlight">Model Context Protocol</span> is an open-source standard for connecting AI applications to external systems.
+                    </p>
+                    <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
+                        It provides a <strong>universal interface</strong> between AI apps and data sources, tools, and workflows.
+                    </p>
+                </div>
+
+                <!-- MCP Explanation 3 -->
+                <div class="mcp-explanation-step" id="mcp-explanation-2" style="display: none;">
+                    <h3>The USB-C Analogy</h3>
+                    <div style="margin-top: 16px; background: linear-gradient(135deg, #1e3a5f, #2d1b4e); padding: 20px; border-radius: 10px; border: 2px solid #06b6d4;">
+                        <p style="font-size: 18px; line-height: 1.7; color: #f1f5f9;">
+                            <span class="highlight">MCP is like USB-C for AI</span>
+                        </p>
+                        <p style="font-size: 15px; line-height: 1.7; margin-top: 12px; color: #94a3b8;">
+                            Just as USB-C provides one standard connector for all devices, MCP provides one standard protocol for all AI applications.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- MCP Explanation 4 -->
+                <div class="mcp-explanation-step" id="mcp-explanation-3" style="display: none;">
+                    <h3>The Impact</h3>
+                    <p style="font-size: 17px; line-height: 1.7; margin-top: 16px;">
+                        <span style="color: #10b981;">✓</span> <strong>Write once, use everywhere</strong><br/>
+                        Build integrations that work with any LLM
+                    </p>
+                    <p style="font-size: 17px; line-height: 1.7; margin-top: 14px;">
+                        <span style="color: #10b981;">✓</span> <strong>Switch models freely</strong><br/>
+                        No code changes needed
+                    </p>
+                    <p style="font-size: 17px; line-height: 1.7; margin-top: 14px;">
+                        <span style="color: #10b981;">✓</span> <strong>Rich ecosystem</strong><br/>
+                        Connect to any data source or tool
+                    </p>
+                </div>
+
+                <!-- Control Button -->
+                <div style="margin-top: 30px; display: flex; gap: 16px; justify-content: center;">
+                    <button class="action-btn" id="nextMcpBtn" onclick="nextMcpExplanation()">
+                        Next →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Panel: Animated Architecture Diagram -->
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <svg id="mcpArchitecture" width="600" height="550" style="background: #1e293b; border-radius: 16px; border: 2px solid #334155;">
+                <!-- AI Applications (Top Layer) -->
+                <g id="ai-apps">
+                    <text x="300" y="30" font-size="14" fill="#94a3b8" text-anchor="middle" font-weight="600">AI Applications</text>
+
+                    <!-- Claude -->
+                    <rect id="app-claude" x="50" y="50" width="100" height="50" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2" opacity="0.3"/>
+                    <text x="100" y="75" font-size="13" fill="#a855f7" text-anchor="middle" font-weight="600">Claude</text>
+                    <text x="100" y="90" font-size="10" fill="#94a3b8" text-anchor="middle">Desktop</text>
+
+                    <!-- ChatGPT -->
+                    <rect id="app-chatgpt" x="180" y="50" width="100" height="50" rx="8" fill="#1e293b" stroke="#10a37f" stroke-width="2" opacity="0.3"/>
+                    <text x="230" y="75" font-size="13" fill="#10a37f" text-anchor="middle" font-weight="600">ChatGPT</text>
+                    <text x="230" y="90" font-size="10" fill="#94a3b8" text-anchor="middle">Plus</text>
+
+                    <!-- Your App -->
+                    <rect id="app-custom" x="320" y="50" width="100" height="50" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2" opacity="0.3"/>
+                    <text x="370" y="75" font-size="13" fill="#06b6d4" text-anchor="middle" font-weight="600">Your App</text>
+                    <text x="370" y="90" font-size="10" fill="#94a3b8" text-anchor="middle">Custom</text>
+
+                    <!-- More -->
+                    <rect id="app-more" x="450" y="50" width="100" height="50" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5" opacity="0.3"/>
+                    <text x="500" y="80" font-size="13" fill="#64748b" text-anchor="middle" font-weight="600">More...</text>
+                </g>
+
+                <!-- MCP Layer (Middle) -->
+                <g id="mcp-layer">
+                    <rect id="mcp-box" x="50" y="180" width="500" height="80" rx="12" fill="url(#mcpGradient)" stroke="#06b6d4" stroke-width="3" opacity="0"/>
+                    <text x="300" y="215" font-size="24" fill="#f1f5f9" text-anchor="middle" font-weight="700" opacity="0" id="mcp-text">MCP</text>
+                    <text x="300" y="240" font-size="13" fill="#cbd5e1" text-anchor="middle" opacity="0" id="mcp-subtext">Universal Standard Protocol</text>
+                </g>
+
+                <!-- Connection Lines from Apps to MCP -->
+                <g id="app-connections">
+                    <line id="line-app1" x1="100" y1="100" x2="100" y2="180" stroke="#a855f7" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                    </line>
+                    <line id="line-app2" x1="230" y1="100" x2="230" y2="180" stroke="#10a37f" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                    </line>
+                    <line id="line-app3" x1="370" y1="100" x2="370" y2="180" stroke="#06b6d4" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                    </line>
+                    <line id="line-app4" x1="500" y1="100" x2="500" y2="180" stroke="#64748b" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                    </line>
+                </g>
+
+                <!-- Resources (Bottom Layer) -->
+                <g id="resources">
+                    <text x="300" y="310" font-size="14" fill="#94a3b8" text-anchor="middle" font-weight="600">Resources</text>
+
+                    <!-- Calendar -->
+                    <g id="resource-calendar" opacity="0.3">
+                        <rect x="40" y="330" width="90" height="60" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                        <text x="85" y="355" font-size="12" fill="#10b981" text-anchor="middle" font-weight="600">Calendar</text>
+                        <text x="85" y="375" font-size="10" fill="#94a3b8" text-anchor="middle">Google Cal</text>
+                    </g>
+
+                    <!-- Files -->
+                    <g id="resource-files" opacity="0.3">
+                        <rect x="160" y="330" width="90" height="60" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+                        <text x="205" y="355" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="600">Files</text>
+                        <text x="205" y="375" font-size="10" fill="#94a3b8" text-anchor="middle">Local FS</text>
+                    </g>
+
+                    <!-- Database -->
+                    <g id="resource-database" opacity="0.3">
+                        <rect x="280" y="330" width="90" height="60" rx="8" fill="#1e293b" stroke="#7c3aed" stroke-width="2"/>
+                        <text x="325" y="355" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="600">Database</text>
+                        <text x="325" y="375" font-size="10" fill="#94a3b8" text-anchor="middle">PostgreSQL</text>
+                    </g>
+
+                    <!-- APIs -->
+                    <g id="resource-api" opacity="0.3">
+                        <rect x="400" y="330" width="90" height="60" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+                        <text x="445" y="355" font-size="12" fill="#06b6d4" text-anchor="middle" font-weight="600">APIs</text>
+                        <text x="445" y="375" font-size="10" fill="#94a3b8" text-anchor="middle">REST/GraphQL</text>
+                    </g>
+
+                    <!-- More -->
+                    <rect x="510" y="330" width="50" height="60" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5" opacity="0.3"/>
+                    <text x="535" y="365" font-size="11" fill="#64748b" text-anchor="middle" font-weight="600">...</text>
+                </g>
+
+                <!-- Connection Lines from MCP to Resources -->
+                <g id="resource-connections">
+                    <line id="line-res1" x1="85" y1="260" x2="85" y2="330" stroke="#10b981" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                    </line>
+                    <line id="line-res2" x1="205" y1="260" x2="205" y2="330" stroke="#f59e0b" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                    </line>
+                    <line id="line-res3" x1="325" y1="260" x2="325" y2="330" stroke="#7c3aed" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                    </line>
+                    <line id="line-res4" x1="445" y1="260" x2="445" y2="330" stroke="#06b6d4" stroke-width="3" opacity="0" stroke-dasharray="5,5">
+                        <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+                    </line>
+                </g>
+
+                <!-- Gradient definition -->
+                <defs>
+                    <linearGradient id="mcpGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#2d1b4e;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <!-- Play button -->
+            <button class="action-btn" id="playMcpBtn" onclick="playMcpAnimation()" style="margin-top: 15px; padding: 12px 30px; font-size: 16px;">
+                ▶ Play Animation
+            </button>
+        </div>
+
+        <!-- Right Panel: Benefits -->
+        <div class="info-box" style="padding: 25px; display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="margin-bottom: 20px; font-size: 22px; text-align: center;">What MCP Enables</h3>
+
+            <div id="benefit-1" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
+                <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #06b6d4;">
+                    <h4 style="font-size: 17px; color: #06b6d4; margin-bottom: 8px;">Data Sources</h4>
+                    <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+                        Files, databases, APIs — all accessible through one standard interface
+                    </p>
+                </div>
+            </div>
+
+            <div id="benefit-2" style="margin-bottom: 20px; opacity: 0.3; transition: opacity 0.5s;">
+                <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #7c3aed;">
+                    <h4 style="font-size: 17px; color: #7c3aed; margin-bottom: 8px;">Tools</h4>
+                    <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+                        Search engines, calculators, external services — plug and play
+                    </p>
+                </div>
+            </div>
+
+            <div id="benefit-3" style="opacity: 0.3; transition: opacity 0.5s;">
+                <div style="background: #0f172a; padding: 18px; border-radius: 10px; border-left: 4px solid #10b981;">
+                    <h4 style="font-size: 17px; color: #10b981; margin-bottom: 8px;">Workflows</h4>
+                    <p style="font-size: 14px; line-height: 1.6; color: #cbd5e1;">
+                        Specialized prompts and automation pipelines — reusable across all LLMs
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
