@@ -22,14 +22,27 @@
                 },
                 extend: {
                     colors: {
-                        bg: '#050505',
-                        card: '#111111',
-                        border: '#222222',
-                        accent: '#3b82f6',
+                        ios: {
+                            bg: '#000000',
+                            card: 'rgba(28, 28, 30, 0.6)',
+                            blue: '#0A84FF',
+                            purple: '#BF5AF2',
+                            indigo: '#5E5CE6',
+                            green: '#32D74B',
+                            orange: '#FF9F0A',
+                            red: '#FF453A',
+                            gray: '#98989D',
+                            border: 'rgba(255, 255, 255, 0.1)'
+                        }
                     },
                     boxShadow: {
-                        'glow': '0 0 20px rgba(59, 130, 246, 0.15)',
-                        'glow-success': '0 0 20px rgba(34, 197, 94, 0.15)',
+                        'glow': '0 0 20px rgba(10, 132, 255, 0.3)',
+                        'glow-purple': '0 0 20px rgba(191, 90, 242, 0.3)',
+                        'glow-green': '0 0 20px rgba(50, 215, 75, 0.3)',
+                    },
+                    backdropBlur: {
+                        'xl': '20px',
+                        '2xl': '40px',
                     }
                 }
             }
@@ -40,18 +53,16 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <!-- Background Elements -->
-    <div style="position: fixed; inset: 0; z-index: 0;">
-        <div class="bg-grid" style="position: absolute; inset: 0;"></div>
-        <div class="bg-orb bg-orb-blue"></div>
-        <div class="bg-orb bg-orb-purple"></div>
-    </div>
+    <!-- Animated Background Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
 
     <!-- Header -->
     <header class="header">
-        <div class="glass header-badge">
+        <div class="header-badge glass-card">
             <div class="header-dot"></div>
-            <span class="header-label">MCP INTERACTIVE</span>
+            <span class="header-label">MCP Interactive</span>
         </div>
         <div class="header-slide-indicator" id="header-slide-indicator">01 / 07</div>
     </header>

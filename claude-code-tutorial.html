@@ -268,7 +268,7 @@
         
         <div class="slide active" id="slide-0">
             <div class="flex flex-col items-center justify-center text-center max-w-4xl">
-                <div class="mb-8 text-[120px] animate-pulse filter drop-shadow-[0_0_30px_rgba(94,92,230,0.4)]">🤖</div>
+                <div class="mb-8 text-[120px] filter drop-shadow-[0_0_30px_rgba(94,92,230,0.4)]">⚡</div>
                 <h1 class="text-8xl mb-6 tracking-tight text-glow">Claude Code</h1>
                 <p class="text-3xl text-ios-gray font-light tracking-wide mb-12">The AI-powered development partner</p>
                 <div class="flex gap-4 opacity-60">
@@ -493,18 +493,37 @@
                     <p class="text-2xl text-gray-400 leading-relaxed mb-8">
                         Measure twice, cut once. Claude outlines the strategy before touching a single line of code.
                     </p>
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/5">
-                            <div class="w-8 h-8 rounded-full bg-ios-blue flex items-center justify-center text-xs font-bold">1</div>
-                            <span class="font-medium">Deep context gathering</span>
+
+                    <div class="glass-card p-6 mb-6">
+                        <label class="text-sm text-gray-400 mb-2 block">Try a task:</label>
+                        <input
+                            type="text"
+                            id="plan-input"
+                            class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-ios-purple transition-colors mb-4"
+                            placeholder="e.g., Add dark mode toggle to settings"
+                        />
+                        <div class="flex gap-2 flex-wrap mb-3">
+                            <button onclick="setPlanTask('Add dark mode toggle')" class="text-xs px-3 py-1 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-colors">Dark mode</button>
+                            <button onclick="setPlanTask('Implement user authentication')" class="text-xs px-3 py-1 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-colors">Auth system</button>
+                            <button onclick="setPlanTask('Add real-time notifications')" class="text-xs px-3 py-1 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-colors">Notifications</button>
                         </div>
-                        <div class="flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/5">
-                            <div class="w-8 h-8 rounded-full bg-ios-purple flex items-center justify-center text-xs font-bold">2</div>
-                            <span class="font-medium">Step-by-step architectural plan</span>
+                        <button onclick="startPlanning()" class="ios-btn primary w-full">
+                            Generate Plan
+                        </button>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-gray-400">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-ios-blue/20 text-ios-blue flex items-center justify-center text-xs">1</div>
+                            <span>Analyzes codebase context</span>
                         </div>
-                        <div class="flex items-center gap-4 p-4 bg-white/5 rounded-xl border border-white/5">
-                            <div class="w-8 h-8 rounded-full bg-ios-green flex items-center justify-center text-xs font-bold">3</div>
-                            <span class="font-medium">User sign-off required</span>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-ios-purple/20 text-ios-purple flex items-center justify-center text-xs">2</div>
+                            <span>Generates implementation steps</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-ios-green/20 text-ios-green flex items-center justify-center text-xs">3</div>
+                            <span>Awaits your approval</span>
                         </div>
                     </div>
                 </div>
@@ -514,29 +533,10 @@
                         <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
                         <div class="ml-auto text-xs text-ios-purple font-bold">PLANNING MODE</div>
                     </div>
-                    <div class="p-8 overflow-y-auto h-full font-mono text-sm scroll-smooth">
-                        <div class="text-ios-purple font-bold text-lg mb-4">📋 Mission: Add Rainbow Toolbar</div>
-                        
-                        <div class="space-y-6">
-                            <div class="pl-4 border-l-2 border-gray-700">
-                                <div class="text-gray-400 mb-1">Thinking...</div>
-                                <div class="text-white">I need to check the existing Toolbar component structure first.</div>
-                            </div>
-
-                            <div class="pl-4 border-l-2 border-ios-blue">
-                                <div class="text-ios-blue font-bold mb-2">Step 1: Exploration</div>
-                                <div class="text-gray-300">Read <span class="text-ios-orange">src/components/Toolbar.tsx</span> to identify DOM structure.</div>
-                            </div>
-
-                            <div class="pl-4 border-l-2 border-ios-blue">
-                                <div class="text-ios-blue font-bold mb-2">Step 2: Implementation</div>
-                                <div class="text-gray-300">Add CSS keyframes for gradient animation in <span class="text-ios-orange">src/styles/global.css</span>.</div>
-                            </div>
-                            
-                            <div class="p-4 bg-ios-green/10 border border-ios-green/20 rounded text-center mt-8">
-                                <div class="text-ios-green font-bold mb-1">Plan Ready</div>
-                                <div class="text-xs text-gray-400">Press Enter to Execute</div>
-                            </div>
+                    <div class="p-8 overflow-y-auto h-full font-mono text-sm scroll-smooth" id="plan-output">
+                        <div class="text-gray-500 text-center mt-20">
+                            <div class="text-4xl mb-4">📋</div>
+                            <div>Enter a task above to see Claude plan it out...</div>
                         </div>
                     </div>
                 </div>
@@ -782,6 +782,21 @@
                 document.getElementById('diagram-status').textContent = "Waiting to start...";
             }
 
+            if(index === 5) { // Plan Mode
+                // Reset plan input and output
+                const planInput = document.getElementById('plan-input');
+                const planOutput = document.getElementById('plan-output');
+                if (planInput) planInput.value = '';
+                if (planOutput) {
+                    planOutput.innerHTML = `
+                        <div class="text-gray-500 text-center mt-20">
+                            <div class="text-4xl mb-4">📋</div>
+                            <div>Enter a task above to see Claude plan it out...</div>
+                        </div>
+                    `;
+                }
+            }
+
             if(index === 6) { // Context
                 document.getElementById('context-bar-fill').style.width = '0%';
                 document.getElementById('context-percentage').textContent = '0%';
@@ -912,6 +927,128 @@
             
             contextVal = 15;
         }
+
+        // Slide 5 Logic - Interactive Planning
+        const planTemplates = {
+            'Add dark mode toggle': {
+                thinking: "Let me analyze the theme system and component structure...",
+                steps: [
+                    { title: "Step 1: Explore Theme System", desc: "Read <span class='text-ios-orange'>src/styles/theme.ts</span> and identify current color variables" },
+                    { title: "Step 2: Create Dark Theme", desc: "Define dark color palette in theme config with proper contrast ratios" },
+                    { title: "Step 3: Build Toggle Component", desc: "Create <span class='text-ios-orange'>ThemeToggle.tsx</span> with sun/moon icon animation" },
+                    { title: "Step 4: Add State Management", desc: "Implement theme state using localStorage for persistence" },
+                    { title: "Step 5: Update Settings UI", desc: "Integrate toggle into <span class='text-ios-orange'>Settings.tsx</span> navigation bar" }
+                ]
+            },
+            'Implement user authentication': {
+                thinking: "I need to design a secure auth flow with proper token management...",
+                steps: [
+                    { title: "Step 1: Design Auth Strategy", desc: "Choose JWT-based authentication with refresh tokens" },
+                    { title: "Step 2: Set Up Backend Routes", desc: "Create POST /auth/login and /auth/register endpoints" },
+                    { title: "Step 3: Create Auth Context", desc: "Build React context in <span class='text-ios-orange'>src/contexts/AuthContext.tsx</span>" },
+                    { title: "Step 4: Build Login Form", desc: "Design form with email validation and password strength indicator" },
+                    { title: "Step 5: Add Protected Routes", desc: "Wrap private routes with authentication guard component" },
+                    { title: "Step 6: Implement Token Refresh", desc: "Add automatic token refresh logic before expiration" }
+                ]
+            },
+            'Add real-time notifications': {
+                thinking: "Real-time requires WebSocket connection and proper state sync...",
+                steps: [
+                    { title: "Step 1: Set Up WebSocket Server", desc: "Configure Socket.io server with room-based messaging" },
+                    { title: "Step 2: Create Notification Model", desc: "Define schema in <span class='text-ios-orange'>models/Notification.ts</span> with type and status" },
+                    { title: "Step 3: Build Toast Component", desc: "Create dismissible toast UI in <span class='text-ios-orange'>components/Toast.tsx</span>" },
+                    { title: "Step 4: Connect to WebSocket", desc: "Initialize Socket.io client connection with auto-reconnect" },
+                    { title: "Step 5: Handle Events", desc: "Listen for notification events and update state reactively" },
+                    { title: "Step 6: Add Notification Center", desc: "Build inbox view showing all notifications with read/unread state" }
+                ]
+            }
+        };
+
+        function setPlanTask(task) {
+            document.getElementById('plan-input').value = task;
+        }
+
+        function startPlanning() {
+            const input = document.getElementById('plan-input').value.trim();
+            if (!input) return;
+
+            const output = document.getElementById('plan-output');
+            output.innerHTML = '';
+
+            // Find matching template or use default
+            let template = planTemplates[input] || {
+                thinking: "Analyzing requirements and codebase structure...",
+                steps: [
+                    { title: "Step 1: Research", desc: "Investigate existing implementations and best practices" },
+                    { title: "Step 2: Design", desc: "Plan architecture and component structure" },
+                    { title: "Step 3: Implement", desc: "Write code following project conventions" },
+                    { title: "Step 4: Test", desc: "Add unit tests and verify functionality" }
+                ]
+            };
+
+            const tl = gsap.timeline();
+
+            // Show task
+            const taskEl = document.createElement('div');
+            taskEl.className = 'text-ios-purple font-bold text-lg mb-4';
+            taskEl.innerHTML = `📋 Mission: ${input}`;
+            output.appendChild(taskEl);
+            gsap.from(taskEl, { opacity: 0, y: 10, duration: 0.3 });
+
+            // Thinking phase
+            const thinkEl = document.createElement('div');
+            thinkEl.className = 'pl-4 border-l-2 border-gray-700 mb-6 mt-6';
+            thinkEl.innerHTML = `
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-2 h-2 bg-gray-400 rounded-full animate-pulse"></div>
+                    <div class="text-gray-400">Thinking...</div>
+                </div>
+                <div class="text-white">${template.thinking}</div>
+            `;
+
+            tl.add(() => {
+                output.appendChild(thinkEl);
+                gsap.from(thinkEl, { opacity: 0, x: -10, duration: 0.4 });
+            }, 0.5);
+
+            // Add steps progressively
+            template.steps.forEach((step, i) => {
+                tl.add(() => {
+                    const stepEl = document.createElement('div');
+                    stepEl.className = 'pl-4 border-l-2 border-ios-blue mb-4';
+                    stepEl.innerHTML = `
+                        <div class="text-ios-blue font-bold mb-2">${step.title}</div>
+                        <div class="text-gray-300">${step.desc}</div>
+                    `;
+                    output.appendChild(stepEl);
+                    gsap.from(stepEl, { opacity: 0, x: -10, duration: 0.4 });
+                    output.scrollTop = output.scrollHeight;
+                }, 1.5 + i * 0.8);
+            });
+
+            // Final ready message
+            tl.add(() => {
+                const readyEl = document.createElement('div');
+                readyEl.className = 'p-4 bg-ios-green/10 border border-ios-green/20 rounded text-center mt-6';
+                readyEl.innerHTML = `
+                    <div class="text-ios-green font-bold mb-1">✓ Plan Ready</div>
+                    <div class="text-xs text-gray-400">Press Enter to Execute</div>
+                `;
+                output.appendChild(readyEl);
+                gsap.from(readyEl, { opacity: 0, scale: 0.95, duration: 0.5 });
+                output.scrollTop = output.scrollHeight;
+            }, 2 + template.steps.length * 0.8);
+        }
+
+        // Allow Enter key to trigger planning
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('plan-input');
+            if (input) {
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') startPlanning();
+                });
+            }
+        });
 
         // Slide 8 Logic
         function simulateBuild() {
