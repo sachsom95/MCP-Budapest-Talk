@@ -6,33 +6,39 @@ function initSlide9Interactions() {
     if (!slide) return;
 
     const hoverItems = slide.querySelectorAll('.context-layer-hover');
+    const defaultChat = document.getElementById('default-chat');
+    const hiddenContents = slide.querySelectorAll('.hidden-content');
 
     hoverItems.forEach(item => {
         const revealId = item.dataset.reveal;
         const revealEl = document.getElementById(`reveal-${revealId}`);
         const chatEl = slide.querySelector(`[data-chat="${revealId}"]`);
 
-        // Remove any existing listeners first
-        item.onmouseenter = null;
-        item.onmouseleave = null;
-
         item.addEventListener('mouseenter', () => {
-            // Show reveal overlay for hidden items
+            // For hidden items (system-instructions, tool-definitions, tool-call, tool-result)
+            // Show the expanded content and hide the default chat
             if (revealEl) {
-                revealEl.style.opacity = '1';
-                revealEl.style.pointerEvents = 'auto';
+                // Hide default chat
+                if (defaultChat) defaultChat.classList.add('hidden');
+                // Hide all other reveals
+                hiddenContents.forEach(el => el.classList.add('hidden'));
+                // Show this reveal
+                revealEl.classList.remove('hidden');
             }
-            // Highlight corresponding chat item
+
+            // For visible items, just highlight them
             if (chatEl) {
                 chatEl.classList.add('highlighted');
             }
         });
 
         item.addEventListener('mouseleave', () => {
+            // Hide all reveals and show default chat
             if (revealEl) {
-                revealEl.style.opacity = '0';
-                revealEl.style.pointerEvents = 'none';
+                revealEl.classList.add('hidden');
+                if (defaultChat) defaultChat.classList.remove('hidden');
             }
+
             if (chatEl) {
                 chatEl.classList.remove('highlighted');
             }
