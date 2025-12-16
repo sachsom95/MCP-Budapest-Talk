@@ -2,13 +2,13 @@
 // ============================================
 
 let currentSlide = 0;
-const totalSlides = 13;
+const totalSlides = 15;
 
 // Load all slides dynamically
 async function loadSlides() {
     const container = document.getElementById('presentation');
 
-    for (let i = 0; i <= 12; i++) {
+    for (let i = 0; i <= 14; i++) {
         try {
             const response = await fetch(`slides/slide-${i}.html?t=${Date.now()}`);
             if (!response.ok) throw new Error(`Failed to load slide-${i}.html`);
