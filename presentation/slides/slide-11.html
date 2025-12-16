@@ -1,139 +1,73 @@
-<!-- Slide 11: Anatomy of a Tool Definition -->
+<!-- Slide 11: Problem #1: Upfront Loading -->
 <div class="slide" id="slide-11">
     <div class="absolute top-24 left-8">
-        <span class="px-3 py-1 rounded-full bg-ios-purple/20 border border-ios-purple/30 text-ios-purple text-xs font-medium">
-            Module 2: Anatomy of an MCP Tool
+        <span class="px-3 py-1 rounded-full bg-ios-red/20 border border-ios-red/30 text-ios-red text-xs font-medium">
+            Problem #1: Why It Matters
         </span>
     </div>
 
-    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-8">
-        Anatomy of a Tool Definition
+    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-4">
+        Problem #1: Upfront Loading
     </h2>
+    <p class="text-xl text-secondary mb-8">All tools loaded before you ask anything</p>
 
-    <div class="grid grid-cols-2 gap-12 w-full max-w-6xl">
-        <!-- Left: Code Block -->
-        <div class="flex flex-col justify-center">
-            <div class="glass-card p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl flex items-center justify-center border" id="toolDefIcon">
-                            <i class="ph ph-google-drive-logo text-xl text-ios-blue" id="toolDefIconInner"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-white" id="toolDefName">gdrive.getDocument</h3>
-                            <p class="text-xs text-tertiary">Tool definition sent to AI</p>
-                        </div>
-                    </div>
-                    <!-- Token Badge -->
-                    <div class="px-3 py-1.5 rounded-full bg-ios-orange/20 border border-ios-orange/30">
-                        <span class="text-ios-orange text-sm font-bold" id="tokenBadge">~150 tokens</span>
-                    </div>
-                </div>
+    <div class="w-full max-w-4xl">
+        <!-- The Waiter Analogy - Centered -->
+        <div class="glass-card p-8 mb-8">
+            <h3 class="text-2xl font-bold text-white mb-6 text-center">The Waiter Analogy</h3>
 
-                <!-- Code Display -->
-                <div class="p-4 rounded-xl bg-black/60 border border-white/10 font-mono text-sm overflow-hidden" id="codeDisplay">
-                    <!-- Code will be populated by JS -->
+            <div class="p-6 rounded-2xl bg-ios-blue/10 border border-ios-blue/20 mb-8">
+                <div class="flex items-start gap-6">
+                    <div class="w-16 h-16 rounded-xl bg-ios-blue/20 flex items-center justify-center flex-shrink-0">
+                        <i class="ph ph-fork-knife text-3xl text-ios-blue"></i>
+                    </div>
+                    <div>
+                        <p class="text-white font-medium text-lg mb-2">Imagine a waiter who...</p>
+                        <p class="text-secondary text-lg">
+                            Memorizes the <strong class="text-ios-orange">entire menu</strong> —
+                            every dish, ingredient, price, and special —
+                            <em>before even asking what you want</em>.
+                        </p>
+                    </div>
                 </div>
             </div>
 
-            <!-- Service Selector -->
-            <div class="mt-4 glass-card p-4">
-                <p class="text-sm text-tertiary mb-3">Select a service to see its tool definition:</p>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="selectToolDef('gdrive')" class="tool-def-btn px-4 py-2 rounded-xl bg-ios-blue/20 border-2 border-ios-blue/50 text-ios-blue text-sm font-medium hover:bg-ios-blue/30 transition-all" id="toolbtn-gdrive">
-                        <i class="ph ph-google-drive-logo mr-1"></i> Google Drive
-                    </button>
-                    <button onclick="selectToolDef('salesforce')" class="tool-def-btn px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-secondary text-sm font-medium hover:bg-ios-purple/20 hover:border-ios-purple/30 hover:text-ios-purple transition-all" id="toolbtn-salesforce">
-                        <i class="ph ph-cloud mr-1"></i> Salesforce
-                    </button>
-                    <button onclick="selectToolDef('slack')" class="tool-def-btn px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-secondary text-sm font-medium hover:bg-ios-green/20 hover:border-ios-green/30 hover:text-ios-green transition-all" id="toolbtn-slack">
-                        <i class="ph ph-slack-logo mr-1"></i> Slack
-                    </button>
-                    <button onclick="selectToolDef('github')" class="tool-def-btn px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-secondary text-sm font-medium hover:bg-white/20 hover:border-white/30 hover:text-white transition-all" id="toolbtn-github">
-                        <i class="ph ph-github-logo mr-1"></i> GitHub
-                    </button>
-                    <button onclick="selectToolDef('postgres')" class="tool-def-btn px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-secondary text-sm font-medium hover:bg-ios-orange/20 hover:border-ios-orange/30 hover:text-ios-orange transition-all" id="toolbtn-postgres">
-                        <i class="ph ph-database mr-1"></i> PostgreSQL
-                    </button>
+            <div class="grid grid-cols-3 gap-6 mb-8">
+                <div class="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+                    <i class="ph ph-x-circle text-2xl text-ios-red"></i>
+                    <div>
+                        <p class="text-white font-medium">Wasteful</p>
+                        <p class="text-sm text-secondary">Most tools won't be used</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+                    <i class="ph ph-x-circle text-2xl text-ios-red"></i>
+                    <div>
+                        <p class="text-white font-medium">Slow</p>
+                        <p class="text-sm text-secondary">Processing overhead upfront</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+                    <i class="ph ph-x-circle text-2xl text-ios-red"></i>
+                    <div>
+                        <p class="text-white font-medium">Expensive</p>
+                        <p class="text-sm text-secondary">Paying for unused capacity</p>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Right: Explanation -->
-        <div class="flex flex-col justify-center">
-            <div class="glass-card p-8">
-                <h3 class="text-2xl font-bold text-white mb-6">Every Tool Needs This</h3>
-
-                <div class="space-y-4 mb-8">
-                    <div class="flex items-start gap-4 p-3 rounded-xl bg-white/5 border border-white/10">
-                        <div class="w-8 h-8 rounded-full bg-ios-purple/20 flex items-center justify-center flex-shrink-0">
-                            <i class="ph ph-tag text-ios-purple"></i>
-                        </div>
-                        <div>
-                            <p class="text-white font-medium">Name</p>
-                            <p class="text-sm text-secondary">Unique identifier for the tool</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4 p-3 rounded-xl bg-white/5 border border-white/10">
-                        <div class="w-8 h-8 rounded-full bg-ios-green/20 flex items-center justify-center flex-shrink-0">
-                            <i class="ph ph-text-align-left text-ios-green"></i>
-                        </div>
-                        <div>
-                            <p class="text-white font-medium">Description</p>
-                            <p class="text-sm text-secondary">What the tool does (helps AI decide when to use it)</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4 p-3 rounded-xl bg-white/5 border border-white/10">
-                        <div class="w-8 h-8 rounded-full bg-ios-blue/20 flex items-center justify-center flex-shrink-0">
-                            <i class="ph ph-sliders text-ios-blue"></i>
-                        </div>
-                        <div>
-                            <p class="text-white font-medium">Parameters</p>
-                            <p class="text-sm text-secondary">All inputs with types, requirements, descriptions</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4 p-3 rounded-xl bg-white/5 border border-white/10">
-                        <div class="w-8 h-8 rounded-full bg-ios-orange/20 flex items-center justify-center flex-shrink-0">
-                            <i class="ph ph-arrow-u-down-left text-ios-orange"></i>
-                        </div>
-                        <div>
-                            <p class="text-white font-medium">Returns</p>
-                            <p class="text-sm text-secondary">What the tool outputs back</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Token Warning -->
-                <div class="p-5 rounded-2xl bg-gradient-to-r from-ios-orange/20 to-ios-red/20 border border-ios-orange/30">
-                    <div class="flex items-start gap-3">
-                        <i class="ph ph-warning text-2xl text-ios-orange"></i>
-                        <div>
-                            <p class="text-white font-semibold mb-1">The Cost Adds Up</p>
-                            <p class="text-sm text-secondary">
-                                Simple tools: <span class="text-ios-blue font-medium">~100 tokens</span><br/>
-                                Complex tools: <span class="text-ios-orange font-medium">~300+ tokens</span><br/>
-                                <span class="text-tertiary">Every tool definition must be loaded into context!</span>
-                            </p>
-                        </div>
+            <!-- Key Insight -->
+            <div class="p-6 rounded-2xl bg-gradient-to-r from-ios-red/20 to-ios-orange/20 border border-ios-red/30">
+                <div class="flex items-start gap-4">
+                    <i class="ph ph-lightbulb text-3xl text-ios-orange"></i>
+                    <div>
+                        <p class="text-white font-semibold text-lg mb-2">The Real Problem</p>
+                        <p class="text-secondary">
+                            MCP loads <span class="text-ios-orange font-medium">all tool definitions</span> at the start of every conversation, regardless of what the user actually needs.
+                        </p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-<style>
-.tool-def-btn {
-    transition: all 0.2s ease;
-}
-#codeDisplay .code-line {
-    animation: fadeIn 0.2s ease forwards;
-    opacity: 0;
-}
-@keyframes fadeIn {
-    to { opacity: 1; }
-}
-</style>

@@ -1,144 +1,138 @@
-<!-- Slide 13: Problem #1: Upfront Loading -->
+<!-- Slide 13: Data Flows Through Context... Twice -->
 <div class="slide" id="slide-13">
     <div class="absolute top-24 left-8">
         <span class="px-3 py-1 rounded-full bg-ios-red/20 border border-ios-red/30 text-ios-red text-xs font-medium">
-            Module 3: The Context Explosion
+            Problem #2: The Multiplication
         </span>
     </div>
 
-    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-4">
-        Problem #1: Upfront Loading
+    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-2">
+        Data Flows Through Context... Twice
     </h2>
-    <p class="text-xl text-secondary mb-8">All tools loaded before you ask anything</p>
+    <p class="text-xl text-secondary mb-6">The same 50,000 tokens pass through the context window TWO times</p>
 
-    <div class="grid grid-cols-2 gap-12 w-full max-w-6xl">
-        <!-- Left: Animation Area -->
-        <div class="flex flex-col justify-center">
-            <div class="glass-card p-6 relative overflow-hidden">
-                <!-- MCP Servers -->
-                <div class="flex items-center justify-center gap-3 mb-6">
-                    <div class="mcp-server-box p-3 rounded-xl bg-ios-blue/20 border border-ios-blue/30" style="opacity: 0;">
-                        <i class="ph ph-google-drive-logo text-2xl text-ios-blue"></i>
-                    </div>
-                    <div class="mcp-server-box p-3 rounded-xl bg-ios-purple/20 border border-ios-purple/30" style="opacity: 0;">
-                        <i class="ph ph-cloud text-2xl text-ios-purple"></i>
-                    </div>
-                    <div class="mcp-server-box p-3 rounded-xl bg-ios-green/20 border border-ios-green/30" style="opacity: 0;">
-                        <i class="ph ph-slack-logo text-2xl text-ios-green"></i>
-                    </div>
-                    <div class="mcp-server-box p-3 rounded-xl bg-white/20 border border-white/30" style="opacity: 0;">
-                        <i class="ph ph-github-logo text-2xl text-white"></i>
-                    </div>
-                    <div class="mcp-server-box p-3 rounded-xl bg-ios-orange/20 border border-ios-orange/30" style="opacity: 0;">
-                        <i class="ph ph-database text-2xl text-ios-orange"></i>
-                    </div>
+    <div class="grid grid-cols-5 gap-4 w-full max-w-6xl items-center">
+        <!-- Step 1: Google Drive -->
+        <div class="text-center">
+            <div class="glass-card p-4">
+                <div class="w-14 h-14 rounded-xl bg-ios-blue/20 flex items-center justify-center mx-auto mb-3 border border-ios-blue/30">
+                    <i class="ph ph-google-drive-logo text-2xl text-ios-blue"></i>
                 </div>
-
-                <!-- Flowing Tools Animation Area -->
-                <div class="relative h-24 mb-4">
-                    <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex items-center justify-center">
-                        <div class="tool-flow-container flex flex-wrap justify-center gap-1 max-w-full px-4" style="opacity: 0;">
-                            <!-- Tool blocks will be animated here -->
-                        </div>
-                    </div>
-                    <!-- Arrow -->
-                    <div class="flow-arrow absolute left-1/2 -translate-x-1/2 top-0 flex flex-col items-center" style="opacity: 0;">
-                        <i class="ph ph-arrow-down text-3xl text-ios-orange animate-bounce"></i>
-                    </div>
-                </div>
-
-                <!-- Context Window -->
-                <div class="context-window-box border-4 border-ios-blue rounded-2xl bg-gradient-to-b from-ios-blue/10 to-transparent p-4 relative" style="opacity: 0;">
-                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-ios-blue text-white text-xs font-medium">
-                        Context Window
-                    </div>
-
-                    <!-- Tools filling up -->
-                    <div class="context-fill-area h-28 rounded-xl overflow-hidden relative">
-                        <div class="context-fill-bar absolute bottom-0 left-0 right-0 bg-gradient-to-t from-ios-orange to-ios-orange/50 transition-all duration-500" style="height: 0%;"></div>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <span class="context-token-count text-white font-mono text-2xl font-bold" style="opacity: 0;">0 tokens</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- User waiting -->
-                <div class="user-waiting mt-4 flex items-center justify-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10" style="opacity: 0;">
-                    <div class="w-8 h-8 rounded-full bg-ios-green/20 flex items-center justify-center">
-                        <i class="ph ph-user text-ios-green"></i>
-                    </div>
-                    <span class="text-secondary text-sm">User hasn't typed anything yet...</span>
-                    <div class="typing-dots flex gap-1">
-                        <div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
-                        <div class="w-2 h-2 rounded-full bg-tertiary animate-pulse" style="animation-delay: 0.2s;"></div>
-                        <div class="w-2 h-2 rounded-full bg-tertiary animate-pulse" style="animation-delay: 0.4s;"></div>
-                    </div>
-                </div>
-
-                <!-- Play Button -->
-                <button id="playUpfrontBtn" onclick="playUpfrontAnimation()"
-                    class="mt-4 w-full py-3 rounded-xl bg-ios-orange/20 border border-ios-orange/30 text-ios-orange font-medium hover:bg-ios-orange/30 transition-all flex items-center justify-center gap-2">
-                    <i class="ph ph-play"></i>
-                    <span>See It Happen</span>
-                </button>
+                <p class="text-sm font-medium text-white">Google Drive</p>
+                <p class="text-xs text-tertiary mt-1">Transcript</p>
             </div>
         </div>
 
-        <!-- Right: Explanation -->
-        <div class="flex flex-col justify-center">
-            <div class="glass-card p-8">
-                <h3 class="text-2xl font-bold text-white mb-6">The Waiter Analogy</h3>
+        <!-- Arrow 1 -->
+        <div class="text-center">
+            <div class="flex flex-col items-center">
+                <div class="px-3 py-1 rounded-full bg-ios-green/20 text-ios-green text-xs font-mono mb-2">
+                    50,000 tokens
+                </div>
+                <i class="ph ph-arrow-right text-2xl text-ios-green"></i>
+                <p class="text-xs text-tertiary mt-1">INTO context</p>
+            </div>
+        </div>
 
-                <div class="p-5 rounded-2xl bg-ios-blue/10 border border-ios-blue/20 mb-6">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-ios-blue/20 flex items-center justify-center flex-shrink-0">
-                            <i class="ph ph-fork-knife text-2xl text-ios-blue"></i>
-                        </div>
-                        <div>
-                            <p class="text-white font-medium mb-2">Imagine a waiter who...</p>
-                            <p class="text-secondary">
-                                Memorizes the <strong class="text-ios-orange">entire menu</strong> —
-                                every dish, ingredient, price, and special —
-                                <em>before even asking what you want</em>.
-                            </p>
-                        </div>
+        <!-- Step 2: Context Window (Center) -->
+        <div>
+            <div class="glass-card p-4 border-2 border-ios-orange/50 relative">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-ios-orange text-white text-xs font-bold">
+                    Context Window
+                </div>
+                <div class="w-16 h-16 rounded-xl bg-ios-orange/20 flex items-center justify-center mx-auto mb-3 border border-ios-orange/30">
+                    <i class="ph ph-brain text-3xl text-ios-orange"></i>
+                </div>
+                <p class="text-sm font-medium text-white text-center">AI Model</p>
+                <p class="text-xs text-tertiary text-center mt-1">Processes data</p>
+            </div>
+        </div>
+
+        <!-- Arrow 2 -->
+        <div class="text-center">
+            <div class="flex flex-col items-center">
+                <div class="px-3 py-1 rounded-full bg-ios-purple/20 text-ios-purple text-xs font-mono mb-2">
+                    50,000 tokens
+                </div>
+                <i class="ph ph-arrow-right text-2xl text-ios-purple"></i>
+                <p class="text-xs text-tertiary mt-1">THROUGH context</p>
+            </div>
+        </div>
+
+        <!-- Step 3: Salesforce -->
+        <div class="text-center">
+            <div class="glass-card p-4">
+                <div class="w-14 h-14 rounded-xl bg-ios-purple/20 flex items-center justify-center mx-auto mb-3 border border-ios-purple/30">
+                    <i class="ph ph-cloud text-2xl text-ios-purple"></i>
+                </div>
+                <p class="text-sm font-medium text-white">Salesforce</p>
+                <p class="text-xs text-tertiary mt-1">Update Record</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Token Calculation -->
+    <div class="w-full max-w-4xl mt-8">
+        <div class="glass-card p-6">
+            <div class="grid grid-cols-4 gap-4 text-center mb-4">
+                <div class="p-3 rounded-xl bg-ios-purple/10 border border-ios-purple/20">
+                    <p class="text-xs text-tertiary">Tool Definitions</p>
+                    <p class="text-xl font-bold text-ios-purple font-mono">~8,000</p>
+                </div>
+                <div class="p-3 rounded-xl bg-ios-green/10 border border-ios-green/20">
+                    <p class="text-xs text-tertiary">Transcript IN</p>
+                    <p class="text-xl font-bold text-ios-green font-mono">50,000</p>
+                </div>
+                <div class="p-3 rounded-xl bg-ios-purple/10 border border-ios-purple/20">
+                    <p class="text-xs text-tertiary">Transcript OUT</p>
+                    <p class="text-xl font-bold text-ios-purple font-mono">50,000</p>
+                </div>
+                <div class="p-3 rounded-xl bg-ios-red/20 border border-ios-red/30">
+                    <p class="text-xs text-white font-medium">TOTAL</p>
+                    <p class="text-2xl font-bold text-ios-red font-mono">108,000</p>
+                </div>
+            </div>
+
+            <!-- Impact Row -->
+            <div class="flex items-center justify-center gap-8 pt-4 border-t border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-ios-green/20 flex items-center justify-center">
+                        <i class="ph ph-currency-dollar text-2xl text-ios-green"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-ios-green">~$0.30</p>
+                        <p class="text-xs text-tertiary">per operation</p>
                     </div>
                 </div>
-
-                <div class="space-y-4 mb-6">
-                    <div class="flex items-start gap-3">
-                        <i class="ph ph-x-circle text-ios-red mt-1"></i>
-                        <p class="text-secondary">
-                            <span class="text-white font-medium">Wasteful:</span> Most tools won't be used
-                        </p>
+                <div class="w-px h-12 bg-white/10"></div>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-ios-orange/20 flex items-center justify-center">
+                        <i class="ph ph-timer text-2xl text-ios-orange"></i>
                     </div>
-                    <div class="flex items-start gap-3">
-                        <i class="ph ph-x-circle text-ios-red mt-1"></i>
-                        <p class="text-secondary">
-                            <span class="text-white font-medium">Slow:</span> Processing overhead upfront
-                        </p>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <i class="ph ph-x-circle text-ios-red mt-1"></i>
-                        <p class="text-secondary">
-                            <span class="text-white font-medium">Expensive:</span> Paying for unused capacity
-                        </p>
+                    <div>
+                        <p class="text-2xl font-bold text-ios-orange">5-10s</p>
+                        <p class="text-xs text-tertiary">latency</p>
                     </div>
                 </div>
-
-                <!-- Key Insight -->
-                <div class="p-5 rounded-2xl bg-gradient-to-r from-ios-red/20 to-ios-orange/20 border border-ios-red/30">
-                    <div class="flex items-start gap-3">
-                        <i class="ph ph-lightbulb text-2xl text-ios-orange"></i>
-                        <div>
-                            <p class="text-white font-semibold mb-1">The Real Problem</p>
-                            <p class="text-sm text-secondary">
-                                MCP loads <span class="text-ios-orange font-medium">all tool definitions</span> at the start of every conversation, regardless of what the user actually needs.
-                            </p>
-                        </div>
+                <div class="w-px h-12 bg-white/10"></div>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-ios-red/20 flex items-center justify-center">
+                        <i class="ph ph-warning text-2xl text-ios-red"></i>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-bold text-ios-red">54%</p>
+                        <p class="text-xs text-tertiary">of 200K context</p>
                     </div>
                 </div>
             </div>
+        </div>
+
+        <!-- Final Warning -->
+        <div class="mt-4 p-4 rounded-xl bg-ios-red/20 border border-ios-red/30 text-center">
+            <p class="text-white font-semibold">
+                <i class="ph ph-warning-octagon text-ios-red mr-2"></i>
+                This is just ONE simple copy operation. Imagine complex workflows with multiple data sources!
+            </p>
         </div>
     </div>
 </div>

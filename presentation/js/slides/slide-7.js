@@ -1,253 +1,182 @@
-// Slide 7: "The Hidden Cost" - Context Window Limitations
-// ======================================================
+// Slide 7: "MCP Servers Expose Tools" - Interactive
+// ===================================================
 
-let currentContextStep = 0;
-let hasStartedSlide7 = false;
-let meterAnimationRunning = false;
-
-// MCP servers with their tool counts and icons
-const mcpServers = [
-    { name: 'AWS', icon: 'ph-amazon-logo', color: '#FF9F0A', tools: 45 },
-    { name: 'Salesforce', icon: 'ph-cloud', color: '#2997FF', tools: 32 },
-    { name: 'Database', icon: 'ph-database', color: '#BF5AF2', tools: 12 },
-    { name: 'GitHub', icon: 'ph-github-logo', color: '#ffffff', tools: 28 },
-    { name: 'Slack', icon: 'ph-slack-logo', color: '#30D158', tools: 15 },
-    { name: 'Google', icon: 'ph-google-logo', color: '#FF453A', tools: 38 }
-];
-
-// Tokens per tool definition (average)
-const TOKENS_PER_TOOL = 500;
-const CONTEXT_LIMIT = 200000;
-
-// Transition between explanation steps
-function transitionContextStep(hideId, showId) {
-    const hideEl = document.getElementById(hideId);
-    const showEl = document.getElementById(showId);
-
-    if (hideEl) {
-        hideEl.style.opacity = '0';
-        hideEl.style.transform = 'translateX(-20px)';
-        setTimeout(() => {
-            hideEl.style.display = 'none';
-            if (showEl) {
-                showEl.style.display = 'flex';
-                void showEl.offsetWidth;
-                showEl.style.opacity = '1';
-                showEl.style.transform = 'translateX(0)';
-            }
-        }, 500);
-    } else if (showEl) {
-        showEl.style.display = 'flex';
-        void showEl.offsetWidth;
-        showEl.style.opacity = '1';
-        showEl.style.transform = 'translateX(0)';
+// Service data with tools
+const serviceData = {
+    gdrive: {
+        name: "Google Drive MCP Server",
+        icon: "ph-google-drive-logo",
+        color: "ios-blue",
+        toolCount: 25,
+        moreCount: 17,
+        tools: [
+            { icon: "ph-file", name: "getDocument" },
+            { icon: "ph-magnifying-glass", name: "searchFiles" },
+            { icon: "ph-plus", name: "createFile" },
+            { icon: "ph-trash", name: "deleteFile" },
+            { icon: "ph-share", name: "shareFile" },
+            { icon: "ph-lock", name: "getPermissions" },
+            { icon: "ph-folder", name: "listFolders" },
+            { icon: "ph-arrows-left-right", name: "moveFile" }
+        ]
+    },
+    salesforce: {
+        name: "Salesforce MCP Server",
+        icon: "ph-cloud",
+        color: "ios-purple",
+        toolCount: 32,
+        moreCount: 24,
+        tools: [
+            { icon: "ph-user", name: "getContact" },
+            { icon: "ph-users", name: "listAccounts" },
+            { icon: "ph-currency-dollar", name: "getOpportunity" },
+            { icon: "ph-chart-line", name: "queryReports" },
+            { icon: "ph-pencil", name: "updateRecord" },
+            { icon: "ph-plus-circle", name: "createLead" },
+            { icon: "ph-magnifying-glass", name: "searchSOQL" },
+            { icon: "ph-note", name: "addNote" }
+        ]
+    },
+    slack: {
+        name: "Slack MCP Server",
+        icon: "ph-slack-logo",
+        color: "ios-green",
+        toolCount: 18,
+        moreCount: 10,
+        tools: [
+            { icon: "ph-chat", name: "sendMessage" },
+            { icon: "ph-chats", name: "getChannels" },
+            { icon: "ph-user", name: "getUserInfo" },
+            { icon: "ph-upload", name: "uploadFile" },
+            { icon: "ph-bell", name: "setReminder" },
+            { icon: "ph-magnifying-glass", name: "searchMessages" },
+            { icon: "ph-at", name: "mentionUser" },
+            { icon: "ph-smiley", name: "addReaction" }
+        ]
+    },
+    github: {
+        name: "GitHub MCP Server",
+        icon: "ph-github-logo",
+        color: "white",
+        toolCount: 28,
+        moreCount: 20,
+        tools: [
+            { icon: "ph-git-pull-request", name: "createPR" },
+            { icon: "ph-git-branch", name: "listBranches" },
+            { icon: "ph-bug", name: "createIssue" },
+            { icon: "ph-code", name: "getFileContent" },
+            { icon: "ph-git-commit", name: "getCommits" },
+            { icon: "ph-users", name: "listCollaborators" },
+            { icon: "ph-star", name: "starRepo" },
+            { icon: "ph-git-merge", name: "mergePR" }
+        ]
+    },
+    postgres: {
+        name: "PostgreSQL MCP Server",
+        icon: "ph-database",
+        color: "ios-orange",
+        toolCount: 15,
+        moreCount: 7,
+        tools: [
+            { icon: "ph-magnifying-glass", name: "query" },
+            { icon: "ph-table", name: "listTables" },
+            { icon: "ph-rows", name: "describeTable" },
+            { icon: "ph-plus", name: "insertRow" },
+            { icon: "ph-pencil", name: "updateRows" },
+            { icon: "ph-trash", name: "deleteRows" },
+            { icon: "ph-database", name: "createTable" },
+            { icon: "ph-chart-bar", name: "getStats" }
+        ]
     }
-}
+};
 
-// Progress through explanations
-function nextContextExplanation() {
-    const btn = document.getElementById('nextContextBtn');
-    const btnText = btn.querySelector('span');
+let currentService = 'gdrive';
 
-    if (currentContextStep === 0) {
-        // Moving to step 1: Start meter animation
-        transitionContextStep('context-explanation-0', 'context-explanation-1');
-        startMeterAnimation();
-        if (btnText) btnText.textContent = 'Understand Why';
-        currentContextStep++;
-    } else if (currentContextStep === 1) {
-        // Moving to step 2: Final explanation
-        transitionContextStep('context-explanation-1', 'context-explanation-2');
-        if (btnText) btnText.textContent = 'See Anatomy';
-        currentContextStep++;
-    } else if (currentContextStep === 2) {
-        // Navigate to next slide
-        if (typeof nextSlide === 'function') {
-            nextSlide();
-        }
+// Select a service and update the display
+function selectService(serviceId) {
+    currentService = serviceId;
+    const service = serviceData[serviceId];
+
+    // Update button states
+    document.querySelectorAll('.service-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.style.borderWidth = '1px';
+        btn.style.borderColor = 'rgba(255,255,255,0.1)';
+    });
+
+    const activeBtn = document.getElementById(`btn-${serviceId}`);
+    if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.style.borderWidth = '2px';
+        const colorVar = service.color === 'white' ? 'rgba(255,255,255,0.5)' : `var(--${service.color})`;
+        activeBtn.style.borderColor = colorVar;
     }
-}
 
-// Start the meter animation showing MCPs being added
-async function startMeterAnimation() {
-    if (meterAnimationRunning) return;
-    meterAnimationRunning = true;
+    // Update header
+    const serverIcon = document.getElementById('serverIcon');
+    const serverIconInner = document.getElementById('serverIconInner');
+    const serverName = document.getElementById('serverName');
 
-    const meterFill = document.getElementById('contextMeterFill');
-    const meterValue = document.getElementById('contextMeterValue');
-    const iconsContainer = document.getElementById('mcpIconsContainer');
-    const mcpCountStat = document.getElementById('mcpCountStat');
-    const toolCountStat = document.getElementById('toolCountStat');
-    const usagePercentStat = document.getElementById('usagePercentStat');
+    if (serverIcon && serverIconInner && serverName) {
+        // Update icon background
+        serverIcon.className = `w-12 h-12 rounded-xl flex items-center justify-center border`;
+        serverIcon.style.backgroundColor = service.color === 'white' ? 'rgba(255,255,255,0.2)' : `var(--${service.color})20`;
+        serverIcon.style.borderColor = service.color === 'white' ? 'rgba(255,255,255,0.3)' : `var(--${service.color})30`;
 
-    // Clear existing icons
-    if (iconsContainer) iconsContainer.innerHTML = '';
+        // Update icon
+        serverIconInner.className = `ph ${service.icon} text-2xl`;
+        serverIconInner.style.color = service.color === 'white' ? 'white' : `var(--${service.color})`;
 
-    let totalTools = 0;
-    let totalTokens = 1000; // Start with some system prompt tokens
+        // Update name
+        serverName.textContent = service.name;
+    }
 
-    for (let i = 0; i < mcpServers.length; i++) {
-        const server = mcpServers[i];
+    // Update tool grid with animation
+    const toolGrid = document.getElementById('toolGrid');
+    if (toolGrid) {
+        toolGrid.innerHTML = '';
 
-        // Add delay between servers
-        await delay(800);
+        service.tools.forEach((tool, index) => {
+            const toolDiv = document.createElement('div');
+            toolDiv.className = 'tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2';
+            toolDiv.style.animationDelay = `${index * 0.05}s`;
 
-        // Add MCP icon
-        if (iconsContainer) {
-            const iconDiv = document.createElement('div');
-            iconDiv.className = 'mcp-icon-badge flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 border border-white/10';
-            iconDiv.innerHTML = `
-                <i class="${server.icon}" style="color: ${server.color}; font-size: 18px;"></i>
-                <span class="text-xs text-white font-medium">${server.name}</span>
-                <span class="text-xs text-tertiary">(${server.tools})</span>
+            const iconColor = service.color === 'white' ? 'text-white' : `text-${service.color}`;
+            toolDiv.innerHTML = `
+                <i class="ph ${tool.icon} ${iconColor} text-sm"></i>
+                <span class="text-xs text-secondary font-mono">${tool.name}</span>
             `;
-            iconsContainer.appendChild(iconDiv);
-        }
 
-        // Update counts
-        totalTools += server.tools;
-        totalTokens += server.tools * TOKENS_PER_TOOL;
-
-        // Update stats
-        if (mcpCountStat) mcpCountStat.textContent = (i + 1).toString();
-        if (toolCountStat) toolCountStat.textContent = totalTools.toString();
-
-        // Calculate percentage
-        const percentage = Math.min((totalTokens / CONTEXT_LIMIT) * 100, 100);
-
-        // Update meter
-        if (meterFill) {
-            meterFill.style.height = `${percentage}%`;
-
-            // Change color based on fill level
-            if (percentage < 30) {
-                meterFill.style.background = 'linear-gradient(180deg, var(--ios-green) 0%, #1a5c2e 100%)';
-            } else if (percentage < 60) {
-                meterFill.style.background = 'linear-gradient(180deg, var(--ios-orange) 0%, #8b5a00 100%)';
-            } else {
-                meterFill.style.background = 'linear-gradient(180deg, var(--ios-red) 0%, #8b1a1a 100%)';
-                // Add shake animation when getting full
-                if (percentage > 70) {
-                    meterFill.parentElement.classList.add('shake');
-                    setTimeout(() => meterFill.parentElement.classList.remove('shake'), 500);
-                }
-            }
-        }
-
-        // Update value display
-        if (meterValue) {
-            meterValue.textContent = totalTokens.toLocaleString();
-        }
-
-        // Update percentage stat
-        if (usagePercentStat) {
-            usagePercentStat.textContent = `${Math.round(percentage)}%`;
-            if (percentage < 30) {
-                usagePercentStat.style.color = 'var(--ios-green)';
-            } else if (percentage < 60) {
-                usagePercentStat.style.color = 'var(--ios-orange)';
-            } else {
-                usagePercentStat.style.color = 'var(--ios-red)';
-            }
-        }
+            toolGrid.appendChild(toolDiv);
+        });
     }
 
-    // Final dramatic pause and message
-    await delay(500);
-
-    // Add warning message
-    const warningDiv = document.createElement('div');
-    warningDiv.className = 'absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center p-4 rounded-xl bg-ios-red/20 border border-ios-red/40';
-    warningDiv.style.animation = 'popIn 0.5s var(--ease-out-expo)';
-    warningDiv.innerHTML = `
-        <i class="ph ph-warning text-3xl text-ios-red mb-2"></i>
-        <p class="text-white font-bold text-lg">${Math.round((totalTokens / CONTEXT_LIMIT) * 100)}% Used</p>
-        <p class="text-ios-red text-sm">Before any conversation!</p>
-    `;
-
-    const meterContainer = document.getElementById('contextMeterContainer');
-    if (meterContainer) {
-        meterContainer.appendChild(warningDiv);
+    // Update more tools indicator
+    const moreTools = document.getElementById('moreTools');
+    const moreToolsText = document.getElementById('moreToolsText');
+    if (moreTools && moreToolsText) {
+        moreTools.style.backgroundColor = service.color === 'white' ? 'rgba(255,255,255,0.1)' : `var(--${service.color})10`;
+        moreTools.style.borderColor = service.color === 'white' ? 'rgba(255,255,255,0.2)' : `var(--${service.color})20`;
+        moreToolsText.textContent = `+ ${service.moreCount} more tools...`;
+        moreToolsText.style.color = service.color === 'white' ? 'white' : `var(--${service.color})`;
     }
 
-    meterAnimationRunning = false;
-}
-
-// Reset slide state
-function resetSlide7State() {
-    currentContextStep = 0;
-    meterAnimationRunning = false;
-
-    // Reset explanations
-    for (let i = 0; i <= 2; i++) {
-        const exp = document.getElementById(`context-explanation-${i}`);
-        if (exp) {
-            if (i === 0) {
-                exp.style.display = 'flex';
-                exp.style.opacity = '1';
-                exp.style.transform = 'translateX(0)';
-            } else {
-                exp.style.display = 'none';
-                exp.style.opacity = '0';
-                exp.style.transform = 'translateX(20px)';
-            }
-        }
-    }
-
-    // Reset button
-    const btn = document.getElementById('nextContextBtn');
-    if (btn) {
-        const btnText = btn.querySelector('span');
-        if (btnText) btnText.textContent = 'Next';
-        btn.disabled = false;
-        btn.style.opacity = '1';
-    }
-
-    // Reset meter
-    const meterFill = document.getElementById('contextMeterFill');
-    if (meterFill) {
-        meterFill.style.height = '5%';
-        meterFill.style.background = 'linear-gradient(180deg, var(--ios-green) 0%, var(--ios-green) 100%)';
-    }
-
-    const meterValue = document.getElementById('contextMeterValue');
-    if (meterValue) meterValue.textContent = '1,000';
-
-    // Reset stats
-    const mcpCountStat = document.getElementById('mcpCountStat');
-    const toolCountStat = document.getElementById('toolCountStat');
-    const usagePercentStat = document.getElementById('usagePercentStat');
-    if (mcpCountStat) mcpCountStat.textContent = '0';
-    if (toolCountStat) toolCountStat.textContent = '0';
-    if (usagePercentStat) {
-        usagePercentStat.textContent = '5%';
-        usagePercentStat.style.color = 'var(--ios-green)';
-    }
-
-    // Clear icons and warning
-    const iconsContainer = document.getElementById('mcpIconsContainer');
-    if (iconsContainer) iconsContainer.innerHTML = '';
-
-    const meterContainer = document.getElementById('contextMeterContainer');
-    if (meterContainer) {
-        const warning = meterContainer.querySelector('.absolute.top-1\\/2');
-        if (warning) warning.remove();
+    // Update tool count
+    const toolCount = document.getElementById('toolCount');
+    if (toolCount) {
+        toolCount.textContent = service.toolCount;
     }
 }
 
-// Initialize observer for slide 7
+// Initialize slide 7 when it becomes active
 function initSlide7Observer() {
     const slide7 = document.getElementById('slide-7');
     if (!slide7) return;
 
     const observer = new MutationObserver((mutations) => {
         if (slide7.classList.contains('active')) {
-            if (!hasStartedSlide7) {
-                resetSlide7State();
-                hasStartedSlide7 = true;
-            }
-        } else {
-            hasStartedSlide7 = false;
+            // Initialize with Google Drive selected
+            selectService('gdrive');
         }
     });
 
@@ -255,18 +184,15 @@ function initSlide7Observer() {
         attributes: true,
         attributeFilter: ['class']
     });
+
+    // Also initialize immediately if already loaded
+    if (slide7.classList.contains('active')) {
+        selectService('gdrive');
+    }
 }
 
-// Add shake animation CSS
-const shakeStyle = document.createElement('style');
-shakeStyle.textContent = `
-    @keyframes shake {
-        0%, 100% { transform: translateX(0); }
-        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-        20%, 40%, 60%, 80% { transform: translateX(5px); }
-    }
-    .shake {
-        animation: shake 0.5s ease-in-out;
-    }
-`;
-document.head.appendChild(shakeStyle);
+// Initialize on load
+document.addEventListener('DOMContentLoaded', () => {
+    // Initial render
+    setTimeout(() => selectService('gdrive'), 100);
+});

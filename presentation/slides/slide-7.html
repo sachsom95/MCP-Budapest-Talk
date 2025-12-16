@@ -1,128 +1,134 @@
-<!-- Slide 7: What is a Context Window? -->
+<!-- Slide 7: MCP Servers Expose Tools -->
 <div class="slide" id="slide-7">
     <div class="absolute top-24 left-8">
-        <span class="px-3 py-1 rounded-full bg-ios-blue/20 border border-ios-blue/30 text-ios-blue text-xs font-medium">
-            Module 1: The Context Window
+        <span class="px-3 py-1 rounded-full bg-ios-purple/20 border border-ios-purple/30 text-ios-purple text-xs font-medium">
+            How MCP Works
         </span>
     </div>
 
     <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-8">
-        What is a Context Window?
+        MCP Servers Expose Tools
     </h2>
 
     <div class="grid grid-cols-2 gap-12 w-full max-w-6xl">
-        <!-- Left: Explanation -->
+        <!-- Left: Dynamic Tool Display -->
         <div class="flex flex-col justify-center">
-            <div class="glass-card p-8">
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="w-14 h-14 rounded-2xl bg-ios-blue/20 flex items-center justify-center">
-                        <i class="ph ph-brain text-3xl text-ios-blue"></i>
+            <div class="glass-card p-6">
+                <!-- Server Header - Dynamic -->
+                <div class="flex items-center gap-4 mb-6" id="serverHeader">
+                    <div class="w-12 h-12 rounded-xl bg-ios-blue/20 flex items-center justify-center border border-ios-blue/30" id="serverIcon">
+                        <i class="ph ph-google-drive-logo text-2xl text-ios-blue" id="serverIconInner"></i>
                     </div>
                     <div>
-                        <h3 class="text-2xl font-bold text-white">AI's Working Memory</h3>
-                        <p class="text-sm text-tertiary">Everything the model can "see" at once</p>
+                        <h3 class="text-xl font-bold text-white" id="serverName">Google Drive MCP Server</h3>
+                        <p class="text-sm text-tertiary">Click a service to see its tools</p>
                     </div>
                 </div>
 
-                <p class="text-lg text-secondary leading-relaxed mb-6">
-                    Think of the context window as a <strong class="text-white">bounded container</strong> —
-                    the AI can only process what fits inside this window at any given moment.
+                <!-- Tool Grid - Dynamic -->
+                <div class="grid grid-cols-2 gap-2 mb-4" id="toolGrid">
+                    <!-- Tools will be populated by JS -->
+                </div>
+
+                <!-- More tools indicator -->
+                <div class="text-center p-3 rounded-xl border" id="moreTools">
+                    <span class="font-mono text-sm" id="moreToolsText">+ 17 more tools...</span>
+                </div>
+
+                <!-- Tool count -->
+                <div class="mt-4 text-center">
+                    <span class="text-2xl font-bold text-white" id="toolCount">25</span>
+                    <span class="text-secondary"> tools per server</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Clickable Service List -->
+        <div class="flex flex-col justify-center">
+            <div class="glass-card p-6">
+                <h3 class="text-xl font-bold text-white mb-4">Select a Service</h3>
+
+                <!-- Clickable MCP Servers -->
+                <div class="space-y-3 mb-6">
+                    <button onclick="selectService('gdrive')" class="service-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border-2 border-ios-blue/50 hover:bg-ios-blue/10 transition-all" id="btn-gdrive">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-google-drive-logo text-xl text-ios-blue"></i>
+                            <span class="text-white font-medium">Google Drive</span>
+                        </div>
+                        <span class="text-secondary font-mono text-sm">25 tools</span>
+                    </button>
+                    <button onclick="selectService('salesforce')" class="service-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-ios-purple/10 hover:border-ios-purple/30 transition-all" id="btn-salesforce">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-cloud text-xl text-ios-purple"></i>
+                            <span class="text-white font-medium">Salesforce</span>
+                        </div>
+                        <span class="text-secondary font-mono text-sm">32 tools</span>
+                    </button>
+                    <button onclick="selectService('slack')" class="service-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-ios-green/10 hover:border-ios-green/30 transition-all" id="btn-slack">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-slack-logo text-xl text-ios-green"></i>
+                            <span class="text-white font-medium">Slack</span>
+                        </div>
+                        <span class="text-secondary font-mono text-sm">18 tools</span>
+                    </button>
+                    <button onclick="selectService('github')" class="service-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/30 transition-all" id="btn-github">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-github-logo text-xl text-white"></i>
+                            <span class="text-white font-medium">GitHub</span>
+                        </div>
+                        <span class="text-secondary font-mono text-sm">28 tools</span>
+                    </button>
+                    <button onclick="selectService('postgres')" class="service-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-ios-orange/10 hover:border-ios-orange/30 transition-all" id="btn-postgres">
+                        <div class="flex items-center gap-3">
+                            <i class="ph ph-database text-xl text-ios-orange"></i>
+                            <span class="text-white font-medium">PostgreSQL</span>
+                        </div>
+                        <span class="text-secondary font-mono text-sm">15 tools</span>
+                    </button>
+                </div>
+
+                <!-- Total -->
+                <div class="p-4 rounded-xl bg-ios-purple/20 border border-ios-purple/30">
+                    <div class="flex items-center justify-between">
+                        <span class="text-white font-medium">Total tools exposed:</span>
+                        <span class="text-3xl font-bold text-ios-purple">118+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning -->
+            <div class="mt-4 p-4 rounded-xl bg-ios-orange/10 border border-ios-orange/20">
+                <p class="text-sm text-secondary text-center">
+                    <i class="ph ph-info text-ios-orange mr-2"></i>
+                    Each server brings its own set of tools. <span class="text-ios-orange font-medium">The more servers, the more tools...</span>
                 </p>
-
-                <div class="space-y-4">
-                    <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                        <div class="w-8 h-8 rounded-full bg-ios-green/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <i class="ph ph-user text-ios-green"></i>
-                        </div>
-                        <div>
-                            <p class="text-white font-medium">Humans</p>
-                            <p class="text-sm text-secondary">Can recall memories on demand from long-term storage</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4 p-4 rounded-xl bg-ios-orange/10 border border-ios-orange/20">
-                        <div class="w-8 h-8 rounded-full bg-ios-orange/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <i class="ph ph-robot text-ios-orange"></i>
-                        </div>
-                        <div>
-                            <p class="text-white font-medium">AI Models</p>
-                            <p class="text-sm text-secondary">Can <strong class="text-ios-orange">only</strong> work with what's currently in the window</p>
-                        </div>
-                    </div>
-                </div>
+                <p class="text-xs text-tertiary text-center mt-2">
+                    Enterprise setups commonly have <span class="text-white font-medium">500+ tools</span> across dozens of servers.
+                </p>
             </div>
-        </div>
-
-        <!-- Right: Visual -->
-        <div class="flex items-center justify-center">
-            <div class="relative">
-                <!-- Context Window Box -->
-                <div class="w-80 h-96 rounded-3xl border-4 border-ios-blue bg-gradient-to-b from-ios-blue/10 to-ios-blue/5 backdrop-blur-xl relative overflow-hidden" id="contextWindowBox">
-                    <!-- Glow effect -->
-                    <div class="absolute inset-0 bg-gradient-to-b from-ios-blue/20 to-transparent opacity-50"></div>
-
-                    <!-- Label -->
-                    <div class="absolute top-4 left-0 right-0 text-center">
-                        <span class="px-4 py-2 rounded-full bg-ios-blue/30 text-ios-blue text-sm font-semibold">
-                            Context Window
-                        </span>
-                    </div>
-
-                    <!-- Brain Icon -->
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <div class="text-center">
-                            <i class="ph ph-brain text-8xl text-ios-blue/30"></i>
-                            <p class="text-ios-blue/50 text-sm mt-4 font-medium">Everything AI sees</p>
-                        </div>
-                    </div>
-
-                    <!-- Animated particles inside -->
-                    <div class="absolute inset-0 overflow-hidden">
-                        <div class="context-particle" style="top: 20%; left: 15%; animation-delay: 0s;"></div>
-                        <div class="context-particle" style="top: 40%; left: 75%; animation-delay: 0.5s;"></div>
-                        <div class="context-particle" style="top: 60%; left: 25%; animation-delay: 1s;"></div>
-                        <div class="context-particle" style="top: 80%; left: 65%; animation-delay: 1.5s;"></div>
-                    </div>
-                </div>
-
-                <!-- Limited Size Badge -->
-                <div class="absolute -top-4 -right-4 px-4 py-2 rounded-xl bg-ios-orange text-white text-sm font-bold shadow-lg animate-pulse">
-                    Limited Size!
-                </div>
-
-                <!-- Outside indicators -->
-                <div class="absolute -left-20 top-1/2 -translate-y-1/2 text-center opacity-40">
-                    <i class="ph ph-prohibit text-4xl text-ios-red"></i>
-                    <p class="text-xs text-ios-red mt-1">Can't see<br/>outside</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Bottom insight -->
-    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 max-w-2xl">
-        <div class="glass-card p-4 text-center">
-            <p class="text-secondary">
-                <i class="ph ph-lightbulb text-ios-orange mr-2"></i>
-                If information isn't in the context window, the AI <strong class="text-white">doesn't know it exists</strong>.
-            </p>
         </div>
     </div>
 </div>
 
 <style>
-.context-particle {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background: var(--ios-blue);
-    border-radius: 50%;
-    opacity: 0.4;
-    animation: float-particle 4s ease-in-out infinite;
+.service-btn {
+    transition: all 0.2s ease;
 }
-
-@keyframes float-particle {
-    0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
-    50% { transform: translateY(-20px) scale(1.2); opacity: 0.8; }
+.service-btn.active {
+    transform: scale(1.02);
+}
+#toolGrid .tool-item {
+    animation: fadeInUp 0.3s ease forwards;
+    opacity: 0;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 </style>
