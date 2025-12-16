@@ -1,0 +1,169 @@
+<!-- Slide 17: Claude Skills - Reusable Code Patterns -->
+<div class="slide" id="slide-17" style="justify-content: flex-start; padding-top: 90px;">
+    <div class="mb-4">
+        <span class="px-3 py-1 rounded-full bg-ios-purple/20 border border-ios-purple/30 text-ios-purple text-xs font-medium">
+            The Final Piece
+        </span>
+    </div>
+
+    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-3">
+        Claude Skills: Reusable Code Patterns
+    </h2>
+    <p class="text-lg text-secondary mb-6 max-w-3xl text-center">
+        Once code works, save it. Next time, adapt instead of regenerate.
+    </p>
+
+    <div class="w-full max-w-5xl space-y-5">
+        <!-- What are Skills -->
+        <div class="glass-card p-5">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-ios-purple/20 flex items-center justify-center flex-shrink-0">
+                    <i class="ph ph-package text-ios-purple text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-white mb-2">What are Skills?</h3>
+                    <p class="text-secondary leading-relaxed mb-3">
+                        Skills are <span class="text-ios-purple font-medium">pre-tested code templates</span> that agents can
+                        reference instead of generating from scratch. They contain working implementations, best practices,
+                        and edge case handling — <span class="text-ios-green font-medium">accumulated learning</span> from previous executions.
+                    </p>
+                    <div class="p-3 rounded-xl bg-black/40 border border-white/10 font-mono text-xs">
+                        <div class="text-tertiary mb-2"># Skills folder structure:</div>
+                        <div class="text-white/80">
+                            <div>skills/</div>
+                            <div class="pl-4 flex items-center gap-2">
+                                <i class="ph ph-folder text-ios-blue"></i>
+                                <span>salesforce-export/</span>
+                            </div>
+                            <div class="pl-8 text-ios-green">SKILL.md</div>
+                            <div class="pl-8 text-white/60">template.py</div>
+                            <div class="pl-4 flex items-center gap-2">
+                                <i class="ph ph-folder text-ios-orange"></i>
+                                <span>data-pipeline/</span>
+                            </div>
+                            <div class="pl-8 text-ios-green">SKILL.md</div>
+                            <div class="pl-8 text-white/60">template.py</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Learning Loop -->
+        <div class="glass-card p-5 border border-ios-green/30">
+            <div class="flex items-center gap-2 mb-4">
+                <i class="ph ph-arrows-clockwise text-ios-green text-xl"></i>
+                <span class="text-white font-semibold">The Learning Loop</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-3">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-12 h-12 rounded-xl bg-ios-blue/20 flex items-center justify-center mx-auto mb-2">
+                        <i class="ph ph-code text-ios-blue text-xl"></i>
+                    </div>
+                    <p class="text-white font-medium text-sm mb-1">1. Generate</p>
+                    <p class="text-xs text-tertiary">Agent writes code for new task</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex items-center justify-center">
+                    <i class="ph ph-arrow-right text-white/30 text-xl"></i>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-12 h-12 rounded-xl bg-ios-green/20 flex items-center justify-center mx-auto mb-2">
+                        <i class="ph ph-check-circle text-ios-green text-xl"></i>
+                    </div>
+                    <p class="text-white font-medium text-sm mb-1">2. Test & Refine</p>
+                    <p class="text-xs text-tertiary">Iterate until it works</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex items-center justify-center">
+                    <i class="ph ph-arrow-right text-white/30 text-xl"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-3 mt-3">
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-12 h-12 rounded-xl bg-ios-purple/20 flex items-center justify-center mx-auto mb-2">
+                        <i class="ph ph-floppy-disk text-ios-purple text-xl"></i>
+                    </div>
+                    <p class="text-white font-medium text-sm mb-1">3. Save as Skill</p>
+                    <p class="text-xs text-tertiary">Store working code pattern</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="flex items-center justify-center">
+                    <i class="ph ph-arrow-right text-white/30 text-xl"></i>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center">
+                    <div class="w-12 h-12 rounded-xl bg-ios-orange/20 flex items-center justify-center mx-auto mb-2">
+                        <i class="ph ph-repeat text-ios-orange text-xl"></i>
+                    </div>
+                    <p class="text-white font-medium text-sm mb-1">4. Reuse</p>
+                    <p class="text-xs text-tertiary">Adapt template next time</p>
+                </div>
+
+                <!-- Arrow back -->
+                <div class="flex items-center justify-center">
+                    <i class="ph ph-arrow-bend-up-left text-ios-green/50 text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits -->
+        <div class="grid grid-cols-3 gap-4">
+            <div class="glass-card p-4 text-center">
+                <div class="w-10 h-10 rounded-xl bg-ios-green/20 flex items-center justify-center mx-auto mb-2">
+                    <i class="ph ph-bug text-ios-green text-lg"></i>
+                </div>
+                <p class="text-white font-semibold mb-1">Fewer Errors</p>
+                <p class="text-xs text-tertiary">Tested patterns, not fresh generation</p>
+            </div>
+            <div class="glass-card p-4 text-center">
+                <div class="w-10 h-10 rounded-xl bg-ios-blue/20 flex items-center justify-center mx-auto mb-2">
+                    <i class="ph ph-lightning text-ios-blue text-lg"></i>
+                </div>
+                <p class="text-white font-semibold mb-1">Faster Execution</p>
+                <p class="text-xs text-tertiary">No trial and error needed</p>
+            </div>
+            <div class="glass-card p-4 text-center">
+                <div class="w-10 h-10 rounded-xl bg-ios-purple/20 flex items-center justify-center mx-auto mb-2">
+                    <i class="ph ph-brain text-ios-purple text-lg"></i>
+                </div>
+                <p class="text-white font-semibold mb-1">Accumulated Learning</p>
+                <p class="text-xs text-tertiary">Agent gets better over time</p>
+            </div>
+        </div>
+
+        <!-- Connection to previous concepts -->
+        <div class="p-4 rounded-xl bg-gradient-to-r from-ios-blue/10 via-ios-purple/10 to-ios-green/10 border border-white/10">
+            <div class="flex items-center justify-center gap-6">
+                <div class="text-center">
+                    <p class="text-xs text-tertiary mb-1">Tool Discovery</p>
+                    <p class="text-white font-medium">Find the right tools</p>
+                </div>
+                <i class="ph ph-plus text-white/30"></i>
+                <div class="text-center">
+                    <p class="text-xs text-tertiary mb-1">Sandbox</p>
+                    <p class="text-white font-medium">Execute efficiently</p>
+                </div>
+                <i class="ph ph-plus text-white/30"></i>
+                <div class="text-center">
+                    <p class="text-xs text-tertiary mb-1">Skills</p>
+                    <p class="text-white font-medium">Reuse what works</p>
+                </div>
+                <i class="ph ph-equals text-white/30"></i>
+                <div class="text-center px-4 py-2 rounded-xl bg-ios-green/20 border border-ios-green/30">
+                    <p class="text-ios-green font-bold">Compound Efficiency</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

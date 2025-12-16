@@ -1,0 +1,113 @@
+<!-- Slide 18: Conclusion -->
+<div class="slide" id="slide-18">
+    <div class="mb-6">
+        <span class="px-3 py-1 rounded-full bg-ios-green/20 border border-ios-green/30 text-ios-green text-xs font-medium">
+            Summary
+        </span>
+    </div>
+
+    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-4">
+        Code Execution with MCP
+    </h2>
+    <p class="text-xl text-secondary mb-10 max-w-2xl text-center">
+        A better pattern for AI agents at scale
+    </p>
+
+    <div class="w-full max-w-5xl">
+        <!-- Problems → Solutions -->
+        <div class="grid grid-cols-2 gap-8 mb-10">
+            <!-- Problems Column -->
+            <div>
+                <h3 class="text-lg font-semibold text-ios-red mb-4 flex items-center gap-2">
+                    <i class="ph ph-x-circle"></i>
+                    The Problems
+                </h3>
+                <div class="space-y-3">
+                    <div class="p-4 rounded-xl bg-ios-red/10 border border-ios-red/20">
+                        <p class="text-white font-medium mb-1">Tool Definition Overload</p>
+                        <p class="text-sm text-tertiary">75K+ tokens before first message</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-ios-red/10 border border-ios-red/20">
+                        <p class="text-white font-medium mb-1">Intermediate Results</p>
+                        <p class="text-sm text-tertiary">Same data processed twice, 100K+ tokens</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-ios-red/10 border border-ios-red/20">
+                        <p class="text-white font-medium mb-1">Multiple Inference Passes</p>
+                        <p class="text-sm text-tertiary">Each tool call = GPU wait + cost</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solutions Column -->
+            <div>
+                <h3 class="text-lg font-semibold text-ios-green mb-4 flex items-center gap-2">
+                    <i class="ph ph-check-circle"></i>
+                    The Solutions
+                </h3>
+                <div class="space-y-3">
+                    <div class="p-4 rounded-xl bg-ios-green/10 border border-ios-green/20">
+                        <p class="text-white font-medium mb-1">Progressive Tool Discovery</p>
+                        <p class="text-sm text-tertiary">Load only what's needed → 97% reduction</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-ios-green/10 border border-ios-green/20">
+                        <p class="text-white font-medium mb-1">Sandbox Execution</p>
+                        <p class="text-sm text-tertiary">Filter in code, not context → 99% reduction</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-ios-green/10 border border-ios-green/20">
+                        <p class="text-white font-medium mb-1">Claude Skills</p>
+                        <p class="text-sm text-tertiary">Reuse proven patterns → fewer errors</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Stats -->
+        <div class="glass-card p-6 mb-8">
+            <h3 class="text-lg font-semibold text-white mb-4 text-center">Results at Scale</h3>
+            <div class="grid grid-cols-4 gap-6 text-center">
+                <div>
+                    <p class="text-4xl font-bold text-ios-green mb-1">97%</p>
+                    <p class="text-sm text-tertiary">Token Reduction</p>
+                    <p class="text-xs text-white/40">Tool definitions</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-ios-blue mb-1">+25pts</p>
+                    <p class="text-sm text-tertiary">Accuracy Gain</p>
+                    <p class="text-xs text-white/40">MCP eval benchmark</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-ios-purple mb-1">10x</p>
+                    <p class="text-sm text-tertiary">Fewer Inferences</p>
+                    <p class="text-xs text-white/40">20-tool workflow</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-ios-orange mb-1">&lt;1s</p>
+                    <p class="text-sm text-tertiary">Latency</p>
+                    <p class="text-xs text-white/40">vs 3-5s traditional</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Closing -->
+        <div class="text-center">
+            <div class="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gradient-to-r from-ios-blue/20 via-ios-purple/20 to-ios-green/20 border border-white/10">
+                <i class="ph ph-code text-ios-blue text-xl"></i>
+                <p class="text-white text-lg">
+                    Let LLMs use the language they already know: <span class="font-bold text-ios-green">Code</span>
+                </p>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-4 text-sm text-tertiary">
+                <span class="flex items-center gap-1">
+                    <i class="ph ph-cloud text-ios-orange"></i>
+                    Cloudflare Code Mode
+                </span>
+                <span class="text-white/20">|</span>
+                <span class="flex items-center gap-1">
+                    <i class="ph ph-atom text-ios-purple"></i>
+                    Anthropic Tool Search
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
