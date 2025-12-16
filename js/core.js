@@ -4,6 +4,58 @@
 let currentSlide = 0;
 const totalSlides = 20;
 
+// Theme Management
+// ================
+
+function toggleTheme() {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+    html.setAttribute('data-theme', newTheme);
+    updateThemeToggleUI(newTheme);
+
+    // Save preference
+    localStorage.setItem('presentation-theme', newTheme);
+}
+
+function updateThemeToggleUI(theme) {
+    const icon = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+
+    if (icon && label) {
+        if (theme === 'light') {
+            icon.textContent = '🌙';
+            label.textContent = 'Dark';
+        } else {
+            icon.textContent = '☀️';
+            label.textContent = 'Light';
+        }
+    }
+}
+
+function initializeTheme() {
+    // Check for saved preference or default to dark
+    const savedTheme = localStorage.getItem('presentation-theme') || 'dark';
+
+    if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        updateThemeToggleUI('light');
+    }
+
+    // Also support keyboard shortcut 'T' for toggle
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 't' || e.key === 'T') {
+            // Don't toggle if typing in an input
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            toggleTheme();
+        }
+    });
+}
+
+// Initialize theme on page load
+document.addEventListener('DOMContentLoaded', initializeTheme);
+
 // Load all slides dynamically
 async function loadSlides() {
     const container = document.getElementById('presentation');

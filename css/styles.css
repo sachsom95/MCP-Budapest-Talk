@@ -1,17 +1,20 @@
-/* MCP Presentation Styles - Premium Dark Design System */
+/* MCP Presentation Styles - Premium Design System with Light/Dark Modes */
 
 :root {
-    /* Color System */
+    /* Color System - Dark Mode (Default) */
     --text-primary: rgba(255, 255, 255, 0.92);
     --text-secondary: rgba(255, 255, 255, 0.60);
     --text-tertiary: rgba(255, 255, 255, 0.40);
+    --bg-primary: #000;
+    --bg-secondary: rgba(28, 28, 30, 0.6);
+    --bg-tertiary: rgba(10, 10, 12, 0.5);
 
     /* Glass Morphism */
     --glass-bg: rgba(10, 10, 12, 0.5);
     --glass-border: 1px solid rgba(255, 255, 255, 0.08);
     --glass-highlight: rgba(255, 255, 255, 0.03);
     --glass-blur: blur(50px);
-    
+
     /* Accents (Apple-inspired refined palette) */
     --ios-blue: #2997FF;
     --ios-purple: #BF5AF2;
@@ -20,9 +23,42 @@
     --ios-orange: #FF9F0A;
     --ios-red: #FF453A;
     --ios-gray: #8E8E93;
-    
+
+    /* Protex Brand Colors */
+    --protex-blue: #4d65ff;
+    --protex-blue-dark: #3a4fcc;
+
     /* Animation */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light Mode - Premium SaaS / Apple Design */
+[data-theme="light"] {
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-tertiary: #86868b;
+    --bg-primary: #f5f5f7;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #ffffff;
+    
+    /* Glass Morphism - Lighter and clearer */
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: 1px solid rgba(0, 0, 0, 0.05);
+    --glass-highlight: rgba(255, 255, 255, 0.5);
+    --glass-blur: blur(40px);
+
+    /* Refined Accents for Light Mode */
+    --ios-blue: #0071e3;
+    --ios-purple: #af52de;
+    --ios-indigo: #5e5ce6;
+    --ios-green: #28cd41;
+    --ios-orange: #ff9500;
+    --ios-red: #ff3b30;
+    --ios-gray: #86868b;
+
+    /* Protex Brand Colors */
+    --protex-blue: #0071e3;
+    --protex-blue-dark: #005bb5;
 }
 
 * {
@@ -33,11 +69,12 @@
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #000;
+    background: var(--bg-primary);
     color: var(--text-primary);
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
     line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 /* Background Texture */
@@ -507,6 +544,7 @@ p, li {
 .nav-btn:disabled {
     opacity: 0.2;
     cursor: not-allowed;
+    transform: none;
 }
 
 .slide-indicator {
@@ -654,3 +692,328 @@ p, li {
 
 /* Utility Classes */
 .gsap-reveal { opacity: 0; transform: translateY(20px); }
+
+/* ==========================================
+   LIGHT MODE OVERRIDES - Redesigned
+   ========================================== */
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: fixed;
+    top: 1.5rem;
+    right: 2.5rem;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.02);
+}
+
+[data-theme="light"] .theme-toggle {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    color: #1d1d1f;
+}
+
+.theme-toggle-icon {
+    font-size: 18px;
+}
+
+/* Light mode: Enhanced Background */
+[data-theme="light"] body::before {
+    opacity: 0.3;
+    filter: invert(1);
+    mix-blend-mode: soft-light;
+}
+
+[data-theme="light"] .orb {
+    opacity: 0.5;
+    filter: blur(80px);
+    mix-blend-mode: multiply;
+}
+
+[data-theme="light"] .orb-1 {
+    background: radial-gradient(circle, var(--protex-blue) 0%, transparent 60%);
+}
+
+[data-theme="light"] .orb-2 {
+    background: radial-gradient(circle, #60a5fa 0%, transparent 60%);
+}
+
+[data-theme="light"] .orb-3 {
+    background: radial-gradient(circle, var(--ios-purple) 0%, transparent 60%);
+}
+
+/* Refined Glass Cards in light mode */
+[data-theme="light"] .glass-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 
+        0 4px 24px rgba(0, 0, 0, 0.04), 
+        0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="light"] .glass-panel {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+}
+
+/* Typography in light mode */
+[data-theme="light"] h1 {
+    background: linear-gradient(180deg, #1d1d1f 0%, #424245 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+}
+
+[data-theme="light"] h2 {
+    color: #1d1d1f;
+}
+
+[data-theme="light"] h3 {
+    color: #1d1d1f;
+}
+
+/* Chat interface in light mode */
+[data-theme="light"] .chat-container {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .chat-bubble.assistant {
+    background: #f2f2f7;
+    color: #1d1d1f;
+}
+
+[data-theme="light"] .chat-bubble.user {
+    background: var(--protex-blue);
+    color: white;
+}
+
+[data-theme="light"] .chat-bubble.success {
+    background: rgba(52, 199, 89, 0.1);
+    color: #248a3d;
+    border-color: rgba(52, 199, 89, 0.2);
+}
+
+/* Terminal in light mode */
+[data-theme="light"] .terminal-window {
+    background: #1e1e1e; /* Keep terminal dark even in light mode for code contrast */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .terminal-header {
+    background: #323232;
+}
+
+/* Code blocks in light mode */
+[data-theme="light"] .code-block {
+    background: #f6f8fa;
+    border: 1px solid #d0d7de;
+    color: #24292f;
+}
+
+[data-theme="light"] .code-keyword { color: #cf222e; }
+[data-theme="light"] .code-string { color: #0a3069; }
+[data-theme="light"] .code-func { color: #8250df; }
+[data-theme="light"] .code-comment { color: #6e7781; }
+
+[data-theme="light"] .json-key { color: #0550ae; }
+[data-theme="light"] .json-string { color: #0a3069; }
+[data-theme="light"] .json-number { color: #953800; }
+
+/* Info box in light mode */
+[data-theme="light"] .info-box {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Flow panel in light mode */
+[data-theme="light"] .flow-panel {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .flow-step {
+    background: rgba(0, 0, 0, 0.02);
+    border-left-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .flow-step.active {
+    border-left-color: var(--protex-blue);
+    background: rgba(0, 113, 227, 0.06);
+}
+
+[data-theme="light"] .flow-step.completed {
+    border-left-color: var(--ios-green);
+}
+
+/* Header in light mode */
+[data-theme="light"] .header-badge {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .header-label {
+    color: #1d1d1f;
+}
+
+[data-theme="light"] .header-slide-indicator {
+    background: rgba(0, 0, 0, 0.04);
+    color: #6e6e73;
+}
+
+/* Navigation controls in light mode */
+[data-theme="light"] .controls {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+[data-theme="light"] .nav-btn {
+    color: #6e6e73;
+}
+
+[data-theme="light"] .nav-btn:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.05);
+    color: #1d1d1f;
+}
+
+[data-theme="light"] .dot-indicator {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .dot-indicator.active {
+    background: var(--protex-blue);
+    box-shadow: 0 0 8px rgba(0, 113, 227, 0.4);
+}
+
+/* Buttons in light mode */
+[data-theme="light"] .ios-btn {
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    color: #1d1d1f;
+}
+
+[data-theme="light"] .ios-btn:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .ios-btn.primary,
+[data-theme="light"] .ios-btn.primary * {
+    background: var(--protex-blue);
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+    color: #ffffff !important;
+}
+
+[data-theme="light"] .ios-btn.primary:hover {
+    background: var(--protex-blue-dark);
+}
+
+/* Insight box in light mode */
+[data-theme="light"] .insight-box {
+    background: linear-gradient(135deg, rgba(0, 113, 227, 0.05), rgba(175, 82, 222, 0.05));
+    border: 1px solid rgba(0, 113, 227, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 113, 227, 0.08);
+}
+
+[data-theme="light"] .highlight {
+    color: var(--protex-blue);
+}
+
+/* Scrollbar in light mode */
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* Tailwind Text Color Overrides for Light Mode 
+   These are needed to invert utility classes like text-gray-400 used in HTML 
+*/
+[data-theme="light"] .text-gray-300,
+[data-theme="light"] .text-gray-400,
+[data-theme="light"] .text-gray-500,
+[data-theme="light"] [class*="text-gray-"] {
+    color: #6e6e73 !important;
+}
+
+[data-theme="light"] .text-white {
+    color: #1d1d1f !important;
+}
+
+/* Exception for primary buttons and dark backgrounds */
+[data-theme="light"] .ios-btn.primary .text-white,
+[data-theme="light"] .bg-blue-600 .text-white,
+[data-theme="light"] .bg-black .text-white,
+[data-theme="light"] a[href*="linkedin"] .text-white,
+[data-theme="light"] a[href*="linkedin"] svg {
+    color: white !important;
+}
+
+[data-theme="light"] .text-secondary {
+    color: #6e6e73 !important;
+}
+
+/* Keep colored accent text */
+[data-theme="light"] .text-ios-green,
+[data-theme="light"] [class*="text-ios-green"] { color: #248a3d !important; }
+
+[data-theme="light"] .text-ios-blue,
+[data-theme="light"] [class*="text-ios-blue"] { color: #0071e3 !important; }
+
+[data-theme="light"] .text-ios-purple,
+[data-theme="light"] [class*="text-ios-purple"] { color: #af52de !important; }
+
+[data-theme="light"] .text-ios-orange,
+[data-theme="light"] [class*="text-ios-orange"] { color: #ff9500 !important; }
+
+[data-theme="light"] .text-ios-red,
+[data-theme="light"] [class*="text-ios-red"] { color: #ff3b30 !important; }
+
+/* Handle dark backgrounds in light mode */
+[data-theme="light"] [class*="bg-black"],
+[data-theme="light"] .bg-black\/30,
+[data-theme="light"] .bg-black\/20,
+[data-theme="light"] .bg-black\/40 {
+    background: rgba(0, 113, 227, 0.05) !important;
+}
+
+/* Fix gradient text titles */
+[data-theme="light"] h2[class*="bg-gradient"],
+[data-theme="light"] h2[class*="bg-clip-text"] {
+    background: linear-gradient(to right, #1d1d1f, #0071e3) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* Inline style fixes */
+[data-theme="light"] [style*="color: #cbd5e1"],
+[data-theme="light"] [style*="color: #94a3b8"],
+[data-theme="light"] [style*="color:#cbd5e1"],
+[data-theme="light"] [style*="color:#94a3b8"] {
+    color: #6e6e73 !important;
+}

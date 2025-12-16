@@ -8,7 +8,8 @@
       "Bash(grep:*)",
       "Bash(lsof:*)",
       "Bash(xargs kill -9)",
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "WebFetch(domain:www.protex.ai)"
     ],
     "deny": [],
     "ask": []
