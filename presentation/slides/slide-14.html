@@ -1,4 +1,4 @@
-<!-- Slide 14: Problem #2: Data Flows Through Context -->
+<!-- Slide 14: The Scenario -->
 <div class="slide" id="slide-14">
     <div class="absolute top-24 left-8">
         <span class="px-3 py-1 rounded-full bg-ios-red/20 border border-ios-red/30 text-ios-red text-xs font-medium">
@@ -7,138 +7,74 @@
     </div>
 
     <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-4">
-        Problem #2: Data Flows Through Context
+        A Simple Task
     </h2>
-    <p class="text-xl text-secondary mb-8">Tool results must enter the context window</p>
+    <p class="text-xl text-secondary mb-12">Let's see what happens when we ask the AI to help</p>
 
-    <div class="grid grid-cols-2 gap-12 w-full max-w-6xl">
-        <!-- Left: Visual Animation -->
-        <div class="flex flex-col justify-center">
-            <div class="glass-card p-6">
-                <!-- Tool Call Display -->
-                <div class="tool-call-box p-4 rounded-xl bg-black/40 border border-white/10 font-mono text-sm mb-4" style="opacity: 0;">
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="text-ios-purple">TOOL CALL:</span>
-                        <span class="text-ios-blue">gdrive.getDocument</span>
-                    </div>
-                    <div class="pl-4 text-secondary">
-                        <span class="text-tertiary">documentId:</span> <span class="text-ios-green">"abc123"</span>
-                    </div>
+    <div class="w-full max-w-5xl">
+        <!-- User Request -->
+        <div class="glass-card p-6 mb-8">
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-ios-blue/20 flex items-center justify-center">
+                    <i class="ph ph-user text-3xl text-ios-blue"></i>
                 </div>
-
-                <!-- Data Flow Visualization -->
-                <div class="relative my-6">
-                    <!-- Google Drive Box -->
-                    <div class="data-source-box absolute left-0 top-0 w-24 p-3 rounded-xl bg-ios-blue/20 border border-ios-blue/30 text-center" style="opacity: 0;">
-                        <i class="ph ph-google-drive-logo text-2xl text-ios-blue mb-1"></i>
-                        <p class="text-xs text-secondary">Google Drive</p>
-                    </div>
-
-                    <!-- Data Packet -->
-                    <div class="data-packet absolute left-28 top-2 px-4 py-2 rounded-lg bg-ios-green text-white text-sm font-mono flex items-center gap-2" style="opacity: 0; transform: translateX(0);">
-                        <i class="ph ph-file-text"></i>
-                        <span>50,000 tokens</span>
-                    </div>
-
-                    <!-- Arrow Path -->
-                    <div class="flow-path absolute left-1/2 top-8 flex items-center" style="opacity: 0;">
-                        <div class="w-32 h-0.5 bg-gradient-to-r from-ios-green to-ios-orange"></div>
-                        <i class="ph ph-arrow-right text-ios-orange"></i>
-                    </div>
-
-                    <!-- Context Window -->
-                    <div class="context-target-box absolute right-0 top-0 w-32 p-3 rounded-xl border-2 border-ios-orange bg-ios-orange/10 text-center" style="opacity: 0;">
-                        <i class="ph ph-brain text-2xl text-ios-orange mb-1"></i>
-                        <p class="text-xs text-secondary">Context Window</p>
-                    </div>
-
-                    <div class="h-20"></div>
+                <div class="flex-1">
+                    <p class="text-sm text-tertiary mb-1">User Request:</p>
+                    <p class="text-2xl text-white font-medium">"Move my meeting transcript to Salesforce"</p>
                 </div>
-
-                <!-- Result Display -->
-                <div class="tool-result-box p-4 rounded-xl bg-ios-green/10 border border-ios-green/30 mb-4" style="opacity: 0;">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-ios-green font-medium">Tool Result:</span>
-                        <span class="px-2 py-1 rounded-full bg-ios-green/20 text-ios-green text-xs font-mono">50,000 tokens</span>
-                    </div>
-                    <div class="p-3 rounded-lg bg-black/30 font-mono text-xs text-secondary max-h-32 overflow-hidden relative">
-                        <p>Meeting Transcript - Q4 Planning Session</p>
-                        <p class="mt-1">Date: December 15, 2024</p>
-                        <p class="mt-1">Attendees: John, Sarah, Mike, Lisa...</p>
-                        <p class="mt-1">[00:00] John: Welcome everyone to our...</p>
-                        <p class="mt-1">[00:15] Sarah: Thanks John. I'd like to...</p>
-                        <p class="mt-1">[00:32] Mike: Building on that point...</p>
-                        <p class="mt-1 text-tertiary">... 47,000 more tokens ...</p>
-                        <div class="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-black/80 to-transparent"></div>
-                    </div>
-                </div>
-
-                <!-- Context Impact -->
-                <div class="context-impact-box p-4 rounded-xl bg-ios-orange/10 border border-ios-orange/30" style="opacity: 0;">
-                    <div class="flex items-center justify-between">
-                        <span class="text-white font-medium">Context now contains:</span>
-                        <span class="text-2xl font-bold text-ios-orange font-mono">50,000+</span>
-                    </div>
-                    <p class="text-sm text-secondary mt-1">tokens from just ONE tool call</p>
-                </div>
-
-                <!-- Play Button -->
-                <button id="playDataFlowBtn" onclick="playDataFlowAnimation()"
-                    class="mt-4 w-full py-3 rounded-xl bg-ios-green/20 border border-ios-green/30 text-ios-green font-medium hover:bg-ios-green/30 transition-all flex items-center justify-center gap-2">
-                    <i class="ph ph-play"></i>
-                    <span>Fetch Document</span>
-                </button>
             </div>
         </div>
 
-        <!-- Right: Explanation -->
-        <div class="flex flex-col justify-center">
-            <div class="glass-card p-8">
-                <h3 class="text-2xl font-bold text-white mb-6">Why This Happens</h3>
-
-                <div class="space-y-4 mb-8">
-                    <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                        <div class="w-10 h-10 rounded-xl bg-ios-blue/20 flex items-center justify-center flex-shrink-0">
-                            <i class="ph ph-eye text-xl text-ios-blue"></i>
-                        </div>
-                        <div>
-                            <p class="text-white font-medium">AI Must "See" Data</p>
-                            <p class="text-sm text-secondary">To work with data, the model needs it in context. There's no other way.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                        <div class="w-10 h-10 rounded-xl bg-ios-purple/20 flex items-center justify-center flex-shrink-0">
-                            <i class="ph ph-file-text text-xl text-ios-purple"></i>
-                        </div>
-                        <div>
-                            <p class="text-white font-medium">Real Data is Big</p>
-                            <p class="text-sm text-secondary">Meeting transcripts, documents, database results — they're not small.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                        <div class="w-10 h-10 rounded-xl bg-ios-orange/20 flex items-center justify-center flex-shrink-0">
-                            <i class="ph ph-stack text-xl text-ios-orange"></i>
-                        </div>
-                        <div>
-                            <p class="text-white font-medium">It Accumulates</p>
-                            <p class="text-sm text-secondary">Multiple tool calls = multiple data dumps into context.</p>
-                        </div>
-                    </div>
+        <!-- Visual Flow -->
+        <div class="flex items-center justify-center gap-6 mb-8">
+            <!-- Google Drive -->
+            <div class="glass-card p-6 text-center">
+                <div class="w-20 h-20 rounded-2xl bg-ios-blue/20 flex items-center justify-center mx-auto mb-4 border border-ios-blue/30">
+                    <i class="ph ph-google-drive-logo text-4xl text-ios-blue"></i>
                 </div>
+                <h3 class="text-lg font-bold text-white mb-2">Google Drive</h3>
+                <div class="p-3 rounded-xl bg-black/40 border border-white/10">
+                    <p class="text-sm text-secondary">Meeting Transcript</p>
+                    <p class="text-2xl font-bold text-ios-green font-mono mt-1">50,000</p>
+                    <p class="text-xs text-tertiary">tokens</p>
+                </div>
+            </div>
 
-                <!-- Key Insight -->
-                <div class="p-5 rounded-2xl bg-gradient-to-r from-ios-green/20 to-ios-orange/20 border border-ios-green/30">
-                    <div class="flex items-start gap-3">
-                        <i class="ph ph-lightbulb text-2xl text-ios-green"></i>
-                        <div>
-                            <p class="text-white font-semibold mb-1">The Bottleneck</p>
-                            <p class="text-sm text-secondary">
-                                Every piece of data retrieved by MCP tools must pass through the context window. This is architectural — not a bug.
-                            </p>
-                        </div>
+            <!-- Arrow -->
+            <div class="flex flex-col items-center">
+                <div class="text-tertiary text-sm mb-2">AI processes this</div>
+                <div class="flex items-center gap-2">
+                    <div class="w-24 h-1 bg-gradient-to-r from-ios-blue to-ios-purple rounded-full"></div>
+                    <i class="ph ph-arrow-right text-3xl text-ios-purple"></i>
+                    <div class="w-24 h-1 bg-gradient-to-r from-ios-purple to-ios-orange rounded-full"></div>
+                </div>
+                <div class="text-tertiary text-sm mt-2">through context window</div>
+            </div>
+
+            <!-- Salesforce -->
+            <div class="glass-card p-6 text-center">
+                <div class="w-20 h-20 rounded-2xl bg-ios-purple/20 flex items-center justify-center mx-auto mb-4 border border-ios-purple/30">
+                    <i class="ph ph-cloud text-4xl text-ios-purple"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Salesforce</h3>
+                <div class="p-3 rounded-xl bg-black/40 border border-white/10">
+                    <p class="text-sm text-secondary">Update Record</p>
+                    <p class="text-lg font-medium text-ios-purple mt-1">Notes Field</p>
+                    <p class="text-xs text-tertiary">with transcript</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question -->
+        <div class="text-center">
+            <div class="inline-block glass-card p-6">
+                <div class="flex items-center gap-4">
+                    <i class="ph ph-question text-3xl text-ios-orange"></i>
+                    <div class="text-left">
+                        <p class="text-white font-semibold text-lg">Seems simple, right?</p>
+                        <p class="text-secondary">Let's see what actually happens in the context window...</p>
                     </div>
+                    <i class="ph ph-arrow-right text-2xl text-ios-orange animate-pulse"></i>
                 </div>
             </div>
         </div>
