@@ -1,12 +1,12 @@
 <!-- Slide 16: Sandbox vs Traditional - Animated Side by Side -->
-<div class="slide" id="slide-16" style="justify-content: flex-start; padding-top: 70px;">
+<div class="slide" id="slide-16" style="justify-content: flex-start; padding-top: 60px;">
     <div class="mb-2">
         <span class="px-3 py-1 rounded-full bg-ios-green/20 border border-ios-green/30 text-ios-green text-xs font-medium">
             Solution #2: Intermediate Results
         </span>
     </div>
 
-    <div class="flex items-center gap-4 mb-1">
+    <div class="flex items-center gap-4 mb-0.5">
         <h2 class="text-3xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent">
             Same Task, Two Approaches
         </h2>
@@ -21,62 +21,62 @@
             </button>
         </div>
     </div>
-    <p class="text-sm text-secondary mb-3">"Get all orders over $1000 from this week"</p>
+    <p class="text-xs text-secondary mb-2">"Get all orders over $1000 from this week"</p>
 
     <div class="w-full max-w-6xl">
         <!-- Side by Side Comparison -->
-        <div class="grid grid-cols-2 gap-5 mb-3">
+        <div class="grid grid-cols-2 gap-5 mb-2">
             <!-- Left: Sandbox Execution -->
-            <div class="glass-card p-4 border-2 border-ios-green/40 relative overflow-hidden">
+            <div class="glass-card p-3 border-2 border-ios-green/40 relative overflow-hidden">
                 <!-- Animated background pulse -->
                 <div class="sandbox-pulse absolute inset-0 bg-ios-green/5 opacity-0 transition-opacity duration-500" id="sandboxPulse"></div>
 
                 <div class="relative z-10">
-                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+                    <div class="flex items-center justify-between mb-2 pb-1 border-b border-white/10">
                         <div class="flex items-center gap-2">
-                            <div class="w-8 h-8 rounded-lg bg-ios-green/20 flex items-center justify-center">
-                                <i class="ph ph-lightning text-ios-green"></i>
+                            <div class="w-6 h-6 rounded-lg bg-ios-green/20 flex items-center justify-center">
+                                <i class="ph ph-lightning text-ios-green text-sm"></i>
                             </div>
-                            <span class="text-white font-semibold">Sandbox Execution</span>
+                            <span class="text-white font-semibold text-sm">Sandbox Execution</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <div class="w-2 h-2 rounded-full bg-ios-green animate-pulse" id="sandboxStatus"></div>
-                            <span class="text-xs text-ios-green font-mono" id="sandboxTimer">Ready</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-ios-green animate-pulse" id="sandboxStatus"></div>
+                            <span class="text-[10px] text-ios-green font-mono" id="sandboxTimer">Ready</span>
                         </div>
                     </div>
 
                     <!-- Code Steps -->
-                    <div class="space-y-2 mb-3">
+                    <div class="space-y-1.5 mb-2">
                         <!-- Step 1: API Call -->
-                        <div class="sandbox-step p-3 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="1" id="sandbox-step-1">
-                            <div class="flex items-center gap-2 mb-1">
-                                <div class="w-6 h-6 rounded-full bg-ios-blue/30 flex items-center justify-center text-xs text-ios-blue font-bold">1</div>
-                                <span class="text-white/80 text-sm font-medium">API Call</span>
-                                <span class="text-xs text-tertiary ml-auto">~200ms</span>
+                        <div class="sandbox-step p-2 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="1" id="sandbox-step-1">
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <div class="w-4 h-4 rounded-full bg-ios-blue/30 flex items-center justify-center text-[10px] text-ios-blue font-bold">1</div>
+                                <span class="text-white/80 text-xs font-medium">API Call</span>
+                                <span class="text-[9px] text-tertiary ml-auto">~200ms</span>
                             </div>
-                            <div class="font-mono text-xs pl-8">
+                            <div class="font-mono text-[10px] pl-6">
                                 <span class="text-ios-purple">orders</span>
                                 <span class="text-white/60"> = api.</span>
                                 <span class="text-ios-blue">get_orders</span>
                                 <span class="text-white/60">()</span>
                             </div>
-                            <div class="data-flow hidden mt-2 p-2 rounded bg-ios-blue/20 border border-ios-blue/30" id="sandbox-data-1">
+                            <div class="data-flow hidden mt-1 p-1 rounded bg-ios-blue/20 border border-ios-blue/30" id="sandbox-data-1">
                                 <div class="flex items-center gap-2">
-                                    <i class="ph ph-database text-ios-blue"></i>
-                                    <span class="text-xs text-ios-blue">500 orders received</span>
-                                    <span class="text-[10px] text-white/40 ml-auto">stays in sandbox</span>
+                                    <i class="ph ph-database text-ios-blue text-xs"></i>
+                                    <span class="text-[10px] text-ios-blue">500 orders received</span>
+                                    <span class="text-[9px] text-white/40 ml-auto">stays in sandbox</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Step 2: Filter -->
-                        <div class="sandbox-step p-3 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="2" id="sandbox-step-2">
-                            <div class="flex items-center gap-2 mb-1">
-                                <div class="w-6 h-6 rounded-full bg-ios-orange/30 flex items-center justify-center text-xs text-ios-orange font-bold">2</div>
-                                <span class="text-white/80 text-sm font-medium">Filter in Code</span>
-                                <span class="text-xs text-tertiary ml-auto">~1ms</span>
+                        <div class="sandbox-step p-2 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="2" id="sandbox-step-2">
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <div class="w-4 h-4 rounded-full bg-ios-orange/30 flex items-center justify-center text-[10px] text-ios-orange font-bold">2</div>
+                                <span class="text-white/80 text-xs font-medium">Filter in Code</span>
+                                <span class="text-[9px] text-tertiary ml-auto">~1ms</span>
                             </div>
-                            <div class="font-mono text-xs pl-8">
+                            <div class="font-mono text-[10px] pl-6">
                                 <span class="text-ios-purple">filtered</span>
                                 <span class="text-white/60"> = [o </span>
                                 <span class="text-ios-orange">for</span>
@@ -88,133 +88,133 @@
                                 <span class="text-ios-green">1000</span>
                                 <span class="text-white/60">]</span>
                             </div>
-                            <div class="data-flow hidden mt-2 p-2 rounded bg-ios-orange/20 border border-ios-orange/30" id="sandbox-data-2">
+                            <div class="data-flow hidden mt-1 p-1 rounded bg-ios-orange/20 border border-ios-orange/30" id="sandbox-data-2">
                                 <div class="flex items-center gap-2">
-                                    <i class="ph ph-funnel text-ios-orange"></i>
-                                    <span class="text-xs text-ios-orange">500 → 12 orders</span>
-                                    <span class="text-[10px] text-white/40 ml-auto">instant filtering</span>
+                                    <i class="ph ph-funnel text-ios-orange text-xs"></i>
+                                    <span class="text-[10px] text-ios-orange">500 → 12 orders</span>
+                                    <span class="text-[9px] text-white/40 ml-auto">instant filtering</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Step 3: Output -->
-                        <div class="sandbox-step p-3 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="3" id="sandbox-step-3">
-                            <div class="flex items-center gap-2 mb-1">
-                                <div class="w-6 h-6 rounded-full bg-ios-green/30 flex items-center justify-center text-xs text-ios-green font-bold">3</div>
-                                <span class="text-white/80 text-sm font-medium">Return to Model</span>
-                                <span class="text-xs text-tertiary ml-auto">~0ms</span>
+                        <div class="sandbox-step p-2 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="3" id="sandbox-step-3">
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <div class="w-4 h-4 rounded-full bg-ios-green/30 flex items-center justify-center text-[10px] text-ios-green font-bold">3</div>
+                                <span class="text-white/80 text-xs font-medium">Return to Model</span>
+                                <span class="text-[9px] text-tertiary ml-auto">~0ms</span>
                             </div>
-                            <div class="font-mono text-xs pl-8">
+                            <div class="font-mono text-[10px] pl-6">
                                 <span class="text-ios-blue">print</span>
                                 <span class="text-white/60">(filtered)</span>
                             </div>
-                            <div class="data-flow hidden mt-2 p-2 rounded bg-ios-green/20 border border-ios-green/30" id="sandbox-data-3">
+                            <div class="data-flow hidden mt-1 p-1 rounded bg-ios-green/20 border border-ios-green/30" id="sandbox-data-3">
                                 <div class="flex items-center gap-2">
-                                    <i class="ph ph-arrow-right text-ios-green"></i>
-                                    <span class="text-xs text-ios-green font-medium">Only 12 orders → context</span>
+                                    <i class="ph ph-arrow-right text-ios-green text-xs"></i>
+                                    <span class="text-[10px] text-ios-green font-medium">Only 12 orders → context</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Stats -->
-                    <div class="grid grid-cols-3 gap-2 p-2 rounded-xl bg-ios-green/10 border border-ios-green/20">
+                    <div class="grid grid-cols-3 gap-2 p-1.5 rounded-xl bg-ios-green/10 border border-ios-green/20">
                         <div class="text-center">
-                            <p class="text-ios-green font-bold" id="sandbox-inferences">-</p>
-                            <p class="text-[10px] text-tertiary">Inferences</p>
+                            <p class="text-ios-green font-bold text-sm" id="sandbox-inferences">-</p>
+                            <p class="text-[9px] text-tertiary">Inferences</p>
                         </div>
                         <div class="text-center">
-                            <p class="text-ios-green font-bold" id="sandbox-tokens">-</p>
-                            <p class="text-[10px] text-tertiary">Tokens</p>
+                            <p class="text-ios-green font-bold text-sm" id="sandbox-tokens">-</p>
+                            <p class="text-[9px] text-tertiary">Tokens</p>
                         </div>
                         <div class="text-center">
-                            <p class="text-ios-green font-bold" id="sandbox-time">-</p>
-                            <p class="text-[10px] text-tertiary">Time</p>
+                            <p class="text-ios-green font-bold text-sm" id="sandbox-time">-</p>
+                            <p class="text-[9px] text-tertiary">Time</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Right: Traditional LLM -->
-            <div class="glass-card p-4 border-2 border-ios-red/40 relative overflow-hidden">
+            <div class="glass-card p-3 border-2 border-ios-red/40 relative overflow-hidden">
                 <!-- Animated background pulse -->
                 <div class="traditional-pulse absolute inset-0 bg-ios-red/5 opacity-0 transition-opacity duration-500" id="traditionalPulse"></div>
 
                 <div class="relative z-10">
-                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+                    <div class="flex items-center justify-between mb-2 pb-1 border-b border-white/10">
                         <div class="flex items-center gap-2">
-                            <div class="w-8 h-8 rounded-lg bg-ios-red/20 flex items-center justify-center">
-                                <i class="ph ph-cpu text-ios-red"></i>
+                            <div class="w-6 h-6 rounded-lg bg-ios-red/20 flex items-center justify-center">
+                                <i class="ph ph-cpu text-ios-red text-sm"></i>
                             </div>
-                            <span class="text-white font-semibold">Traditional LLM</span>
+                            <span class="text-white font-semibold text-sm">Traditional LLM</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <div class="w-2 h-2 rounded-full bg-ios-red" id="traditionalStatus"></div>
-                            <span class="text-xs text-ios-red font-mono" id="traditionalTimer">Ready</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-ios-red" id="traditionalStatus"></div>
+                            <span class="text-[10px] text-ios-red font-mono" id="traditionalTimer">Ready</span>
                         </div>
                     </div>
 
                     <!-- Traditional Steps -->
-                    <div class="space-y-2 mb-3">
+                    <div class="space-y-1.5 mb-2">
                         <!-- Step 1: First Inference -->
-                        <div class="trad-step p-2 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="1" id="trad-step-1">
+                        <div class="trad-step p-1.5 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="1" id="trad-step-1">
                             <div class="flex items-center gap-2">
-                                <div class="w-5 h-5 rounded-full bg-ios-orange/30 flex items-center justify-center text-[10px] text-ios-orange font-bold">1</div>
-                                <span class="text-white/80 text-xs">GPU Inference #1</span>
-                                <span class="text-[10px] text-ios-orange ml-auto">~800ms</span>
+                                <div class="w-4 h-4 rounded-full bg-ios-orange/30 flex items-center justify-center text-[9px] text-ios-orange font-bold">1</div>
+                                <span class="text-white/80 text-[10px]">GPU Inference #1</span>
+                                <span class="text-[9px] text-ios-orange ml-auto">~800ms</span>
                             </div>
-                            <p class="text-[10px] text-tertiary pl-7 mt-1">LLM decides to call get_orders()</p>
+                            <p class="text-[9px] text-tertiary pl-6 mt-0.5">LLM decides to call get_orders()</p>
                         </div>
 
                         <!-- Step 2: API + Result -->
-                        <div class="trad-step p-2 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="2" id="trad-step-2">
+                        <div class="trad-step p-1.5 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="2" id="trad-step-2">
                             <div class="flex items-center gap-2">
-                                <div class="w-5 h-5 rounded-full bg-ios-blue/30 flex items-center justify-center text-[10px] text-ios-blue font-bold">2</div>
-                                <span class="text-white/80 text-xs">API Call + Result</span>
-                                <span class="text-[10px] text-ios-blue ml-auto">~200ms</span>
+                                <div class="w-4 h-4 rounded-full bg-ios-blue/30 flex items-center justify-center text-[9px] text-ios-blue font-bold">2</div>
+                                <span class="text-white/80 text-[10px]">API Call + Result</span>
+                                <span class="text-[9px] text-ios-blue ml-auto">~200ms</span>
                             </div>
-                            <div class="data-flow hidden mt-1 p-1.5 rounded bg-ios-red/20 border border-ios-red/30" id="trad-data-2">
+                            <div class="data-flow hidden mt-0.5 p-1 rounded bg-ios-red/20 border border-ios-red/30" id="trad-data-2">
                                 <div class="flex items-center gap-2">
-                                    <i class="ph ph-warning text-ios-red text-sm"></i>
-                                    <span class="text-[10px] text-ios-red">500 orders → context (+50K tokens)</span>
+                                    <i class="ph ph-warning text-ios-red text-[10px]"></i>
+                                    <span class="text-[9px] text-ios-red">500 orders → context (+50K tokens)</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Step 3: Second Inference -->
-                        <div class="trad-step p-2 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="3" id="trad-step-3">
+                        <div class="trad-step p-1.5 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="3" id="trad-step-3">
                             <div class="flex items-center gap-2">
-                                <div class="w-5 h-5 rounded-full bg-ios-orange/30 flex items-center justify-center text-[10px] text-ios-orange font-bold">3</div>
-                                <span class="text-white/80 text-xs">GPU Inference #2</span>
-                                <span class="text-[10px] text-ios-orange ml-auto">~1.5s</span>
+                                <div class="w-4 h-4 rounded-full bg-ios-orange/30 flex items-center justify-center text-[9px] text-ios-orange font-bold">3</div>
+                                <span class="text-white/80 text-[10px]">GPU Inference #2</span>
+                                <span class="text-[9px] text-ios-orange ml-auto">~1.5s</span>
                             </div>
-                            <p class="text-[10px] text-tertiary pl-7 mt-1">LLM "reads" all 500 orders through GPU</p>
+                            <p class="text-[9px] text-tertiary pl-6 mt-0.5">LLM "reads" all 500 orders through GPU</p>
                         </div>
 
                         <!-- Step 4: Third Inference -->
-                        <div class="trad-step p-2 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="4" id="trad-step-4">
+                        <div class="trad-step p-1.5 rounded-xl bg-black/40 border border-white/10 opacity-30 transition-all duration-500" data-step="4" id="trad-step-4">
                             <div class="flex items-center gap-2">
-                                <div class="w-5 h-5 rounded-full bg-ios-orange/30 flex items-center justify-center text-[10px] text-ios-orange font-bold">4</div>
-                                <span class="text-white/80 text-xs">GPU Inference #3</span>
-                                <span class="text-[10px] text-ios-orange ml-auto">~1s</span>
+                                <div class="w-4 h-4 rounded-full bg-ios-orange/30 flex items-center justify-center text-[9px] text-ios-orange font-bold">4</div>
+                                <span class="text-white/80 text-[10px]">GPU Inference #3</span>
+                                <span class="text-[9px] text-ios-orange ml-auto">~1s</span>
                             </div>
-                            <p class="text-[10px] text-tertiary pl-7 mt-1">LLM outputs filtered results</p>
+                            <p class="text-[9px] text-tertiary pl-6 mt-0.5">LLM outputs filtered results</p>
                         </div>
                     </div>
 
                     <!-- Stats -->
-                    <div class="grid grid-cols-3 gap-2 p-2 rounded-xl bg-ios-red/10 border border-ios-red/20">
+                    <div class="grid grid-cols-3 gap-2 p-1.5 rounded-xl bg-ios-red/10 border border-ios-red/20">
                         <div class="text-center">
-                            <p class="text-ios-red font-bold" id="trad-inferences">-</p>
-                            <p class="text-[10px] text-tertiary">Inferences</p>
+                            <p class="text-ios-red font-bold text-sm" id="trad-inferences">-</p>
+                            <p class="text-[9px] text-tertiary">Inferences</p>
                         </div>
                         <div class="text-center">
-                            <p class="text-ios-red font-bold" id="trad-tokens">-</p>
-                            <p class="text-[10px] text-tertiary">Tokens</p>
+                            <p class="text-ios-red font-bold text-sm" id="trad-tokens">-</p>
+                            <p class="text-[9px] text-tertiary">Tokens</p>
                         </div>
                         <div class="text-center">
-                            <p class="text-ios-red font-bold" id="trad-time">-</p>
-                            <p class="text-[10px] text-tertiary">Time</p>
+                            <p class="text-ios-red font-bold text-sm" id="trad-time">-</p>
+                            <p class="text-[9px] text-tertiary">Time</p>
                         </div>
                     </div>
                 </div>
@@ -222,36 +222,36 @@
         </div>
 
         <!-- Final Comparison Banner -->
-        <div class="comparison-banner p-4 rounded-xl bg-gradient-to-r from-ios-green/20 via-black/40 to-ios-red/20 border border-white/10 opacity-0 transition-all duration-500" id="comparisonBanner">
+        <div class="comparison-banner p-3 rounded-xl bg-gradient-to-r from-ios-green/20 via-black/40 to-ios-red/20 border border-white/10 opacity-0 transition-all duration-500" id="comparisonBanner">
             <div class="grid grid-cols-4 gap-4 text-center">
                 <div>
-                    <p class="text-xs text-tertiary mb-1">GPU Inferences</p>
+                    <p class="text-[9px] text-tertiary mb-0.5">GPU Inferences</p>
                     <div class="flex items-center justify-center gap-3">
-                        <span class="text-ios-green font-bold text-xl">1</span>
-                        <span class="text-white/30">vs</span>
-                        <span class="text-ios-red font-bold text-xl">3</span>
+                        <span class="text-ios-green font-bold text-base">1</span>
+                        <span class="text-white/30 text-xs">vs</span>
+                        <span class="text-ios-red font-bold text-base">3</span>
                     </div>
                 </div>
                 <div>
-                    <p class="text-xs text-tertiary mb-1">Context Tokens</p>
+                    <p class="text-[9px] text-tertiary mb-0.5">Context Tokens</p>
                     <div class="flex items-center justify-center gap-3">
-                        <span class="text-ios-green font-bold text-xl">~500</span>
-                        <span class="text-white/30">vs</span>
-                        <span class="text-ios-red font-bold text-xl">50K+</span>
+                        <span class="text-ios-green font-bold text-base">~500</span>
+                        <span class="text-white/30 text-xs">vs</span>
+                        <span class="text-ios-red font-bold text-base">50K+</span>
                     </div>
                 </div>
                 <div>
-                    <p class="text-xs text-tertiary mb-1">Total Time</p>
+                    <p class="text-[9px] text-tertiary mb-0.5">Total Time</p>
                     <div class="flex items-center justify-center gap-3">
-                        <span class="text-ios-green font-bold text-xl">~200ms</span>
-                        <span class="text-white/30">vs</span>
-                        <span class="text-ios-red font-bold text-xl">~3.5s</span>
+                        <span class="text-ios-green font-bold text-base">~200ms</span>
+                        <span class="text-white/30 text-xs">vs</span>
+                        <span class="text-ios-red font-bold text-base">~3.5s</span>
                     </div>
                 </div>
                 <div>
-                    <p class="text-xs text-tertiary mb-1">Winner</p>
+                    <p class="text-[9px] text-tertiary mb-0.5">Winner</p>
                     <div class="flex items-center justify-center">
-                        <span class="px-3 py-1 rounded-full bg-ios-green/30 border border-ios-green/50 text-ios-green font-bold">Sandbox 17x faster</span>
+                        <span class="px-2 py-0.5 rounded-full bg-ios-green/30 border border-ios-green/50 text-ios-green font-bold text-xs">Sandbox 17x faster</span>
                     </div>
                 </div>
             </div>

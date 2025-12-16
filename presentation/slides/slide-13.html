@@ -1,33 +1,33 @@
 <!-- Slide 13: The Core Insight - Why Code Works Better -->
-<div class="slide" id="slide-13" style="justify-content: flex-start; padding-top: 100px;">
-    <div class="mb-4">
+<div class="slide" id="slide-13" style="justify-content: flex-start; padding-top: 80px;">
+    <div class="mb-3">
         <span class="px-3 py-1 rounded-full bg-ios-blue/20 border border-ios-blue/30 text-ios-blue text-xs font-medium">
             The Solution
         </span>
     </div>
 
-    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-3">
+    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-2">
         What If LLMs Wrote Code Instead?
     </h2>
-    <p class="text-lg text-secondary mb-8 max-w-3xl text-center">
+    <p class="text-lg text-secondary mb-6 max-w-3xl text-center">
         A fundamental insight that changes how we think about AI tool use
     </p>
 
-    <div class="w-full max-w-5xl space-y-6">
+    <div class="w-full max-w-5xl space-y-4">
         <!-- The Problem with Tool Calls -->
-        <div class="glass-card p-6">
+        <div class="glass-card p-5">
             <div class="flex items-start gap-4">
                 <div class="w-12 h-12 rounded-xl bg-ios-red/20 flex items-center justify-center flex-shrink-0">
                     <i class="ph ph-warning text-ios-red text-2xl"></i>
                 </div>
                 <div>
                     <h3 class="text-xl font-semibold text-white mb-2">The Problem with Tool Calls</h3>
-                    <p class="text-secondary leading-relaxed">
+                    <p class="text-secondary leading-relaxed text-sm">
                         Traditional tool calling uses <span class="text-ios-orange font-medium">special tokens</span> that don't exist in natural text.
                         These are artifacts of fine-tuning — synthetic patterns the model was explicitly trained to recognize,
                         based on <span class="text-ios-red font-medium">contrived examples constructed by developers</span>.
                     </p>
-                    <div class="mt-3 p-3 rounded-lg bg-black/40 border border-white/10 font-mono text-sm">
+                    <div class="mt-2 p-2 rounded-lg bg-black/40 border border-white/10 font-mono text-xs">
                         <span class="text-ios-orange">&lt;|tool_call|&gt;</span>
                         <span class="text-white/60">{ "name": "get_weather", "args": {...} }</span>
                         <span class="text-ios-orange">&lt;|end_tool_call|&gt;</span>
@@ -37,26 +37,26 @@
         </div>
 
         <!-- The Insight -->
-        <div class="glass-card p-6 border border-ios-green/30">
+        <div class="glass-card p-5 border border-ios-green/30">
             <div class="flex items-start gap-4">
                 <div class="w-12 h-12 rounded-xl bg-ios-green/20 flex items-center justify-center flex-shrink-0">
                     <i class="ph ph-lightbulb text-ios-green text-2xl"></i>
                 </div>
                 <div>
                     <h3 class="text-xl font-semibold text-white mb-2">The Core Insight</h3>
-                    <p class="text-secondary leading-relaxed mb-4">
+                    <p class="text-secondary leading-relaxed mb-3 text-sm">
                         LLMs have processed <span class="text-ios-green font-medium">millions of open-source repositories</span>,
                         documentation, and Stack Overflow answers. They've seen <span class="text-ios-blue font-medium">billions of lines of real-world code</span>
                         showing how to call APIs, handle responses, and chain operations together.
                     </p>
                     <div class="grid grid-cols-2 gap-4">
-                        <div class="p-3 rounded-lg bg-ios-red/10 border border-ios-red/20 text-center">
-                            <p class="text-2xl font-bold text-ios-red mb-1">~1,000</p>
-                            <p class="text-xs text-tertiary">synthetic tool call examples</p>
+                        <div class="p-2 rounded-lg bg-ios-red/10 border border-ios-red/20 text-center">
+                            <p class="text-xl font-bold text-ios-red mb-1">~1,000</p>
+                            <p class="text-[10px] text-tertiary">synthetic tool call examples</p>
                         </div>
-                        <div class="p-3 rounded-lg bg-ios-green/10 border border-ios-green/20 text-center">
-                            <p class="text-2xl font-bold text-ios-green mb-1">Billions</p>
-                            <p class="text-xs text-tertiary">real API calls in training data</p>
+                        <div class="p-2 rounded-lg bg-ios-green/10 border border-ios-green/20 text-center">
+                            <p class="text-xl font-bold text-ios-green mb-1">Billions</p>
+                            <p class="text-[10px] text-tertiary">real API calls in training data</p>
                         </div>
                     </div>
                 </div>
@@ -64,30 +64,30 @@
         </div>
 
         <!-- The Quote -->
-        <div class="glass-card p-6 bg-gradient-to-r from-ios-purple/10 to-ios-blue/10 border border-ios-purple/30">
+        <div class="glass-card p-5 bg-gradient-to-r from-ios-purple/10 to-ios-blue/10 border border-ios-purple/30">
             <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-xl bg-ios-purple/20 flex items-center justify-center flex-shrink-0">
                     <i class="ph ph-quotes text-ios-purple text-2xl"></i>
                 </div>
                 <div>
-                    <p class="text-white text-lg italic leading-relaxed">
+                    <p class="text-white text-base italic leading-relaxed">
                         "Making an LLM perform tasks with tool calling is like putting Shakespeare through
                         a month-long class in Mandarin and then asking him to write a play in it."
                     </p>
-                    <p class="text-tertiary text-sm mt-2">— Cloudflare Engineering Blog</p>
+                    <p class="text-tertiary text-xs mt-1">— Cloudflare Engineering Blog</p>
                 </div>
             </div>
         </div>
 
         <!-- The Solution Teaser -->
-        <div class="flex items-center justify-center gap-4 pt-2">
+        <div class="flex items-center justify-center gap-4 pt-1">
             <div class="text-center">
-                <p class="text-secondary text-lg">Instead of teaching LLMs a new language...</p>
-                <p class="text-white text-xl font-semibold mt-1">
+                <p class="text-secondary text-base">Instead of teaching LLMs a new language...</p>
+                <p class="text-white text-lg font-semibold mt-1">
                     Let them use the language they already know: <span class="text-ios-blue">Code</span>
                 </p>
             </div>
-            <i class="ph ph-arrow-right text-3xl text-ios-blue animate-pulse"></i>
+            <i class="ph ph-arrow-right text-2xl text-ios-blue animate-pulse"></i>
         </div>
     </div>
 </div>

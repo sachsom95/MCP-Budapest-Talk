@@ -1,6 +1,6 @@
 <!-- Slide 14: Solution #1 - Progressive Tool Discovery (Visual) -->
-<div class="slide" id="slide-14" style="justify-content: flex-start; padding-top: 80px;">
-    <div class="mb-3">
+<div class="slide" id="slide-14" style="justify-content: flex-start; padding-top: 70px;">
+    <div class="mb-2">
         <span class="px-3 py-1 rounded-full bg-ios-green/20 border border-ios-green/30 text-ios-green text-xs font-medium">
             Solution #1: Tool Definition Overload
         </span>
@@ -9,23 +9,23 @@
     <h2 class="text-3xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-1">
         Progressive Tool Discovery
     </h2>
-    <p class="text-base text-secondary mb-5">Don't load all tools upfront — discover them on demand</p>
+    <p class="text-base text-secondary mb-4">Don't load all tools upfront — discover them on demand</p>
 
     <div class="w-full max-w-6xl">
         <!-- Before / After Comparison -->
-        <div class="grid grid-cols-2 gap-6 mb-5">
+        <div class="grid grid-cols-2 gap-6 mb-4">
             <!-- BEFORE -->
-            <div class="glass-card p-5 border border-ios-red/30">
-                <div class="flex items-center gap-2 mb-4">
+            <div class="glass-card p-4 border border-ios-red/30">
+                <div class="flex items-center gap-2 mb-3">
                     <div class="w-8 h-8 rounded-lg bg-ios-red/20 flex items-center justify-center">
                         <i class="ph ph-x text-ios-red"></i>
                     </div>
-                    <span class="text-white font-semibold">Before: Load Everything</span>
+                    <span class="text-white font-semibold text-sm">Before: Load Everything</span>
                 </div>
 
-                <div class="p-3 rounded-xl bg-black/40 border border-white/10 font-mono text-xs mb-4">
-                    <div class="text-tertiary mb-2">// Context window on startup:</div>
-                    <div class="space-y-1">
+                <div class="p-2 rounded-xl bg-black/40 border border-white/10 font-mono text-[10px] mb-3">
+                    <div class="text-tertiary mb-1">// Context window on startup:</div>
+                    <div class="space-y-0.5">
                         <div class="flex items-center gap-2">
                             <span class="text-ios-orange">Tool 1:</span>
                             <span class="text-white/60">{ name: "github.createPR", ... }</span>
@@ -46,25 +46,25 @@
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between p-3 rounded-xl bg-ios-red/20 border border-ios-red/30">
-                    <span class="text-white/80 text-sm">Tokens consumed:</span>
-                    <span class="text-ios-red font-mono font-bold text-lg">75,000</span>
+                <div class="flex items-center justify-between p-2 rounded-xl bg-ios-red/20 border border-ios-red/30">
+                    <span class="text-white/80 text-xs">Tokens consumed:</span>
+                    <span class="text-ios-red font-mono font-bold text-base">75,000</span>
                 </div>
-                <p class="text-xs text-tertiary mt-2 text-center">Before user asks anything</p>
+                <p class="text-[10px] text-tertiary mt-1 text-center">Before user asks anything</p>
             </div>
 
             <!-- AFTER -->
-            <div class="glass-card p-5 border border-ios-green/30">
-                <div class="flex items-center gap-2 mb-4">
+            <div class="glass-card p-4 border border-ios-green/30">
+                <div class="flex items-center gap-2 mb-3">
                     <div class="w-8 h-8 rounded-lg bg-ios-green/20 flex items-center justify-center">
                         <i class="ph ph-check text-ios-green"></i>
                     </div>
-                    <span class="text-white font-semibold">After: Tools as Filesystem</span>
+                    <span class="text-white font-semibold text-sm">After: Tools as Filesystem</span>
                 </div>
 
-                <div class="p-3 rounded-xl bg-black/40 border border-white/10 font-mono text-xs mb-4">
-                    <div class="text-tertiary mb-2">// Agent navigates to what it needs:</div>
-                    <div class="space-y-1 text-white/80">
+                <div class="p-2 rounded-xl bg-black/40 border border-white/10 font-mono text-[10px] mb-3">
+                    <div class="text-tertiary mb-1">// Agent navigates to what it needs:</div>
+                    <div class="space-y-0.5 text-white/80">
                         <div>servers/</div>
                         <div class="pl-4 flex items-center gap-2">
                             <i class="ph ph-folder text-ios-blue"></i>
@@ -73,7 +73,7 @@
                         <div class="pl-8 flex items-center gap-2 text-ios-green">
                             <i class="ph ph-file-ts"></i>
                             <span>createPR.ts</span>
-                            <span class="text-tertiary text-[10px]">← reads only this</span>
+                            <span class="text-tertiary text-[9px]">← reads only this</span>
                         </div>
                         <div class="pl-4 flex items-center gap-2">
                             <i class="ph ph-folder text-ios-purple"></i>
@@ -86,84 +86,84 @@
                         <div class="pl-4 flex items-center gap-2 text-white/40">
                             <i class="ph ph-folder"></i>
                             <span>slack/</span>
-                            <span class="text-tertiary text-[10px]">← not needed, not loaded</span>
+                            <span class="text-tertiary text-[9px]">← not needed, not loaded</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between p-3 rounded-xl bg-ios-green/20 border border-ios-green/30">
-                    <span class="text-white/80 text-sm">Tokens consumed:</span>
-                    <span class="text-ios-green font-mono font-bold text-lg">~2,000</span>
+                <div class="flex items-center justify-between p-2 rounded-xl bg-ios-green/20 border border-ios-green/30">
+                    <span class="text-white/80 text-xs">Tokens consumed:</span>
+                    <span class="text-ios-green font-mono font-bold text-base">~2,000</span>
                 </div>
-                <p class="text-xs text-tertiary mt-2 text-center">Load only what's needed</p>
+                <p class="text-[10px] text-tertiary mt-1 text-center">Load only what's needed</p>
             </div>
         </div>
 
         <!-- Why APIs work better -->
-        <div class="glass-card p-4 mb-4">
-            <div class="flex items-center gap-2 mb-3">
-                <i class="ph ph-lightbulb text-ios-orange text-xl"></i>
-                <span class="text-white font-semibold">Why does this work? APIs vs JSON Schemas</span>
+        <div class="glass-card p-3 mb-3">
+            <div class="flex items-center gap-2 mb-2">
+                <i class="ph ph-lightbulb text-ios-orange text-lg"></i>
+                <span class="text-white font-semibold text-sm">Why does this work? APIs vs JSON Schemas</span>
             </div>
 
             <div class="grid grid-cols-2 gap-4">
                 <!-- JSON Schema -->
-                <div class="p-3 rounded-xl bg-ios-red/10 border border-ios-red/20">
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="text-ios-red font-medium text-sm">JSON Schema (Tool Calls)</span>
+                <div class="p-2 rounded-xl bg-ios-red/10 border border-ios-red/20">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-ios-red font-medium text-xs">JSON Schema (Tool Calls)</span>
                     </div>
-                    <div class="p-2 rounded-lg bg-black/40 font-mono text-xs text-white/70 mb-2">
+                    <div class="p-1.5 rounded-lg bg-black/40 font-mono text-[10px] text-white/70 mb-1">
                         <div>{"name": "get_weather",</div>
                         <div class="pl-2">"parameters": {</div>
                         <div class="pl-4">"type": "object",</div>
                         <div class="pl-4">"properties": {...}</div>
                         <div class="pl-2">}}</div>
                     </div>
-                    <p class="text-xs text-tertiary">LLMs trained on: <span class="text-ios-red font-semibold">few synthetic examples</span></p>
+                    <p class="text-[10px] text-tertiary">LLMs trained on: <span class="text-ios-red font-semibold">few synthetic examples</span></p>
                 </div>
 
                 <!-- TypeScript API -->
-                <div class="p-3 rounded-xl bg-ios-green/10 border border-ios-green/20">
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="text-ios-green font-medium text-sm">TypeScript API (Code)</span>
+                <div class="p-2 rounded-xl bg-ios-green/10 border border-ios-green/20">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-ios-green font-medium text-xs">TypeScript API (Code)</span>
                     </div>
-                    <div class="p-2 rounded-lg bg-black/40 font-mono text-xs text-white/70 mb-2">
+                    <div class="p-1.5 rounded-lg bg-black/40 font-mono text-[10px] text-white/70 mb-1">
                         <div><span class="text-ios-purple">async</span> getWeather(</div>
                         <div class="pl-2">location: <span class="text-ios-blue">string</span></div>
                         <div>): <span class="text-ios-blue">Promise</span>&lt;Weather&gt;</div>
                     </div>
-                    <p class="text-xs text-tertiary">LLMs trained on: <span class="text-ios-green font-semibold">billions of real API calls</span></p>
+                    <p class="text-[10px] text-tertiary">LLMs trained on: <span class="text-ios-green font-semibold">billions of real API calls</span></p>
                 </div>
             </div>
         </div>
 
         <!-- Validation Banner -->
-        <div class="p-4 rounded-xl bg-gradient-to-r from-ios-blue/20 via-ios-purple/20 to-ios-blue/20 border border-ios-blue/30">
+        <div class="p-3 rounded-xl bg-gradient-to-r from-ios-blue/20 via-ios-purple/20 to-ios-blue/20 border border-ios-blue/30">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-4">
                     <div class="flex items-center gap-2">
-                        <div class="w-10 h-10 rounded-xl bg-ios-orange/20 flex items-center justify-center">
-                            <i class="ph ph-cloud text-ios-orange text-xl"></i>
+                        <div class="w-8 h-8 rounded-xl bg-ios-orange/20 flex items-center justify-center">
+                            <i class="ph ph-cloud text-ios-orange text-lg"></i>
                         </div>
                         <div>
                             <p class="text-white font-medium text-sm">Cloudflare</p>
-                            <p class="text-xs text-tertiary">Code Mode</p>
+                            <p class="text-[10px] text-tertiary">Code Mode</p>
                         </div>
                     </div>
                     <span class="text-white/30">+</span>
                     <div class="flex items-center gap-2">
-                        <div class="w-10 h-10 rounded-xl bg-ios-purple/20 flex items-center justify-center">
-                            <i class="ph ph-atom text-ios-purple text-xl"></i>
+                        <div class="w-8 h-8 rounded-xl bg-ios-purple/20 flex items-center justify-center">
+                            <i class="ph ph-atom text-ios-purple text-lg"></i>
                         </div>
                         <div>
                             <p class="text-white font-medium text-sm">Anthropic</p>
-                            <p class="text-xs text-tertiary">Tool Search</p>
+                            <p class="text-[10px] text-tertiary">Tool Search</p>
                         </div>
                     </div>
                 </div>
                 <div class="text-right">
-                    <p class="text-3xl font-bold text-ios-green">97%</p>
-                    <p class="text-xs text-secondary">token reduction</p>
+                    <p class="text-2xl font-bold text-ios-green">97%</p>
+                    <p class="text-[10px] text-secondary">token reduction</p>
                 </div>
             </div>
         </div>

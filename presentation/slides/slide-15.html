@@ -1,43 +1,43 @@
 <!-- Slide 15: Solution #2 - The Sandbox (Text Explanation) -->
-<div class="slide" id="slide-15" style="justify-content: flex-start; padding-top: 100px;">
-    <div class="mb-4">
+<div class="slide" id="slide-15" style="justify-content: flex-start; padding-top: 80px;">
+    <div class="mb-3">
         <span class="px-3 py-1 rounded-full bg-ios-green/20 border border-ios-green/30 text-ios-green text-xs font-medium">
             Solution #2: Intermediate Results
         </span>
     </div>
 
-    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-3">
+    <h2 class="text-3xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-2">
         The Sandbox: Your Context Filter
     </h2>
-    <p class="text-lg text-secondary mb-8 max-w-3xl text-center">
+    <p class="text-base text-secondary mb-6 max-w-3xl text-center">
         Execute code without burning tokens or GPU cycles
     </p>
 
-    <div class="w-full max-w-5xl space-y-5">
+    <div class="w-full max-w-5xl space-y-4">
         <!-- What is the Sandbox -->
-        <div class="glass-card p-6">
+        <div class="glass-card p-5">
             <div class="flex items-start gap-4">
                 <div class="w-12 h-12 rounded-xl bg-ios-blue/20 flex items-center justify-center flex-shrink-0">
                     <i class="ph ph-cube text-ios-blue text-2xl"></i>
                 </div>
                 <div>
                     <h3 class="text-xl font-semibold text-white mb-2">What is the Sandbox?</h3>
-                    <p class="text-secondary leading-relaxed mb-3">
+                    <p class="text-secondary leading-relaxed mb-3 text-sm">
                         A <span class="text-ios-blue font-medium">secure execution environment</span> where code runs
                         completely independently of the LLM. Think of it as a separate computer that can run Python
                         or JavaScript — it executes your code, makes API calls through MCP, and processes data
                         <span class="text-ios-green font-medium">without any model involvement</span>.
                     </p>
                     <div class="flex gap-3">
-                        <div class="px-3 py-1.5 rounded-lg bg-ios-purple/20 border border-ios-purple/30 text-sm">
+                        <div class="px-3 py-1.5 rounded-lg bg-ios-purple/20 border border-ios-purple/30 text-xs">
                             <i class="ph ph-lock text-ios-purple mr-1"></i>
                             <span class="text-white/80">Isolated & Secure</span>
                         </div>
-                        <div class="px-3 py-1.5 rounded-lg bg-ios-orange/20 border border-ios-orange/30 text-sm">
+                        <div class="px-3 py-1.5 rounded-lg bg-ios-orange/20 border border-ios-orange/30 text-xs">
                             <i class="ph ph-lightning text-ios-orange mr-1"></i>
                             <span class="text-white/80">Instant Execution</span>
                         </div>
-                        <div class="px-3 py-1.5 rounded-lg bg-ios-green/20 border border-ios-green/30 text-sm">
+                        <div class="px-3 py-1.5 rounded-lg bg-ios-green/20 border border-ios-green/30 text-xs">
                             <i class="ph ph-plugs-connected text-ios-green mr-1"></i>
                             <span class="text-white/80">MCP Connected</span>
                         </div>
@@ -47,25 +47,25 @@
         </div>
 
         <!-- The Key Insight -->
-        <div class="glass-card p-6 border border-ios-green/30">
+        <div class="glass-card p-5 border border-ios-green/30">
             <div class="flex items-start gap-4">
                 <div class="w-12 h-12 rounded-xl bg-ios-green/20 flex items-center justify-center flex-shrink-0">
                     <i class="ph ph-funnel text-ios-green text-2xl"></i>
                 </div>
                 <div>
                     <h3 class="text-xl font-semibold text-white mb-2">The Key Insight: You Control What Returns</h3>
-                    <p class="text-secondary leading-relaxed mb-4">
+                    <p class="text-secondary leading-relaxed mb-3 text-sm">
                         Everything that happens in the sandbox <span class="text-ios-orange font-medium">stays in the sandbox</span> —
                         API responses, temporary variables, loop iterations, intermediate calculations.
                         The <span class="text-ios-green font-medium">only thing that returns to the model</span> is what you
-                        explicitly output with <code class="px-1.5 py-0.5 rounded bg-black/40 text-ios-blue font-mono text-sm">print()</code> or
-                        <code class="px-1.5 py-0.5 rounded bg-black/40 text-ios-blue font-mono text-sm">console.log()</code>.
+                        explicitly output with <code class="px-1.5 py-0.5 rounded bg-black/40 text-ios-blue font-mono text-xs">print()</code> or
+                        <code class="px-1.5 py-0.5 rounded bg-black/40 text-ios-blue font-mono text-xs">console.log()</code>.
                     </p>
-                    <div class="p-4 rounded-xl bg-black/40 border border-white/10">
+                    <div class="p-3 rounded-xl bg-black/40 border border-white/10">
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <p class="text-xs text-tertiary mb-2 uppercase tracking-wider">Stays in Sandbox</p>
-                                <ul class="space-y-1 text-sm text-white/70">
+                                <p class="text-[10px] text-tertiary mb-1 uppercase tracking-wider">Stays in Sandbox</p>
+                                <ul class="space-y-1 text-xs text-white/70">
                                     <li class="flex items-center gap-2">
                                         <i class="ph ph-x-circle text-ios-red"></i>
                                         Raw API responses (500 rows)
@@ -81,8 +81,8 @@
                                 </ul>
                             </div>
                             <div>
-                                <p class="text-xs text-tertiary mb-2 uppercase tracking-wider">Returns to Model</p>
-                                <ul class="space-y-1 text-sm text-white/70">
+                                <p class="text-[10px] text-tertiary mb-1 uppercase tracking-wider">Returns to Model</p>
+                                <ul class="space-y-1 text-xs text-white/70">
                                     <li class="flex items-center gap-2">
                                         <i class="ph ph-check-circle text-ios-green"></i>
                                         Only print() output
@@ -104,28 +104,28 @@
         </div>
 
         <!-- Why This Matters -->
-        <div class="glass-card p-6 bg-gradient-to-r from-ios-purple/10 to-ios-blue/10 border border-ios-purple/30">
+        <div class="glass-card p-5 bg-gradient-to-r from-ios-purple/10 to-ios-blue/10 border border-ios-purple/30">
             <div class="flex items-start gap-4">
                 <div class="w-12 h-12 rounded-xl bg-ios-purple/20 flex items-center justify-center flex-shrink-0">
                     <i class="ph ph-rocket text-ios-purple text-2xl"></i>
                 </div>
                 <div>
                     <h3 class="text-xl font-semibold text-white mb-2">Why This Changes Everything</h3>
-                    <div class="grid grid-cols-3 gap-4 mt-3">
-                        <div class="text-center p-3 rounded-lg bg-black/30">
-                            <i class="ph ph-cpu text-ios-red text-2xl mb-2"></i>
-                            <p class="text-white font-semibold">No GPU Needed</p>
-                            <p class="text-xs text-tertiary mt-1">Filtering runs as code, not inference</p>
+                    <div class="grid grid-cols-3 gap-4 mt-2">
+                        <div class="text-center p-2 rounded-lg bg-black/30">
+                            <i class="ph ph-cpu text-ios-red text-xl mb-1"></i>
+                            <p class="text-white font-semibold text-sm">No GPU Needed</p>
+                            <p class="text-[10px] text-tertiary mt-0.5">Filtering runs as code, not inference</p>
                         </div>
-                        <div class="text-center p-3 rounded-lg bg-black/30">
-                            <i class="ph ph-timer text-ios-orange text-2xl mb-2"></i>
-                            <p class="text-white font-semibold">Milliseconds</p>
-                            <p class="text-xs text-tertiary mt-1">Code executes instantly</p>
+                        <div class="text-center p-2 rounded-lg bg-black/30">
+                            <i class="ph ph-timer text-ios-orange text-xl mb-1"></i>
+                            <p class="text-white font-semibold text-sm">Milliseconds</p>
+                            <p class="text-[10px] text-tertiary mt-0.5">Code executes instantly</p>
                         </div>
-                        <div class="text-center p-3 rounded-lg bg-black/30">
-                            <i class="ph ph-coin text-ios-green text-2xl mb-2"></i>
-                            <p class="text-white font-semibold">Fraction of Cost</p>
-                            <p class="text-xs text-tertiary mt-1">No tokens for intermediate data</p>
+                        <div class="text-center p-2 rounded-lg bg-black/30">
+                            <i class="ph ph-coin text-ios-green text-xl mb-1"></i>
+                            <p class="text-white font-semibold text-sm">Fraction of Cost</p>
+                            <p class="text-[10px] text-tertiary mt-0.5">No tokens for intermediate data</p>
                         </div>
                     </div>
                 </div>
