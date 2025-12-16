@@ -134,6 +134,7 @@ function initializeSlideScripts() {
     if (typeof initSlide6Observer === 'function') initSlide6Observer();
     if (typeof initSlide7Observer === 'function') initSlide7Observer();
     if (typeof initSlide8Observer === 'function') initSlide8Observer();
+    if (typeof initSlide9Observer === 'function') initSlide9Observer();
     if (typeof initSlide10Observer === 'function') initSlide10Observer();
     if (typeof initSlide12Observer === 'function') initSlide12Observer();
 }

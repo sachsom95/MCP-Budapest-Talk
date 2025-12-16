@@ -9,9 +9,9 @@
     <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-2">
         What Goes Into Context?
     </h2>
-    <p class="text-lg text-secondary mb-8">Every AI request carries more than you see</p>
+    <p class="text-lg text-secondary mb-6">Hover over context items to reveal what's hidden</p>
 
-    <div class="grid grid-cols-2 gap-16 w-full max-w-6xl">
+    <div class="grid grid-cols-2 gap-12 w-full max-w-6xl">
         <!-- Left: Context Window -->
         <div class="flex flex-col">
             <div class="glass-card p-4 border-2 border-ios-blue/30">
@@ -24,7 +24,6 @@
 
                 <!-- Hidden Section -->
                 <div class="relative mb-3">
-                    <!-- Hidden Label -->
                     <div class="absolute -left-3 top-0 bottom-0 w-1 bg-ios-red/50 rounded-full"></div>
                     <div class="absolute -left-3 top-1/2 -translate-y-1/2 -translate-x-full pr-2">
                         <div class="flex items-center gap-1 text-ios-red text-xs whitespace-nowrap">
@@ -35,24 +34,32 @@
 
                     <div class="space-y-2 pl-2">
                         <!-- System Instructions - HIDDEN -->
-                        <div class="context-layer p-3 rounded-xl bg-ios-purple/40 border border-dashed border-ios-purple/50 opacity-70">
+                        <div class="context-layer-hover p-3 rounded-xl bg-ios-purple/40 border border-dashed border-ios-purple/50 opacity-70 cursor-pointer"
+                             data-reveal="system-instructions">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <i class="ph ph-gear text-ios-purple"></i>
                                     <span class="text-white/80 text-sm">System Instructions</span>
                                 </div>
-                                <span class="px-2 py-0.5 rounded bg-ios-red/20 text-ios-red text-xs">HIDDEN</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-ios-purple/70 text-xs font-mono">~1K</span>
+                                    <span class="px-2 py-0.5 rounded bg-ios-red/20 text-ios-red text-xs">HIDDEN</span>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Tool Definitions - HIDDEN -->
-                        <div class="context-layer p-3 rounded-xl bg-ios-orange/40 border border-dashed border-ios-orange/50 opacity-70">
+                        <div class="context-layer-hover p-3 rounded-xl bg-ios-orange/40 border border-dashed border-ios-orange/50 opacity-70 cursor-pointer"
+                             data-reveal="tool-definitions">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <i class="ph ph-wrench text-ios-orange"></i>
                                     <span class="text-white/80 text-sm">Tool Definitions</span>
                                 </div>
-                                <span class="px-2 py-0.5 rounded bg-ios-red/20 text-ios-red text-xs">HIDDEN</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-ios-orange/70 text-xs font-mono">~7.5K</span>
+                                    <span class="px-2 py-0.5 rounded bg-ios-red/20 text-ios-red text-xs">HIDDEN</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -60,7 +67,6 @@
 
                 <!-- Visible Section -->
                 <div class="relative">
-                    <!-- Visible Label -->
                     <div class="absolute -left-3 top-0 bottom-0 w-1 bg-ios-green/50 rounded-full"></div>
                     <div class="absolute -left-3 top-4 -translate-x-full pr-2">
                         <div class="flex items-center gap-1 text-ios-green text-xs whitespace-nowrap">
@@ -71,68 +77,93 @@
 
                     <div class="space-y-2 pl-2">
                         <!-- User Message 1 -->
-                        <div class="context-layer p-3 rounded-xl bg-ios-blue/60 border border-ios-blue relative" id="ctx-user1">
-                            <div class="flex items-center gap-2">
-                                <i class="ph ph-user text-white"></i>
-                                <span class="text-white text-sm">User message</span>
-                            </div>
-                            <!-- Arrow indicator -->
-                            <div class="absolute right-2 top-1/2 -translate-y-1/2">
-                                <i class="ph ph-arrow-right text-ios-green"></i>
+                        <div class="context-layer-hover p-3 rounded-xl bg-ios-blue/60 border border-ios-blue cursor-pointer"
+                             data-reveal="user-msg-1">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph ph-user text-white"></i>
+                                    <span class="text-white text-sm">User message</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-white/50 text-xs font-mono">~50</span>
+                                    <i class="ph ph-arrow-right text-ios-green"></i>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Assistant Message 1 -->
-                        <div class="context-layer p-3 rounded-xl bg-white/20 border border-white/30 relative" id="ctx-asst1">
-                            <div class="flex items-center gap-2">
-                                <i class="ph ph-robot text-white"></i>
-                                <span class="text-white text-sm">Assistant response</span>
-                            </div>
-                            <div class="absolute right-2 top-1/2 -translate-y-1/2">
-                                <i class="ph ph-arrow-right text-ios-green"></i>
+                        <div class="context-layer-hover p-3 rounded-xl bg-white/20 border border-white/30 cursor-pointer"
+                             data-reveal="asst-msg-1">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph ph-robot text-white"></i>
+                                    <span class="text-white text-sm">Assistant response</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-white/50 text-xs font-mono">~200</span>
+                                    <i class="ph ph-arrow-right text-ios-green"></i>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Tool Call - HIDDEN -->
-                        <div class="context-layer p-2 rounded-xl bg-ios-orange/30 border border-dashed border-ios-orange/40 opacity-60">
+                        <div class="context-layer-hover p-2 rounded-xl bg-ios-orange/30 border border-dashed border-ios-orange/40 opacity-60 cursor-pointer"
+                             data-reveal="tool-call">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <i class="ph ph-function text-ios-orange/80 text-sm"></i>
                                     <span class="text-white/60 text-xs">Tool call: gdrive.getDocument</span>
                                 </div>
-                                <span class="px-1.5 py-0.5 rounded bg-ios-red/20 text-ios-red text-[10px]">HIDDEN</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-ios-orange/50 text-[10px] font-mono">~100</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-ios-red/20 text-ios-red text-[10px]">HIDDEN</span>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Tool Result - HIDDEN -->
-                        <div class="context-layer p-2 rounded-xl bg-ios-green/30 border border-dashed border-ios-green/40 opacity-60">
+                        <div class="context-layer-hover p-2 rounded-xl bg-ios-green/30 border border-dashed border-ios-green/40 opacity-60 cursor-pointer"
+                             data-reveal="tool-result">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <i class="ph ph-file-text text-ios-green/80 text-sm"></i>
-                                    <span class="text-white/60 text-xs">Tool result: 50,000 tokens...</span>
+                                    <span class="text-white/60 text-xs">Tool result: transcript data</span>
                                 </div>
-                                <span class="px-1.5 py-0.5 rounded bg-ios-red/20 text-ios-red text-[10px]">HIDDEN</span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-ios-green/50 text-[10px] font-mono">~50K</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-ios-red/20 text-ios-red text-[10px]">HIDDEN</span>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Assistant Message 2 -->
-                        <div class="context-layer p-3 rounded-xl bg-white/20 border border-white/30 relative">
-                            <div class="flex items-center gap-2">
-                                <i class="ph ph-robot text-white"></i>
-                                <span class="text-white text-sm">Assistant response</span>
-                            </div>
-                            <div class="absolute right-2 top-1/2 -translate-y-1/2">
-                                <i class="ph ph-arrow-right text-ios-green"></i>
+                        <div class="context-layer-hover p-3 rounded-xl bg-white/20 border border-white/30 cursor-pointer"
+                             data-reveal="asst-msg-2">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="ph ph-robot text-white"></i>
+                                    <span class="text-white text-sm">Assistant response</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-white/50 text-xs font-mono">~150</span>
+                                    <i class="ph ph-arrow-right text-ios-green"></i>
+                                </div>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Token Total -->
+                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                    <span class="text-tertiary text-sm">Total context used:</span>
+                    <span class="text-ios-orange font-bold font-mono">~59,000 tokens</span>
                 </div>
             </div>
         </div>
 
         <!-- Right: Chat Interface -->
         <div class="flex flex-col">
-            <div class="glass-card p-4 border-2 border-ios-green/30 h-full">
+            <div class="glass-card p-4 border-2 border-ios-green/30 h-full relative overflow-hidden">
                 <!-- Header -->
                 <div class="flex items-center gap-2 mb-4 pb-3 border-b border-white/10">
                     <i class="ph ph-chat-circle text-ios-green text-xl"></i>
@@ -140,55 +171,122 @@
                     <span class="text-tertiary text-sm ml-auto">What you see</span>
                 </div>
 
-                <!-- Chat Messages -->
-                <div class="space-y-4">
+                <!-- Chat Messages Container -->
+                <div class="space-y-3 chat-messages">
                     <!-- User Bubble 1 -->
-                    <div class="flex justify-end">
+                    <div class="chat-item flex justify-end" data-chat="user-msg-1">
                         <div class="max-w-[85%] p-3 rounded-2xl rounded-br-md bg-ios-blue text-white text-sm">
                             Move my meeting transcript to Salesforce
                         </div>
                     </div>
 
                     <!-- Assistant Bubble 1 -->
-                    <div class="flex justify-start">
+                    <div class="chat-item flex justify-start" data-chat="asst-msg-1">
                         <div class="max-w-[85%] p-3 rounded-2xl rounded-bl-md bg-white/10 text-white text-sm">
-                            I'll retrieve the transcript from Google Drive and update your Salesforce record...
-                        </div>
-                    </div>
-
-                    <!-- Thinking indicator (what happens behind scenes) -->
-                    <div class="flex justify-start">
-                        <div class="px-4 py-2 rounded-xl bg-white/5 border border-white/10">
-                            <div class="flex items-center gap-2 text-tertiary text-xs">
-                                <div class="flex gap-1">
-                                    <div class="w-1.5 h-1.5 rounded-full bg-ios-orange animate-pulse"></div>
-                                    <div class="w-1.5 h-1.5 rounded-full bg-ios-orange animate-pulse" style="animation-delay: 0.2s"></div>
-                                    <div class="w-1.5 h-1.5 rounded-full bg-ios-orange animate-pulse" style="animation-delay: 0.4s"></div>
-                                </div>
-                                <span>Working...</span>
-                            </div>
+                            I'll retrieve the transcript and update Salesforce...
                         </div>
                     </div>
 
                     <!-- Assistant Bubble 2 -->
-                    <div class="flex justify-start">
+                    <div class="chat-item flex justify-start" data-chat="asst-msg-2">
                         <div class="max-w-[85%] p-3 rounded-2xl rounded-bl-md bg-white/10 text-white text-sm">
-                            Done! I've updated the Salesforce record with your meeting notes.
+                            Done! Updated your Salesforce record.
                         </div>
                     </div>
                 </div>
 
-                <!-- Key insight at bottom -->
-                <div class="mt-6 p-4 rounded-xl bg-gradient-to-r from-ios-orange/20 to-ios-red/20 border border-ios-orange/30">
-                    <div class="flex items-start gap-3">
-                        <i class="ph ph-warning text-ios-orange text-xl"></i>
-                        <div>
-                            <p class="text-white text-sm font-medium mb-1">The hidden cost</p>
-                            <p class="text-secondary text-xs">
-                                System instructions, tool definitions, and tool results are all processed but never shown to you. They consume context silently.
-                            </p>
-                        </div>
+                <!-- Hidden Reveal Overlays -->
+                <!-- System Instructions Reveal -->
+                <div class="hidden-reveal absolute inset-0 bg-black/90 p-4 opacity-0 pointer-events-none transition-opacity duration-300"
+                     id="reveal-system-instructions">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="ph ph-gear text-ios-purple text-xl"></i>
+                        <span class="text-ios-purple font-semibold">System Instructions</span>
+                        <span class="ml-auto px-2 py-1 rounded bg-ios-purple/20 text-ios-purple text-xs font-mono">~1,000 tokens</span>
                     </div>
+                    <div class="p-3 rounded-xl bg-ios-purple/20 border border-ios-purple/30 font-mono text-xs text-white/70 overflow-hidden">
+                        <p class="mb-2">You are a helpful AI assistant.</p>
+                        <p class="mb-2">Always be concise and accurate.</p>
+                        <p class="mb-2">When using tools, explain what you're doing.</p>
+                        <p class="mb-2">Format responses in a user-friendly way.</p>
+                        <p class="text-tertiary">... (more instructions)</p>
+                    </div>
+                    <p class="mt-3 text-ios-red text-xs flex items-center gap-1">
+                        <i class="ph ph-eye-slash"></i>
+                        Never shown to users
+                    </p>
+                </div>
+
+                <!-- Tool Definitions Reveal -->
+                <div class="hidden-reveal absolute inset-0 bg-black/90 p-4 opacity-0 pointer-events-none transition-opacity duration-300"
+                     id="reveal-tool-definitions">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="ph ph-wrench text-ios-orange text-xl"></i>
+                        <span class="text-ios-orange font-semibold">Tool Definitions</span>
+                        <span class="ml-auto px-2 py-1 rounded bg-ios-orange/20 text-ios-orange text-xs font-mono">~7,500 tokens</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-ios-orange/20 border border-ios-orange/30 font-mono text-xs text-white/70 space-y-2 overflow-hidden">
+                        <div class="p-2 bg-black/30 rounded">
+                            <span class="text-ios-blue">gdrive.getDocument</span>
+                            <span class="text-tertiary"> - Retrieves document content...</span>
+                        </div>
+                        <div class="p-2 bg-black/30 rounded">
+                            <span class="text-ios-purple">salesforce.updateRecord</span>
+                            <span class="text-tertiary"> - Updates CRM record...</span>
+                        </div>
+                        <div class="p-2 bg-black/30 rounded">
+                            <span class="text-ios-green">slack.sendMessage</span>
+                            <span class="text-tertiary"> - Posts message to channel...</span>
+                        </div>
+                        <p class="text-tertiary pt-1">... +115 more tool definitions</p>
+                    </div>
+                    <p class="mt-3 text-ios-red text-xs flex items-center gap-1">
+                        <i class="ph ph-eye-slash"></i>
+                        Never shown to users - loaded before every request
+                    </p>
+                </div>
+
+                <!-- Tool Call Reveal -->
+                <div class="hidden-reveal absolute inset-0 bg-black/90 p-4 opacity-0 pointer-events-none transition-opacity duration-300"
+                     id="reveal-tool-call">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="ph ph-function text-ios-orange text-xl"></i>
+                        <span class="text-ios-orange font-semibold">Tool Call</span>
+                        <span class="ml-auto px-2 py-1 rounded bg-ios-orange/20 text-ios-orange text-xs font-mono">~100 tokens</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-ios-orange/20 border border-ios-orange/30 font-mono text-xs text-white/70">
+                        <p><span class="text-ios-purple">function:</span> gdrive.getDocument</p>
+                        <p><span class="text-ios-purple">arguments:</span> {</p>
+                        <p class="pl-4"><span class="text-ios-blue">"documentId":</span> <span class="text-ios-green">"abc123..."</span></p>
+                        <p class="pl-4"><span class="text-ios-blue">"fields":</span> <span class="text-ios-green">"content,title"</span></p>
+                        <p>}</p>
+                    </div>
+                    <p class="mt-3 text-ios-red text-xs flex items-center gap-1">
+                        <i class="ph ph-eye-slash"></i>
+                        Users just see "Working..."
+                    </p>
+                </div>
+
+                <!-- Tool Result Reveal -->
+                <div class="hidden-reveal absolute inset-0 bg-black/90 p-4 opacity-0 pointer-events-none transition-opacity duration-300"
+                     id="reveal-tool-result">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="ph ph-file-text text-ios-green text-xl"></i>
+                        <span class="text-ios-green font-semibold">Tool Result</span>
+                        <span class="ml-auto px-2 py-1 rounded bg-ios-red/20 text-ios-red text-xs font-mono font-bold">~50,000 tokens!</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-ios-green/20 border border-ios-green/30 font-mono text-xs text-white/70 overflow-hidden max-h-32">
+                        <p class="text-tertiary mb-2">// Full meeting transcript returned:</p>
+                        <p>"Meeting started at 9:00 AM...</p>
+                        <p>John: Let's discuss Q4 targets...</p>
+                        <p>Sarah: I think we should focus on...</p>
+                        <p>...</p>
+                        <p class="text-tertiary">(50,000 tokens of transcript data)</p>
+                    </div>
+                    <p class="mt-3 text-ios-red text-xs flex items-center gap-1">
+                        <i class="ph ph-warning"></i>
+                        Entire document passes through context - user never sees raw data
+                    </p>
                 </div>
             </div>
         </div>
@@ -196,10 +294,27 @@
 </div>
 
 <style>
-.context-layer {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.context-layer-hover {
+    transition: all 0.2s ease;
 }
-.context-layer:hover {
-    transform: translateX(3px);
+.context-layer-hover:hover {
+    transform: translateX(4px);
+    opacity: 1 !important;
+    border-style: solid !important;
+}
+.chat-item {
+    transition: all 0.3s ease;
+}
+.chat-item.highlighted {
+    transform: scale(1.02);
+}
+.chat-item.highlighted > div {
+    box-shadow: 0 0 20px rgba(48, 209, 88, 0.4);
+}
+.hidden-reveal {
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
 }
 </style>
+
