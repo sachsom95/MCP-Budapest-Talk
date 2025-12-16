@@ -10,87 +10,106 @@
         <h2 class="text-3xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent">
             Watch the Context Fill Up
         </h2>
-        <button onclick="playDataJourney()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-ios-blue/30 border border-ios-blue/50 text-ios-blue text-sm font-medium hover:bg-ios-blue/40 transition-all" id="playDataJourneyBtn">
-            <i class="ph ph-play-circle text-lg"></i>
-            <span>Replay</span>
-        </button>
     </div>
     <p class="text-base text-secondary mb-3">The same data flows through context TWICE</p>
 
     <div class="grid grid-cols-2 gap-6 w-full max-w-6xl">
         <!-- Left: Chat Interface -->
         <div class="glass-card p-4 border border-ios-blue/30">
-            <div class="flex items-center gap-2 mb-3 pb-2 border-b border-white/10">
-                <i class="ph ph-chat-circle text-ios-blue"></i>
-                <span class="text-white font-medium text-sm">Chat Interface</span>
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <i class="ph ph-chat-circle text-ios-blue"></i>
+                    <span class="text-white font-medium text-sm">Chat Interface</span>
+                </div>
+                <!-- Step Navigation -->
+                <div class="flex items-center gap-2">
+                    <button onclick="journeyPrevStep()" class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white/60 hover:bg-white/20 hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed" id="journeyPrevBtn">
+                        <i class="ph ph-caret-left"></i>
+                    </button>
+                    <span class="text-xs text-tertiary font-mono min-w-[60px] text-center" id="journeyStepLabel">Step 0/8</span>
+                    <button onclick="journeyNextStep()" class="w-8 h-8 rounded-lg bg-ios-blue/30 border border-ios-blue/50 flex items-center justify-center text-ios-blue hover:bg-ios-blue/40 transition-all disabled:opacity-30 disabled:cursor-not-allowed" id="journeyNextBtn">
+                        <i class="ph ph-caret-right"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="space-y-3 min-h-[320px] max-h-[400px] overflow-y-auto pr-2" id="chatMessages">
-                <!-- User Message -->
-                <div class="chat-step flex justify-end" data-step="1">
+            <div class="space-y-3 min-h-[340px] max-h-[400px] overflow-y-auto pr-2" id="chatMessages">
+                <!-- Step 1: User asks for transcript -->
+                <div class="chat-step flex justify-end hidden" data-step="1">
                     <div class="max-w-[85%] p-3 rounded-2xl rounded-br-sm bg-ios-blue text-white text-sm">
-                        Get my transcript from Drive and send to Salesforce
+                        Get my meeting transcript from Google Drive
                     </div>
                 </div>
 
-                <!-- AI Response 1 -->
+                <!-- Step 2: AI responds -->
                 <div class="chat-step hidden" data-step="2">
                     <div class="max-w-[85%] p-3 rounded-2xl rounded-bl-sm bg-white/10 text-white text-sm">
-                        I'll fetch the transcript from Google Drive...
+                        I'll fetch that transcript for you...
                     </div>
                 </div>
 
-                <!-- Tool Call 1 -->
+                <!-- Step 3: MCP Call to Drive -->
                 <div class="chat-step hidden" data-step="3">
                     <div class="p-2 rounded-lg bg-ios-orange/20 border border-ios-orange/30 font-mono text-xs">
                         <div class="flex items-center gap-2 text-ios-orange mb-1">
                             <i class="ph ph-function"></i>
                             <span>gdrive.getDocument()</span>
                         </div>
-                        <div class="text-tertiary pl-5">documentId: "abc123..."</div>
+                        <div class="text-tertiary pl-5">documentId: "meeting-2024-12..."</div>
                     </div>
                 </div>
 
-                <!-- Tool Result -->
+                <!-- Step 4: Tool Result (50K tokens!) -->
                 <div class="chat-step hidden" data-step="4">
                     <div class="p-2 rounded-lg bg-ios-green/20 border border-ios-green/30">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-ios-green text-xs flex items-center gap-1">
                                 <i class="ph ph-check-circle"></i> Result
                             </span>
-                            <span class="text-ios-red font-mono text-xs font-bold">+50,000 tokens</span>
+                            <span class="text-ios-red font-mono text-xs font-bold animate-pulse">+50,000 tokens</span>
                         </div>
                         <div class="text-white/60 text-xs font-mono truncate">
-                            "Meeting started at 9:00 AM. John: Let's discuss..."
+                            "Meeting started at 9:00 AM. John: Let's discuss the Q4 roadmap..."
                         </div>
                     </div>
                 </div>
 
-                <!-- AI Response 2 -->
-                <div class="chat-step hidden" data-step="5">
-                    <div class="max-w-[85%] p-3 rounded-2xl rounded-bl-sm bg-white/10 text-white text-sm">
-                        Now I'll send it to Salesforce...
+                <!-- Step 5: User asks to send to Salesforce -->
+                <div class="chat-step flex justify-end hidden" data-step="5">
+                    <div class="max-w-[85%] p-3 rounded-2xl rounded-br-sm bg-ios-blue text-white text-sm">
+                        Now send it to my Salesforce lead record
                     </div>
                 </div>
 
-                <!-- Tool Call 2 -->
+                <!-- Step 6: AI responds -->
                 <div class="chat-step hidden" data-step="6">
+                    <div class="max-w-[85%] p-3 rounded-2xl rounded-bl-sm bg-white/10 text-white text-sm">
+                        I'll update the Salesforce record with the transcript...
+                    </div>
+                </div>
+
+                <!-- Step 7: MCP Call to Salesforce (same 50K again!) -->
+                <div class="chat-step hidden" data-step="7">
                     <div class="p-2 rounded-lg bg-ios-purple/20 border border-ios-purple/30 font-mono text-xs">
                         <div class="flex items-center gap-2 text-ios-purple mb-1">
                             <i class="ph ph-function"></i>
                             <span>salesforce.updateRecord()</span>
                         </div>
                         <div class="text-tertiary pl-5">data: { Notes: "<span class="text-ios-red">entire transcript...</span>" }</div>
-                        <div class="mt-1 text-ios-red font-bold text-xs">
-                            ⚠️ Same 50K tokens written AGAIN!
+                        <div class="mt-2 p-2 rounded bg-ios-red/20 border border-ios-red/40">
+                            <div class="flex items-center gap-2 text-ios-red font-bold text-xs">
+                                <i class="ph ph-warning"></i>
+                                Same 50K tokens written AGAIN!
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Done -->
-                <div class="chat-step hidden" data-step="7">
+                <!-- Step 8: Done -->
+                <div class="chat-step hidden" data-step="8">
                     <div class="max-w-[85%] p-3 rounded-2xl rounded-bl-sm bg-white/10 text-white text-sm">
-                        Done! Updated the Salesforce record.
+                        <i class="ph ph-check-circle text-ios-green mr-1"></i>
+                        Done! Updated the Salesforce record with the transcript.
                     </div>
                 </div>
             </div>
@@ -108,7 +127,7 @@
 
             <!-- Context Bar -->
             <div class="relative h-8 rounded-lg bg-black/40 border border-white/10 overflow-hidden mb-3">
-                <div class="context-journey-fill absolute inset-y-0 left-0 bg-gradient-to-r from-ios-orange to-ios-red rounded-lg transition-all duration-700 ease-out"
+                <div class="context-journey-fill absolute inset-y-0 left-0 bg-gradient-to-r from-ios-blue to-ios-orange rounded-lg transition-all duration-500 ease-out"
                      id="contextJourneyFill" style="width: 4%;">
                 </div>
                 <div class="absolute inset-0 flex items-center justify-end px-3">
@@ -117,9 +136,9 @@
             </div>
 
             <!-- Context Breakdown -->
-            <div class="space-y-2 max-h-[400px] overflow-y-auto pr-2" id="contextBreakdown">
+            <div class="space-y-2 max-h-[340px] overflow-y-auto pr-2" id="contextBreakdown">
                 <!-- System + Tools (always shown) -->
-                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-purple/20 border border-ios-purple/30" data-step="0">
+                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-purple/20 border border-ios-purple/30 active" data-step="0">
                     <div class="flex items-center gap-2">
                         <i class="ph ph-gear text-ios-purple text-sm"></i>
                         <span class="text-white/80 text-xs">System + Tool Definitions</span>
@@ -127,22 +146,31 @@
                     <span class="text-ios-purple font-mono text-xs">~8,000</span>
                 </div>
 
-                <!-- User Message -->
+                <!-- User Message 1 -->
                 <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-blue/20 border border-ios-blue/30 opacity-30" data-step="1">
                     <div class="flex items-center gap-2">
                         <i class="ph ph-user text-ios-blue text-sm"></i>
-                        <span class="text-white/80 text-xs">User message</span>
+                        <span class="text-white/80 text-xs">User: "Get transcript"</span>
                     </div>
-                    <span class="text-ios-blue font-mono text-xs">~50</span>
+                    <span class="text-ios-blue font-mono text-xs">~30</span>
                 </div>
 
-                <!-- AI Response -->
+                <!-- AI Response 1 -->
                 <div class="context-item flex items-center justify-between p-2 rounded-lg bg-white/10 border border-white/20 opacity-30" data-step="2">
                     <div class="flex items-center gap-2">
                         <i class="ph ph-robot text-white/60 text-sm"></i>
                         <span class="text-white/80 text-xs">AI response</span>
                     </div>
-                    <span class="text-white/60 font-mono text-xs">~100</span>
+                    <span class="text-white/60 font-mono text-xs">~50</span>
+                </div>
+
+                <!-- MCP Call 1 -->
+                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-orange/20 border border-ios-orange/30 opacity-30" data-step="3">
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-function text-ios-orange text-sm"></i>
+                        <span class="text-white/80 text-xs">MCP: gdrive.getDocument()</span>
+                    </div>
+                    <span class="text-ios-orange font-mono text-xs">~20</span>
                 </div>
 
                 <!-- Tool Result (BIG) -->
@@ -154,8 +182,26 @@
                     <span class="text-ios-green font-mono text-xs font-bold">+50,000</span>
                 </div>
 
+                <!-- User Message 2 -->
+                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-blue/20 border border-ios-blue/30 opacity-30" data-step="5">
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-user text-ios-blue text-sm"></i>
+                        <span class="text-white/80 text-xs">User: "Send to Salesforce"</span>
+                    </div>
+                    <span class="text-ios-blue font-mono text-xs">~30</span>
+                </div>
+
+                <!-- AI Response 2 -->
+                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-white/10 border border-white/20 opacity-30" data-step="6">
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-robot text-white/60 text-sm"></i>
+                        <span class="text-white/80 text-xs">AI response</span>
+                    </div>
+                    <span class="text-white/60 font-mono text-xs">~50</span>
+                </div>
+
                 <!-- Tool Call with data (BIG) -->
-                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-red/20 border border-ios-red/30 opacity-30" data-step="6">
+                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-red/20 border border-ios-red/30 opacity-30" data-step="7">
                     <div class="flex items-center gap-2">
                         <i class="ph ph-warning text-ios-red text-sm"></i>
                         <span class="text-white/80 text-xs">Tool call (same data!)</span>
@@ -168,7 +214,7 @@
             <div class="mt-3 pt-3 border-t border-white/10">
                 <div class="flex items-center justify-between">
                     <span class="text-white font-medium">Total Context Used:</span>
-                    <span class="text-ios-red font-mono font-bold text-xl" id="totalTokens">~8,150</span>
+                    <span class="font-mono font-bold text-xl transition-colors duration-300" id="totalTokens">~8,000</span>
                 </div>
             </div>
         </div>
@@ -216,6 +262,10 @@
     opacity: 1 !important;
 }
 .context-journey-fill {
-    box-shadow: 0 0 15px rgba(255, 69, 58, 0.4);
+    box-shadow: 0 0 15px rgba(255, 159, 10, 0.4);
+}
+.context-journey-fill.danger {
+    background: linear-gradient(to right, #FF9F0A, #FF453A) !important;
+    box-shadow: 0 0 20px rgba(255, 69, 58, 0.5);
 }
 </style>
