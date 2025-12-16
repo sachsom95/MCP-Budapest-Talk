@@ -1,6 +1,6 @@
 <!-- Slide 12: The Data Journey - Interactive -->
-<div class="slide" id="slide-12" style="justify-content: flex-start; padding-top: 100px;">
-    <div class="mb-3">
+<div class="slide" id="slide-12" style="justify-content: flex-start; padding-top: 85px;">
+    <div class="mb-2">
         <span class="px-3 py-1 rounded-full bg-ios-red/20 border border-ios-red/30 text-ios-red text-xs font-medium">
             Problem #2: The Data Journey
         </span>
@@ -15,7 +15,7 @@
             <span>Replay</span>
         </button>
     </div>
-    <p class="text-base text-secondary mb-4">The same data flows through context TWICE</p>
+    <p class="text-base text-secondary mb-3">The same data flows through context TWICE</p>
 
     <div class="grid grid-cols-2 gap-6 w-full max-w-6xl">
         <!-- Left: Chat Interface -->
@@ -25,7 +25,7 @@
                 <span class="text-white font-medium text-sm">Chat Interface</span>
             </div>
 
-            <div class="space-y-3 min-h-[320px]" id="chatMessages">
+            <div class="space-y-3 min-h-[320px] max-h-[400px] overflow-y-auto pr-2" id="chatMessages">
                 <!-- User Message -->
                 <div class="chat-step flex justify-end" data-step="1">
                     <div class="max-w-[85%] p-3 rounded-2xl rounded-br-sm bg-ios-blue text-white text-sm">
@@ -117,7 +117,7 @@
             </div>
 
             <!-- Context Breakdown -->
-            <div class="space-y-2" id="contextBreakdown">
+            <div class="space-y-2 max-h-[400px] overflow-y-auto pr-2" id="contextBreakdown">
                 <!-- System + Tools (always shown) -->
                 <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-purple/20 border border-ios-purple/30" data-step="0">
                     <div class="flex items-center gap-2">
@@ -175,7 +175,7 @@
     </div>
 
     <!-- Warning Banner -->
-    <div class="journey-warning mt-4 p-3 rounded-xl bg-gradient-to-r from-ios-red/20 via-ios-orange/20 to-ios-red/20 border border-ios-red/30 w-full max-w-6xl opacity-0 transition-all duration-500" id="journeyWarning">
+    <div class="journey-warning mt-2 p-3 rounded-xl bg-gradient-to-r from-ios-red/20 via-ios-orange/20 to-ios-red/20 border border-ios-red/30 w-full max-w-6xl opacity-0 transition-all duration-500" id="journeyWarning">
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <i class="ph ph-warning-octagon text-2xl text-ios-red"></i>
