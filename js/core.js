@@ -87,18 +87,10 @@ function initializePresentation() {
     initializeSlideScripts();
 }
 
-// Create navigation indicator dots
+// Create navigation indicator dots (disabled - using keyboard nav)
 function createIndicatorDots() {
-    const indicator = document.getElementById('indicator');
-    indicator.innerHTML = '';
-
-    for (let i = 0; i < totalSlides; i++) {
-        const dot = document.createElement('div');
-        dot.className = 'dot-indicator';
-        if (i === 0) dot.classList.add('active');
-        dot.onclick = () => goToSlide(i);
-        indicator.appendChild(dot);
-    }
+    // Dots removed for cleaner UI with 20 slides
+    // Use arrow keys or click prev/next buttons
 }
 
 // Update slide display
@@ -124,10 +116,7 @@ function updateSlide() {
         }
     }
 
-    // Update indicator dots
-    document.querySelectorAll('.dot-indicator').forEach((dot, index) => {
-        dot.classList.toggle('active', index === currentSlide);
-    });
+    // Indicator dots removed - using slide number display only
 
     // Update header indicator
     const slideNum = String(currentSlide + 1).padStart(2, '0');
