@@ -1,141 +1,166 @@
-// Slide 11: "A Simple Task"
-// ============================
+// Slide 12: "The Data Journey" - Interactive Animation
+// ====================================================
 
-let tokenMathAnimationRunning = false;
-let hasStartedSlide11 = false;
+let dataJourneyPlaying = false;
 
-// Play the token math animation
-async function playTokenMathAnimation() {
-    if (tokenMathAnimationRunning) return;
-    tokenMathAnimationRunning = true;
+const journeySteps = [
+    { step: 1, tokens: 8050, percent: 4, total: '~8,050' },      // User message
+    { step: 2, tokens: 8150, percent: 4.1, total: '~8,150' },    // AI response
+    { step: 3, tokens: 8150, percent: 4.1, total: '~8,150' },    // Tool call (no extra)
+    { step: 4, tokens: 58150, percent: 29, total: '~58,150' },   // Tool result (+50K)
+    { step: 5, tokens: 58250, percent: 29.1, total: '~58,250' }, // AI response 2
+    { step: 6, tokens: 108250, percent: 54, total: '~108,250' }, // Tool call 2 (+50K again!)
+    { step: 7, tokens: 108350, percent: 54.2, total: '~108,350' } // Done
+];
 
-    const btn = document.getElementById('playTokenMathBtn');
+function playDataJourney() {
+    if (dataJourneyPlaying) return;
+    dataJourneyPlaying = true;
+
+    const slide = document.getElementById('slide-12');
+    if (!slide) return;
+
+    const btn = document.getElementById('playDataJourneyBtn');
+    const chatSteps = slide.querySelectorAll('.chat-step');
+    const contextItems = slide.querySelectorAll('.context-item');
+    const fillBar = document.getElementById('contextJourneyFill');
+    const percentLabel = document.getElementById('contextPercent');
+    const totalLabel = document.getElementById('totalTokens');
+    const warning = document.getElementById('journeyWarning');
+
+    // Disable button
     if (btn) {
-        btn.disabled = true;
         btn.style.opacity = '0.5';
+        btn.style.pointerEvents = 'none';
     }
 
-    // Reset first
-    resetSlide11State();
-    await delay(200);
+    // Reset state
+    resetDataJourney();
 
-    // Phase 1: Animate rows appearing with increasing intensity
-    const rows = document.querySelectorAll('.token-math-row');
-    for (let i = 0; i < rows.length; i++) {
-        const row = rows[i];
-        row.style.opacity = '1';
-        row.style.transform = 'translateX(0)';
+    // Animation delays for each step
+    const delays = [500, 1200, 1900, 2600, 3500, 4200, 5000];
 
-        // Add slight shake to last row
-        if (i === rows.length - 1) {
-            row.style.animation = 'shake 0.5s ease-in-out';
+    journeySteps.forEach((stepData, index) => {
+        setTimeout(() => {
+            // Show chat message
+            const chatEl = slide.querySelector(`.chat-step[data-step="${stepData.step}"]`);
+            if (chatEl) {
+                chatEl.classList.remove('hidden');
+            }
+
+            // Activate context item
+            const contextEl = slide.querySelector(`.context-item[data-step="${stepData.step}"]`);
+            if (contextEl) {
+                contextEl.classList.add('active');
+            }
+
+            // Update progress bar
+            if (fillBar) {
+                fillBar.style.width = `${stepData.percent}%`;
+            }
+
+            // Update labels
+            if (percentLabel) {
+                percentLabel.textContent = `${stepData.percent}%`;
+            }
+            if (totalLabel) {
+                totalLabel.textContent = stepData.total;
+            }
+
+        }, delays[index]);
+    });
+
+    // Show warning at the end
+    setTimeout(() => {
+        if (warning) {
+            warning.classList.add('show');
         }
 
-        await delay(400);
-    }
-
-    await delay(300);
-
-    // Phase 2: Show warning banner
-    const warning = document.querySelector('.token-math-warning');
-    if (warning) {
-        warning.style.opacity = '1';
-        warning.style.transform = 'translateY(0)';
-        warning.style.animation = 'pulse-border 2s ease-in-out infinite';
-    }
-
-    await delay(400);
-
-    // Phase 3: Show impact cards
-    const impactCards = document.querySelectorAll('.token-impact-card');
-    for (let i = 0; i < impactCards.length; i++) {
-        const card = impactCards[i];
-        card.style.opacity = '1';
-        card.style.transform = 'translateY(0)';
-        await delay(150);
-    }
-
-    // Re-enable button
-    if (btn) {
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        const btnText = btn.querySelector('span');
-        if (btnText) btnText.textContent = 'Replay';
-    }
-
-    tokenMathAnimationRunning = false;
+        // Re-enable button
+        if (btn) {
+            btn.style.opacity = '1';
+            btn.style.pointerEvents = 'auto';
+        }
+        dataJourneyPlaying = false;
+    }, 5800);
 }
 
-// Reset slide state
-function resetSlide11State() {
-    // Reset rows
-    const rows = document.querySelectorAll('.token-math-row');
-    rows.forEach(row => {
-        row.style.opacity = '0';
-        row.style.transform = 'translateX(-20px)';
-        row.style.animation = 'none';
+function resetDataJourney() {
+    const slide = document.getElementById('slide-12');
+    if (!slide) return;
+
+    const chatSteps = slide.querySelectorAll('.chat-step');
+    const contextItems = slide.querySelectorAll('.context-item');
+    const fillBar = document.getElementById('contextJourneyFill');
+    const percentLabel = document.getElementById('contextPercent');
+    const totalLabel = document.getElementById('totalTokens');
+    const warning = document.getElementById('journeyWarning');
+
+    // Hide all chat messages except user message
+    chatSteps.forEach(el => {
+        if (el.dataset.step !== '1') {
+            el.classList.add('hidden');
+        }
     });
 
-    // Reset warning
-    const warning = document.querySelector('.token-math-warning');
-    if (warning) {
-        warning.style.opacity = '0';
-        warning.style.transform = 'translateY(20px)';
-        warning.style.animation = 'none';
-    }
-
-    // Reset impact cards
-    const impactCards = document.querySelectorAll('.token-impact-card');
-    impactCards.forEach(card => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
+    // Reset context items
+    contextItems.forEach(el => {
+        if (el.dataset.step !== '0') {
+            el.classList.remove('active');
+        }
     });
 
-    // Reset button
-    const btn = document.getElementById('playTokenMathBtn');
-    if (btn) {
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        const btnText = btn.querySelector('span');
-        if (btnText) btnText.textContent = 'Calculate';
-    }
+    // Reset bar
+    if (fillBar) fillBar.style.width = '4%';
+    if (percentLabel) percentLabel.textContent = '4%';
+    if (totalLabel) totalLabel.textContent = '~8,000';
+    if (warning) warning.classList.remove('show');
 }
 
-// Initialize observer for slide 11
-function initSlide11Observer() {
-    const slide11 = document.getElementById('slide-11');
-    if (!slide11) return;
+function showFinalState() {
+    const slide = document.getElementById('slide-12');
+    if (!slide) return;
+
+    const chatSteps = slide.querySelectorAll('.chat-step');
+    const contextItems = slide.querySelectorAll('.context-item');
+    const fillBar = document.getElementById('contextJourneyFill');
+    const percentLabel = document.getElementById('contextPercent');
+    const totalLabel = document.getElementById('totalTokens');
+    const warning = document.getElementById('journeyWarning');
+
+    // Show all chat messages
+    chatSteps.forEach(el => el.classList.remove('hidden'));
+
+    // Activate all context items
+    contextItems.forEach(el => el.classList.add('active'));
+
+    // Set final values
+    if (fillBar) fillBar.style.width = '54%';
+    if (percentLabel) percentLabel.textContent = '54%';
+    if (totalLabel) totalLabel.textContent = '~108,350';
+    if (warning) warning.classList.add('show');
+
+    dataJourneyPlaying = false;
+}
+
+// Initialize observer for slide 12
+function initSlide12Observer() {
+    const slide12 = document.getElementById('slide-12');
+    if (!slide12) return;
 
     const observer = new MutationObserver((mutations) => {
-        if (slide11.classList.contains('active')) {
-            if (!hasStartedSlide11) {
-                resetSlide11State();
-                hasStartedSlide11 = true;
-            }
-        } else {
-            hasStartedSlide11 = false;
-            tokenMathAnimationRunning = false;
+        if (slide12.classList.contains('active')) {
+            showFinalState();
         }
     });
 
-    observer.observe(slide11, {
+    observer.observe(slide12, {
         attributes: true,
         attributeFilter: ['class']
     });
 }
 
-// Add pulse border animation
-const pulseBorderStyle = document.createElement('style');
-pulseBorderStyle.textContent = `
-    @keyframes pulse-border {
-        0%, 100% {
-            border-color: rgba(255, 69, 58, 0.3);
-            box-shadow: 0 0 20px rgba(255, 69, 58, 0.1);
-        }
-        50% {
-            border-color: rgba(255, 69, 58, 0.6);
-            box-shadow: 0 0 40px rgba(255, 69, 58, 0.3);
-        }
-    }
-`;
-document.head.appendChild(pulseBorderStyle);
+// Initialize on load
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(showFinalState, 500);
+});

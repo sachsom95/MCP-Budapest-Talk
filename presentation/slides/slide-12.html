@@ -1,82 +1,221 @@
-<!-- Slide 11: A Simple Task -->
-<div class="slide" id="slide-11">
-    <div class="absolute top-24 left-8">
-        <span class="px-3 py-1 rounded-full bg-ios-purple/20 border border-ios-purple/30 text-ios-purple text-xs font-medium">
-            Problem #2: Tool Results
+<!-- Slide 12: The Data Journey - Interactive -->
+<div class="slide" id="slide-12" style="justify-content: flex-start; padding-top: 100px;">
+    <div class="mb-3">
+        <span class="px-3 py-1 rounded-full bg-ios-red/20 border border-ios-red/30 text-ios-red text-xs font-medium">
+            Problem #2: The Data Journey
         </span>
     </div>
 
-    <h2 class="text-4xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent mb-4">
-        A Simple Task
-    </h2>
-    <p class="text-xl text-secondary mb-12">Let's see what happens when we ask the AI to help</p>
+    <div class="flex items-center gap-4 mb-1">
+        <h2 class="text-3xl font-bold bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent">
+            Watch the Context Fill Up
+        </h2>
+        <button onclick="playDataJourney()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-ios-blue/30 border border-ios-blue/50 text-ios-blue text-sm font-medium hover:bg-ios-blue/40 transition-all" id="playDataJourneyBtn">
+            <i class="ph ph-play-circle text-lg"></i>
+            <span>Replay</span>
+        </button>
+    </div>
+    <p class="text-base text-secondary mb-4">The same data flows through context TWICE</p>
 
-    <div class="w-full max-w-5xl">
-        <!-- User Request -->
-        <div class="glass-card p-6 mb-8">
-            <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-ios-blue/20 flex items-center justify-center">
-                    <i class="ph ph-user text-3xl text-ios-blue"></i>
-                </div>
-                <div class="flex-1">
-                    <p class="text-sm text-tertiary mb-1">User Request:</p>
-                    <p class="text-2xl text-white font-medium">"Move my meeting transcript to Salesforce"</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Visual Flow -->
-        <div class="flex items-center justify-center gap-6 mb-8">
-            <!-- Google Drive -->
-            <div class="glass-card p-6 text-center">
-                <div class="w-20 h-20 rounded-2xl bg-ios-blue/20 flex items-center justify-center mx-auto mb-4 border border-ios-blue/30">
-                    <i class="ph ph-google-drive-logo text-4xl text-ios-blue"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white mb-2">Google Drive</h3>
-                <div class="p-3 rounded-xl bg-black/40 border border-white/10">
-                    <p class="text-sm text-secondary">Meeting Transcript</p>
-                    <p class="text-2xl font-bold text-ios-green font-mono mt-1">50,000</p>
-                    <p class="text-xs text-tertiary">tokens</p>
-                </div>
+    <div class="grid grid-cols-2 gap-6 w-full max-w-6xl">
+        <!-- Left: Chat Interface -->
+        <div class="glass-card p-4 border border-ios-blue/30">
+            <div class="flex items-center gap-2 mb-3 pb-2 border-b border-white/10">
+                <i class="ph ph-chat-circle text-ios-blue"></i>
+                <span class="text-white font-medium text-sm">Chat Interface</span>
             </div>
 
-            <!-- Arrow -->
-            <div class="flex flex-col items-center">
-                <div class="text-tertiary text-sm mb-2">AI processes this</div>
-                <div class="flex items-center gap-2">
-                    <div class="w-24 h-1 bg-gradient-to-r from-ios-blue to-ios-purple rounded-full"></div>
-                    <i class="ph ph-arrow-right text-3xl text-ios-purple"></i>
-                    <div class="w-24 h-1 bg-gradient-to-r from-ios-purple to-ios-orange rounded-full"></div>
-                </div>
-                <div class="text-tertiary text-sm mt-2">through context window</div>
-            </div>
-
-            <!-- Salesforce -->
-            <div class="glass-card p-6 text-center">
-                <div class="w-20 h-20 rounded-2xl bg-ios-purple/20 flex items-center justify-center mx-auto mb-4 border border-ios-purple/30">
-                    <i class="ph ph-cloud text-4xl text-ios-purple"></i>
-                </div>
-                <h3 class="text-lg font-bold text-white mb-2">Salesforce</h3>
-                <div class="p-3 rounded-xl bg-black/40 border border-white/10">
-                    <p class="text-sm text-secondary">Update Record</p>
-                    <p class="text-lg font-medium text-ios-purple mt-1">Notes Field</p>
-                    <p class="text-xs text-tertiary">with transcript</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Question -->
-        <div class="text-center">
-            <div class="inline-block glass-card p-6">
-                <div class="flex items-center gap-4">
-                    <i class="ph ph-question text-3xl text-ios-orange"></i>
-                    <div class="text-left">
-                        <p class="text-white font-semibold text-lg">Simple, right?</p>
-                        <p class="text-secondary">But watch what happens to the context window...</p>
+            <div class="space-y-3 min-h-[320px]" id="chatMessages">
+                <!-- User Message -->
+                <div class="chat-step flex justify-end" data-step="1">
+                    <div class="max-w-[85%] p-3 rounded-2xl rounded-br-sm bg-ios-blue text-white text-sm">
+                        Get my transcript from Drive and send to Salesforce
                     </div>
-                    <i class="ph ph-arrow-right text-2xl text-ios-orange animate-pulse"></i>
+                </div>
+
+                <!-- AI Response 1 -->
+                <div class="chat-step hidden" data-step="2">
+                    <div class="max-w-[85%] p-3 rounded-2xl rounded-bl-sm bg-white/10 text-white text-sm">
+                        I'll fetch the transcript from Google Drive...
+                    </div>
+                </div>
+
+                <!-- Tool Call 1 -->
+                <div class="chat-step hidden" data-step="3">
+                    <div class="p-2 rounded-lg bg-ios-orange/20 border border-ios-orange/30 font-mono text-xs">
+                        <div class="flex items-center gap-2 text-ios-orange mb-1">
+                            <i class="ph ph-function"></i>
+                            <span>gdrive.getDocument()</span>
+                        </div>
+                        <div class="text-tertiary pl-5">documentId: "abc123..."</div>
+                    </div>
+                </div>
+
+                <!-- Tool Result -->
+                <div class="chat-step hidden" data-step="4">
+                    <div class="p-2 rounded-lg bg-ios-green/20 border border-ios-green/30">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-ios-green text-xs flex items-center gap-1">
+                                <i class="ph ph-check-circle"></i> Result
+                            </span>
+                            <span class="text-ios-red font-mono text-xs font-bold">+50,000 tokens</span>
+                        </div>
+                        <div class="text-white/60 text-xs font-mono truncate">
+                            "Meeting started at 9:00 AM. John: Let's discuss..."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Response 2 -->
+                <div class="chat-step hidden" data-step="5">
+                    <div class="max-w-[85%] p-3 rounded-2xl rounded-bl-sm bg-white/10 text-white text-sm">
+                        Now I'll send it to Salesforce...
+                    </div>
+                </div>
+
+                <!-- Tool Call 2 -->
+                <div class="chat-step hidden" data-step="6">
+                    <div class="p-2 rounded-lg bg-ios-purple/20 border border-ios-purple/30 font-mono text-xs">
+                        <div class="flex items-center gap-2 text-ios-purple mb-1">
+                            <i class="ph ph-function"></i>
+                            <span>salesforce.updateRecord()</span>
+                        </div>
+                        <div class="text-tertiary pl-5">data: { Notes: "<span class="text-ios-red">entire transcript...</span>" }</div>
+                        <div class="mt-1 text-ios-red font-bold text-xs">
+                            ⚠️ Same 50K tokens written AGAIN!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Done -->
+                <div class="chat-step hidden" data-step="7">
+                    <div class="max-w-[85%] p-3 rounded-2xl rounded-bl-sm bg-white/10 text-white text-sm">
+                        Done! Updated the Salesforce record.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Context Window -->
+        <div class="glass-card p-4 border border-ios-orange/30">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <i class="ph ph-brain text-ios-orange"></i>
+                    <span class="text-white font-medium text-sm">Context Window</span>
+                </div>
+                <span class="text-tertiary text-xs font-mono">200K capacity</span>
+            </div>
+
+            <!-- Context Bar -->
+            <div class="relative h-8 rounded-lg bg-black/40 border border-white/10 overflow-hidden mb-3">
+                <div class="context-journey-fill absolute inset-y-0 left-0 bg-gradient-to-r from-ios-orange to-ios-red rounded-lg transition-all duration-700 ease-out"
+                     id="contextJourneyFill" style="width: 4%;">
+                </div>
+                <div class="absolute inset-0 flex items-center justify-end px-3">
+                    <span class="text-white font-mono text-sm font-bold" id="contextPercent">4%</span>
+                </div>
+            </div>
+
+            <!-- Context Breakdown -->
+            <div class="space-y-2" id="contextBreakdown">
+                <!-- System + Tools (always shown) -->
+                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-purple/20 border border-ios-purple/30" data-step="0">
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-gear text-ios-purple text-sm"></i>
+                        <span class="text-white/80 text-xs">System + Tool Definitions</span>
+                    </div>
+                    <span class="text-ios-purple font-mono text-xs">~8,000</span>
+                </div>
+
+                <!-- User Message -->
+                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-blue/20 border border-ios-blue/30 opacity-30" data-step="1">
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-user text-ios-blue text-sm"></i>
+                        <span class="text-white/80 text-xs">User message</span>
+                    </div>
+                    <span class="text-ios-blue font-mono text-xs">~50</span>
+                </div>
+
+                <!-- AI Response -->
+                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-white/10 border border-white/20 opacity-30" data-step="2">
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-robot text-white/60 text-sm"></i>
+                        <span class="text-white/80 text-xs">AI response</span>
+                    </div>
+                    <span class="text-white/60 font-mono text-xs">~100</span>
+                </div>
+
+                <!-- Tool Result (BIG) -->
+                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-green/20 border border-ios-green/30 opacity-30" data-step="4">
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-file-text text-ios-green text-sm"></i>
+                        <span class="text-white/80 text-xs">Tool result (transcript)</span>
+                    </div>
+                    <span class="text-ios-green font-mono text-xs font-bold">+50,000</span>
+                </div>
+
+                <!-- Tool Call with data (BIG) -->
+                <div class="context-item flex items-center justify-between p-2 rounded-lg bg-ios-red/20 border border-ios-red/30 opacity-30" data-step="6">
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-warning text-ios-red text-sm"></i>
+                        <span class="text-white/80 text-xs">Tool call (same data!)</span>
+                    </div>
+                    <span class="text-ios-red font-mono text-xs font-bold">+50,000</span>
+                </div>
+            </div>
+
+            <!-- Total -->
+            <div class="mt-3 pt-3 border-t border-white/10">
+                <div class="flex items-center justify-between">
+                    <span class="text-white font-medium">Total Context Used:</span>
+                    <span class="text-ios-red font-mono font-bold text-xl" id="totalTokens">~8,150</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warning Banner -->
+    <div class="journey-warning mt-4 p-3 rounded-xl bg-gradient-to-r from-ios-red/20 via-ios-orange/20 to-ios-red/20 border border-ios-red/30 w-full max-w-6xl opacity-0 transition-all duration-500" id="journeyWarning">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="ph ph-warning-octagon text-2xl text-ios-red"></i>
+                <div>
+                    <p class="text-white font-bold">Same data processed TWICE = 100,000+ tokens!</p>
+                    <p class="text-sm text-secondary">54% of context consumed for one simple copy operation</p>
+                </div>
+            </div>
+            <div class="flex gap-4 text-center">
+                <div>
+                    <p class="text-ios-green font-bold text-lg">~$0.30</p>
+                    <p class="text-xs text-tertiary">cost</p>
+                </div>
+                <div>
+                    <p class="text-ios-orange font-bold text-lg">5-10s</p>
+                    <p class="text-xs text-tertiary">latency</p>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+.chat-step {
+    transition: all 0.3s ease;
+}
+.chat-step.hidden {
+    display: none;
+}
+.context-item {
+    transition: all 0.3s ease;
+}
+.context-item.active {
+    opacity: 1 !important;
+    transform: scale(1.02);
+}
+.journey-warning.show {
+    opacity: 1 !important;
+}
+.context-journey-fill {
+    box-shadow: 0 0 15px rgba(255, 69, 58, 0.4);
+}
+</style>
