@@ -11,115 +11,80 @@
     </h2>
 
     <div class="grid grid-cols-2 gap-12 w-full max-w-6xl">
-        <!-- Left: Single MCP Server -->
+        <!-- Left: Dynamic Tool Display -->
         <div class="flex flex-col justify-center">
             <div class="glass-card p-6">
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="w-12 h-12 rounded-xl bg-ios-blue/20 flex items-center justify-center border border-ios-blue/30">
-                        <i class="ph ph-google-drive-logo text-2xl text-ios-blue"></i>
+                <!-- Server Header - Dynamic -->
+                <div class="flex items-center gap-4 mb-6" id="serverHeader">
+                    <div class="w-12 h-12 rounded-xl bg-ios-blue/20 flex items-center justify-center border border-ios-blue/30" id="serverIcon">
+                        <i class="ph ph-google-drive-logo text-2xl text-ios-blue" id="serverIconInner"></i>
                     </div>
                     <div>
-                        <h3 class="text-xl font-bold text-white">Google Drive MCP Server</h3>
-                        <p class="text-sm text-tertiary">A typical MCP server</p>
+                        <h3 class="text-xl font-bold text-white" id="serverName">Google Drive MCP Server</h3>
+                        <p class="text-sm text-tertiary">Click a service to see its tools</p>
                     </div>
                 </div>
 
-                <!-- Tool Grid -->
-                <div class="grid grid-cols-2 gap-2 mb-4">
-                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
-                        <i class="ph ph-file text-ios-blue text-sm"></i>
-                        <span class="text-xs text-secondary font-mono">getDocument</span>
-                    </div>
-                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
-                        <i class="ph ph-magnifying-glass text-ios-blue text-sm"></i>
-                        <span class="text-xs text-secondary font-mono">searchFiles</span>
-                    </div>
-                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
-                        <i class="ph ph-plus text-ios-blue text-sm"></i>
-                        <span class="text-xs text-secondary font-mono">createFile</span>
-                    </div>
-                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
-                        <i class="ph ph-trash text-ios-blue text-sm"></i>
-                        <span class="text-xs text-secondary font-mono">deleteFile</span>
-                    </div>
-                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
-                        <i class="ph ph-share text-ios-blue text-sm"></i>
-                        <span class="text-xs text-secondary font-mono">shareFile</span>
-                    </div>
-                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
-                        <i class="ph ph-lock text-ios-blue text-sm"></i>
-                        <span class="text-xs text-secondary font-mono">getPermissions</span>
-                    </div>
-                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
-                        <i class="ph ph-folder text-ios-blue text-sm"></i>
-                        <span class="text-xs text-secondary font-mono">listFolders</span>
-                    </div>
-                    <div class="tool-item p-2 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
-                        <i class="ph ph-arrows-left-right text-ios-blue text-sm"></i>
-                        <span class="text-xs text-secondary font-mono">moveFile</span>
-                    </div>
+                <!-- Tool Grid - Dynamic -->
+                <div class="grid grid-cols-2 gap-2 mb-4" id="toolGrid">
+                    <!-- Tools will be populated by JS -->
                 </div>
 
-                <div class="text-center p-3 rounded-xl bg-ios-blue/10 border border-ios-blue/20">
-                    <span class="text-ios-blue font-mono text-sm">+ 17 more tools...</span>
+                <!-- More tools indicator -->
+                <div class="text-center p-3 rounded-xl border" id="moreTools">
+                    <span class="font-mono text-sm" id="moreToolsText">+ 17 more tools...</span>
                 </div>
 
+                <!-- Tool count -->
                 <div class="mt-4 text-center">
-                    <span class="text-2xl font-bold text-white">25</span>
+                    <span class="text-2xl font-bold text-white" id="toolCount">25</span>
                     <span class="text-secondary"> tools per server</span>
                 </div>
             </div>
         </div>
 
-        <!-- Right: Multiple Servers -->
+        <!-- Right: Clickable Service List -->
         <div class="flex flex-col justify-center">
             <div class="glass-card p-6">
-                <h3 class="text-xl font-bold text-white mb-4">Connect Multiple Servers...</h3>
+                <h3 class="text-xl font-bold text-white mb-4">Select a Service</h3>
 
-                <!-- Multiple MCP Servers -->
+                <!-- Clickable MCP Servers -->
                 <div class="space-y-3 mb-6">
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                    <button onclick="selectService('gdrive')" class="service-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border-2 border-ios-blue/50 hover:bg-ios-blue/10 transition-all" id="btn-gdrive">
                         <div class="flex items-center gap-3">
                             <i class="ph ph-google-drive-logo text-xl text-ios-blue"></i>
                             <span class="text-white font-medium">Google Drive</span>
                         </div>
                         <span class="text-secondary font-mono text-sm">25 tools</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                    </button>
+                    <button onclick="selectService('salesforce')" class="service-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-ios-purple/10 hover:border-ios-purple/30 transition-all" id="btn-salesforce">
                         <div class="flex items-center gap-3">
                             <i class="ph ph-cloud text-xl text-ios-purple"></i>
                             <span class="text-white font-medium">Salesforce</span>
                         </div>
                         <span class="text-secondary font-mono text-sm">32 tools</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                    </button>
+                    <button onclick="selectService('slack')" class="service-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-ios-green/10 hover:border-ios-green/30 transition-all" id="btn-slack">
                         <div class="flex items-center gap-3">
                             <i class="ph ph-slack-logo text-xl text-ios-green"></i>
                             <span class="text-white font-medium">Slack</span>
                         </div>
                         <span class="text-secondary font-mono text-sm">18 tools</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                    </button>
+                    <button onclick="selectService('github')" class="service-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/30 transition-all" id="btn-github">
                         <div class="flex items-center gap-3">
                             <i class="ph ph-github-logo text-xl text-white"></i>
                             <span class="text-white font-medium">GitHub</span>
                         </div>
                         <span class="text-secondary font-mono text-sm">28 tools</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                    </button>
+                    <button onclick="selectService('postgres')" class="service-btn w-full flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-ios-orange/10 hover:border-ios-orange/30 transition-all" id="btn-postgres">
                         <div class="flex items-center gap-3">
                             <i class="ph ph-database text-xl text-ios-orange"></i>
                             <span class="text-white font-medium">PostgreSQL</span>
                         </div>
                         <span class="text-secondary font-mono text-sm">15 tools</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 border-dashed opacity-60">
-                        <div class="flex items-center gap-3">
-                            <i class="ph ph-dots-three text-xl text-tertiary"></i>
-                            <span class="text-tertiary font-medium">More servers...</span>
-                        </div>
-                        <span class="text-tertiary font-mono text-sm">+ more</span>
-                    </div>
+                    </button>
                 </div>
 
                 <!-- Total -->
@@ -143,11 +108,24 @@
 </div>
 
 <style>
-.tool-item {
+.service-btn {
     transition: all 0.2s ease;
 }
-.tool-item:hover {
-    background: rgba(41, 151, 255, 0.1);
-    border-color: rgba(41, 151, 255, 0.3);
+.service-btn.active {
+    transform: scale(1.02);
+}
+#toolGrid .tool-item {
+    animation: fadeInUp 0.3s ease forwards;
+    opacity: 0;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 </style>

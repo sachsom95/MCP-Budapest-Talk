@@ -1,78 +1,201 @@
-// Slide 11: "Anatomy of a Tool Definition"
-// =========================================
+// Slide 11: "Anatomy of a Tool Definition" - Interactive
+// ======================================================
 
-let toolAnatomyAnimationRunning = false;
-let hasStartedSlide11 = false;
-
-// Play the tool anatomy animation
-async function playToolAnatomyAnimation() {
-    if (toolAnatomyAnimationRunning) return;
-    toolAnatomyAnimationRunning = true;
-
-    const btn = document.getElementById('playToolAnatomyBtn');
-    if (btn) {
-        btn.disabled = true;
-        btn.style.opacity = '0.5';
+// Tool definition data for different services
+const toolDefinitions = {
+    gdrive: {
+        name: "gdrive.getDocument",
+        icon: "ph-google-drive-logo",
+        color: "ios-blue",
+        tokens: "~150 tokens",
+        code: [
+            { type: 'key', text: 'name:', value: '"gdrive.getDocument"', valueColor: 'ios-green' },
+            { type: 'key', text: 'description:', value: '"Retrieves a document' },
+            { type: 'cont', text: '  from Google Drive by its unique' },
+            { type: 'cont', text: '  identifier. Returns full content..."' },
+            { type: 'key', text: 'parameters:', value: '' },
+            { type: 'param', text: '  documentId:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'true', valueColor: 'ios-green' },
+            { type: 'sub', text: '    description:', value: '"The unique ID"' },
+            { type: 'param', text: '  fields:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'false', valueColor: 'ios-red' },
+            { type: 'sub', text: '    description:', value: '"Fields to return"' },
+            { type: 'key', text: 'returns:', value: '"Document object with' },
+            { type: 'cont', text: '  title, body, metadata, sharing..."' }
+        ]
+    },
+    salesforce: {
+        name: "salesforce.updateRecord",
+        icon: "ph-cloud",
+        color: "ios-purple",
+        tokens: "~200 tokens",
+        code: [
+            { type: 'key', text: 'name:', value: '"salesforce.updateRecord"', valueColor: 'ios-green' },
+            { type: 'key', text: 'description:', value: '"Updates a record in' },
+            { type: 'cont', text: '  Salesforce CRM. Supports all' },
+            { type: 'cont', text: '  standard and custom objects..."' },
+            { type: 'key', text: 'parameters:', value: '' },
+            { type: 'param', text: '  objectType:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'true', valueColor: 'ios-green' },
+            { type: 'sub', text: '    enum:', value: '["Account", "Contact", "Lead"...]' },
+            { type: 'param', text: '  recordId:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'true', valueColor: 'ios-green' },
+            { type: 'param', text: '  data:', value: '' },
+            { type: 'sub', text: '    type:', value: 'object', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    description:', value: '"Fields to update"' },
+            { type: 'key', text: 'returns:', value: '"Updated record with ID..."' }
+        ]
+    },
+    slack: {
+        name: "slack.sendMessage",
+        icon: "ph-slack-logo",
+        color: "ios-green",
+        tokens: "~120 tokens",
+        code: [
+            { type: 'key', text: 'name:', value: '"slack.sendMessage"', valueColor: 'ios-green' },
+            { type: 'key', text: 'description:', value: '"Sends a message to a' },
+            { type: 'cont', text: '  Slack channel or direct message."' },
+            { type: 'key', text: 'parameters:', value: '' },
+            { type: 'param', text: '  channel:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'true', valueColor: 'ios-green' },
+            { type: 'sub', text: '    description:', value: '"Channel ID or name"' },
+            { type: 'param', text: '  text:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'true', valueColor: 'ios-green' },
+            { type: 'param', text: '  thread_ts:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'false', valueColor: 'ios-red' },
+            { type: 'key', text: 'returns:', value: '"Message timestamp and ID"' }
+        ]
+    },
+    github: {
+        name: "github.createPullRequest",
+        icon: "ph-github-logo",
+        color: "white",
+        tokens: "~180 tokens",
+        code: [
+            { type: 'key', text: 'name:', value: '"github.createPullRequest"', valueColor: 'ios-green' },
+            { type: 'key', text: 'description:', value: '"Creates a new pull' },
+            { type: 'cont', text: '  request in a GitHub repository."' },
+            { type: 'key', text: 'parameters:', value: '' },
+            { type: 'param', text: '  repo:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'true', valueColor: 'ios-green' },
+            { type: 'sub', text: '    description:', value: '"owner/repo format"' },
+            { type: 'param', text: '  title:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'true', valueColor: 'ios-green' },
+            { type: 'param', text: '  head:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    description:', value: '"Source branch"' },
+            { type: 'param', text: '  base:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    default:', value: '"main"' },
+            { type: 'key', text: 'returns:', value: '"PR number and URL"' }
+        ]
+    },
+    postgres: {
+        name: "postgres.query",
+        icon: "ph-database",
+        color: "ios-orange",
+        tokens: "~100 tokens",
+        code: [
+            { type: 'key', text: 'name:', value: '"postgres.query"', valueColor: 'ios-green' },
+            { type: 'key', text: 'description:', value: '"Executes a SQL query' },
+            { type: 'cont', text: '  on the PostgreSQL database."' },
+            { type: 'key', text: 'parameters:', value: '' },
+            { type: 'param', text: '  sql:', value: '' },
+            { type: 'sub', text: '    type:', value: 'string', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'true', valueColor: 'ios-green' },
+            { type: 'sub', text: '    description:', value: '"SQL query to execute"' },
+            { type: 'param', text: '  params:', value: '' },
+            { type: 'sub', text: '    type:', value: 'array', valueColor: 'ios-orange' },
+            { type: 'sub', text: '    required:', value: 'false', valueColor: 'ios-red' },
+            { type: 'sub', text: '    description:', value: '"Query parameters"' },
+            { type: 'key', text: 'returns:', value: '"Query results as array"' }
+        ]
     }
+};
 
-    // Reset first
-    resetSlide11State();
-    await delay(200);
+let currentToolDef = 'gdrive';
 
-    // Phase 1: Animate code lines appearing one by one
-    const codeLines = document.querySelectorAll('#slide-11 .tool-code-line');
-    for (let i = 0; i < codeLines.length; i++) {
-        const line = codeLines[i];
-        line.style.opacity = '1';
-        line.style.transform = 'translateX(0)';
-        await delay(80);
-    }
+// Select a tool definition
+function selectToolDef(serviceId) {
+    currentToolDef = serviceId;
+    const def = toolDefinitions[serviceId];
 
-    await delay(400);
-
-    // Phase 2: Show warning
-    const warning = document.querySelector('.tool-anatomy-warning');
-    if (warning) {
-        warning.style.opacity = '1';
-        warning.style.transform = 'translateY(0)';
-        warning.style.animation = 'pulse-glow 2s ease-in-out infinite';
-    }
-
-    // Re-enable button
-    if (btn) {
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        const btnText = btn.querySelector('span');
-        if (btnText) btnText.textContent = 'Replay';
-    }
-
-    toolAnatomyAnimationRunning = false;
-}
-
-// Reset slide state
-function resetSlide11State() {
-    // Reset code lines
-    const codeLines = document.querySelectorAll('#slide-11 .tool-code-line');
-    codeLines.forEach(line => {
-        line.style.opacity = '0';
-        line.style.transform = 'translateX(-10px)';
+    // Update button states
+    document.querySelectorAll('.tool-def-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.style.borderWidth = '1px';
+        btn.style.borderColor = 'rgba(255,255,255,0.1)';
+        btn.style.backgroundColor = 'rgba(255,255,255,0.05)';
+        btn.style.color = 'var(--secondary)';
     });
 
-    // Reset warning
-    const warning = document.querySelector('.tool-anatomy-warning');
-    if (warning) {
-        warning.style.opacity = '0';
-        warning.style.transform = 'translateY(10px)';
-        warning.style.animation = 'none';
+    const activeBtn = document.getElementById(`toolbtn-${serviceId}`);
+    if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.style.borderWidth = '2px';
+        const colorVar = def.color === 'white' ? 'rgba(255,255,255,0.5)' : `var(--${def.color})`;
+        activeBtn.style.borderColor = colorVar;
+        activeBtn.style.backgroundColor = def.color === 'white' ? 'rgba(255,255,255,0.2)' : `var(--${def.color})20`;
+        activeBtn.style.color = def.color === 'white' ? 'white' : `var(--${def.color})`;
     }
 
-    // Reset button
-    const btn = document.getElementById('playToolAnatomyBtn');
-    if (btn) {
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        const btnText = btn.querySelector('span');
-        if (btnText) btnText.textContent = 'Show Definition';
+    // Update icon
+    const toolDefIcon = document.getElementById('toolDefIcon');
+    const toolDefIconInner = document.getElementById('toolDefIconInner');
+    if (toolDefIcon && toolDefIconInner) {
+        toolDefIcon.style.backgroundColor = def.color === 'white' ? 'rgba(255,255,255,0.2)' : `var(--${def.color})20`;
+        toolDefIcon.style.borderColor = def.color === 'white' ? 'rgba(255,255,255,0.3)' : `var(--${def.color})30`;
+        toolDefIconInner.className = `ph ${def.icon} text-xl`;
+        toolDefIconInner.style.color = def.color === 'white' ? 'white' : `var(--${def.color})`;
+    }
+
+    // Update name
+    const toolDefName = document.getElementById('toolDefName');
+    if (toolDefName) {
+        toolDefName.textContent = def.name;
+    }
+
+    // Update token badge
+    const tokenBadge = document.getElementById('tokenBadge');
+    if (tokenBadge) {
+        tokenBadge.textContent = def.tokens;
+    }
+
+    // Update code display with animation
+    const codeDisplay = document.getElementById('codeDisplay');
+    if (codeDisplay) {
+        codeDisplay.innerHTML = '';
+
+        def.code.forEach((line, index) => {
+            const lineDiv = document.createElement('div');
+            lineDiv.className = 'code-line';
+            lineDiv.style.animationDelay = `${index * 0.03}s`;
+
+            let html = '';
+            const textColor = def.color === 'white' ? 'text-white' : `text-${def.color}`;
+
+            if (line.type === 'key') {
+                html = `<span class="text-ios-purple">${line.text}</span> <span class="${line.valueColor ? `text-${line.valueColor}` : 'text-secondary'}">${line.value}</span>`;
+            } else if (line.type === 'cont') {
+                html = `<span class="text-secondary">${line.text}</span>`;
+            } else if (line.type === 'param') {
+                html = `<span class="${textColor}">${line.text}</span>`;
+            } else if (line.type === 'sub') {
+                html = `<span class="text-tertiary">${line.text}</span> <span class="${line.valueColor ? `text-${line.valueColor}` : 'text-secondary'}">${line.value}</span>`;
+            }
+
+            lineDiv.innerHTML = html;
+            codeDisplay.appendChild(lineDiv);
+        });
     }
 }
 
@@ -83,13 +206,7 @@ function initSlide11Observer() {
 
     const observer = new MutationObserver((mutations) => {
         if (slide11.classList.contains('active')) {
-            if (!hasStartedSlide11) {
-                resetSlide11State();
-                hasStartedSlide11 = true;
-            }
-        } else {
-            hasStartedSlide11 = false;
-            toolAnatomyAnimationRunning = false;
+            selectToolDef('gdrive');
         }
     });
 
@@ -99,12 +216,7 @@ function initSlide11Observer() {
     });
 }
 
-// Add pulse glow animation
-const pulseGlowStyle = document.createElement('style');
-pulseGlowStyle.textContent = `
-    @keyframes pulse-glow {
-        0%, 100% { box-shadow: 0 0 20px rgba(255, 159, 10, 0.2); }
-        50% { box-shadow: 0 0 30px rgba(255, 159, 10, 0.4); }
-    }
-`;
-document.head.appendChild(pulseGlowStyle);
+// Initialize on load
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => selectToolDef('gdrive'), 100);
+});
