@@ -14,14 +14,21 @@
     <div class="w-full max-w-5xl">
         <!-- Calculation Table -->
         <div class="glass-card p-3 mb-2">
-            <div class="flex items-center gap-3 mb-2">
-                <div class="w-8 h-8 rounded-lg bg-ios-purple/20 flex items-center justify-center">
-                    <i class="ph ph-calculator text-lg text-ios-purple"></i>
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-ios-purple/20 flex items-center justify-center">
+                        <i class="ph ph-calculator text-lg text-ios-purple"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white">How Fast Does It Add Up?</h3>
+                        <p class="text-xs text-tertiary">Assuming ~150 tokens per tool definition</p>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="text-base font-bold text-white">How Fast Does It Add Up?</h3>
-                    <p class="text-xs text-tertiary">Assuming ~150 tokens per tool definition</p>
-                </div>
+                <!-- Play Button -->
+                <button onclick="playTokenMath()" class="flex items-center gap-1 px-2 py-1 rounded-lg bg-ios-blue/20 border border-ios-blue/30 text-ios-blue text-xs font-medium hover:bg-ios-blue/30 transition-all flex-shrink-0" id="playTokenMathBtn">
+                    <i class="ph ph-play-circle"></i>
+                    <span>Replay</span>
+                </button>
             </div>
 
             <!-- Table -->
@@ -35,46 +42,46 @@
                 </div>
 
                 <!-- Row 1: Single Server -->
-                <div class="token-math-row grid grid-cols-4 gap-4 p-2 rounded-lg bg-ios-blue/10 border border-ios-blue/20">
+                <div class="token-math-row grid grid-cols-4 gap-4 p-2 rounded-lg bg-ios-blue/10 border border-ios-blue/20" data-row="1">
                     <div class="flex items-center gap-2">
                         <div class="w-6 h-6 rounded bg-ios-blue/30 flex items-center justify-center">
                             <i class="ph ph-hard-drive text-ios-blue text-sm"></i>
                         </div>
                         <span class="text-white text-sm font-medium">Single Server</span>
                     </div>
-                    <div class="text-center text-white font-mono">25</div>
+                    <div class="text-center text-white font-mono" data-tools="25">25</div>
                     <div class="text-center text-secondary font-mono text-sm">× 150</div>
-                    <div class="text-right text-ios-blue font-bold font-mono">3,750</div>
+                    <div class="text-right text-ios-blue font-bold font-mono token-total" data-total="3750">3,750</div>
                 </div>
 
                 <!-- Row 2: Three Servers -->
-                <div class="token-math-row grid grid-cols-4 gap-4 p-2 rounded-lg bg-ios-purple/10 border border-ios-purple/20">
+                <div class="token-math-row grid grid-cols-4 gap-4 p-2 rounded-lg bg-ios-purple/10 border border-ios-purple/20" data-row="2">
                     <div class="flex items-center gap-2">
                         <div class="w-6 h-6 rounded bg-ios-purple/30 flex items-center justify-center">
                             <i class="ph ph-stack text-ios-purple text-sm"></i>
                         </div>
                         <span class="text-white text-sm font-medium">Three Servers</span>
                     </div>
-                    <div class="text-center text-white font-mono">75</div>
+                    <div class="text-center text-white font-mono" data-tools="75">75</div>
                     <div class="text-center text-secondary font-mono text-sm">× 150</div>
-                    <div class="text-right text-ios-purple font-bold font-mono">11,250</div>
+                    <div class="text-right text-ios-purple font-bold font-mono token-total" data-total="11250">11,250</div>
                 </div>
 
                 <!-- Row 3: Typical Setup -->
-                <div class="token-math-row grid grid-cols-4 gap-4 p-2 rounded-lg bg-ios-orange/10 border border-ios-orange/20">
+                <div class="token-math-row grid grid-cols-4 gap-4 p-2 rounded-lg bg-ios-orange/10 border border-ios-orange/20" data-row="3">
                     <div class="flex items-center gap-2">
                         <div class="w-6 h-6 rounded bg-ios-orange/30 flex items-center justify-center">
                             <i class="ph ph-buildings text-ios-orange text-sm"></i>
                         </div>
                         <span class="text-white text-sm font-medium">Typical Setup</span>
                     </div>
-                    <div class="text-center text-white font-mono">150</div>
+                    <div class="text-center text-white font-mono" data-tools="150">150</div>
                     <div class="text-center text-secondary font-mono text-sm">× 150</div>
-                    <div class="text-right text-ios-orange font-bold font-mono">22,500</div>
+                    <div class="text-right text-ios-orange font-bold font-mono token-total" data-total="22500">22,500</div>
                 </div>
 
                 <!-- Row 4: Enterprise -->
-                <div class="token-math-row grid grid-cols-4 gap-4 p-2 rounded-lg bg-ios-red/10 border border-ios-red/30 relative overflow-hidden">
+                <div class="token-math-row grid grid-cols-4 gap-4 p-2 rounded-lg bg-ios-red/10 border border-ios-red/30 relative overflow-hidden" data-row="4">
                     <div class="absolute inset-0 bg-gradient-to-r from-ios-red/5 to-transparent"></div>
                     <div class="flex items-center gap-2 relative">
                         <div class="w-6 h-6 rounded bg-ios-red/30 flex items-center justify-center">
@@ -82,15 +89,15 @@
                         </div>
                         <span class="text-white text-sm font-medium">Enterprise</span>
                     </div>
-                    <div class="text-center text-white font-mono relative">500</div>
+                    <div class="text-center text-white font-mono relative" data-tools="500">500</div>
                     <div class="text-center text-secondary font-mono text-sm relative">× 150</div>
-                    <div class="text-right text-ios-red font-bold font-mono text-lg relative">75,000</div>
+                    <div class="text-right text-ios-red font-bold font-mono text-lg relative token-total" data-total="75000">75,000</div>
                 </div>
             </div>
         </div>
 
         <!-- Warning Banner -->
-        <div class="p-3 rounded-xl bg-gradient-to-r from-ios-red/20 via-ios-orange/20 to-ios-red/20 border border-ios-red/30 mb-2">
+        <div class="token-warning p-3 rounded-xl bg-gradient-to-r from-ios-red/20 via-ios-orange/20 to-ios-red/20 border border-ios-red/30 mb-2" data-row="5">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-ios-red/30 flex items-center justify-center">
@@ -102,14 +109,14 @@
                     </div>
                 </div>
                 <div class="text-right">
-                    <p class="text-2xl font-bold text-ios-red">37.5%</p>
+                    <p class="text-2xl font-bold text-ios-red" id="percentDisplay">37.5%</p>
                     <p class="text-xs text-secondary">of 200K context</p>
                 </div>
             </div>
         </div>
 
         <!-- Impact Cards -->
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-3 gap-2 token-impacts" data-row="6">
             <div class="glass-card p-2 text-center">
                 <i class="ph ph-currency-dollar text-2xl text-ios-green mb-1"></i>
                 <p class="text-white text-sm font-bold">Higher Costs</p>
@@ -128,3 +135,24 @@
         </div>
     </div>
 </div>
+
+<style>
+.token-math-row, .token-warning, .token-impacts {
+    transition: all 0.4s ease;
+}
+.token-math-row.hidden-row, .token-warning.hidden-row, .token-impacts.hidden-row {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+.token-math-row.show-row, .token-warning.show-row, .token-impacts.show-row {
+    opacity: 1;
+    transform: translateX(0);
+}
+.token-total.counting {
+    animation: pulse 0.3s ease;
+}
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+</style>
