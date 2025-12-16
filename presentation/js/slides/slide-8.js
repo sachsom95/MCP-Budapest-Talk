@@ -1,4 +1,4 @@
-// Slide 11: "Anatomy of a Tool Definition" - Interactive
+// Slide 8: "Anatomy of a Tool Definition" - Interactive
 // ======================================================
 
 // Tool definition data for different services
@@ -199,18 +199,18 @@ function selectToolDef(serviceId) {
     }
 }
 
-// Initialize observer for slide 11
-function initSlide11Observer() {
-    const slide11 = document.getElementById('slide-11');
-    if (!slide11) return;
+// Initialize observer for slide 8
+function initSlide8Observer() {
+    const slide8 = document.getElementById('slide-8');
+    if (!slide8) return;
 
     const observer = new MutationObserver((mutations) => {
-        if (slide11.classList.contains('active')) {
+        if (slide8.classList.contains('active')) {
             selectToolDef('gdrive');
         }
     });
 
-    observer.observe(slide11, {
+    observer.observe(slide8, {
         attributes: true,
         attributeFilter: ['class']
     });
