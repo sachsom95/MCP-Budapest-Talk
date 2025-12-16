@@ -1,19 +1,30 @@
-// Slide 10: "The Token Math" - Animated Reveal
-// ==============================================
+// Slide 10: "Watch It Add Up" - Context Window Fill Bar Animation
+// ================================================================
 
-let tokenMathPlaying = false;
+let contextFillPlaying = false;
 
-function playTokenMath() {
-    if (tokenMathPlaying) return;
-    tokenMathPlaying = true;
+const mcpServers = [
+    { name: 'GitHub', tokens: 3750, color: 'ios-blue' },
+    { name: 'Slack', tokens: 4500, color: 'ios-purple' },
+    { name: 'Salesforce', tokens: 6750, color: 'ios-green' },
+    { name: '+47 more', tokens: 60000, color: 'ios-red' }
+];
+
+const maxTokens = 200000;
+
+function playContextFill() {
+    if (contextFillPlaying) return;
+    contextFillPlaying = true;
 
     const slide = document.getElementById('slide-10');
     if (!slide) return;
 
-    const rows = slide.querySelectorAll('.token-math-row');
-    const warning = slide.querySelector('.token-warning');
-    const impacts = slide.querySelector('.token-impacts');
-    const btn = document.getElementById('playTokenMathBtn');
+    const fillBar = document.getElementById('contextFill');
+    const tokenCount = document.getElementById('tokenCount');
+    const percentUsed = document.getElementById('percentUsed');
+    const warning = document.getElementById('contextWarning');
+    const btn = document.getElementById('playContextFillBtn');
+    const serverCards = slide.querySelectorAll('.mcp-server-card');
 
     // Disable button during animation
     if (btn) {
@@ -21,52 +32,48 @@ function playTokenMath() {
         btn.style.pointerEvents = 'none';
     }
 
-    // Hide all elements first
-    rows.forEach(row => {
-        row.classList.add('hidden-row');
-        row.classList.remove('show-row');
-        const total = row.querySelector('.token-total');
-        if (total) total.textContent = '0';
-    });
-    if (warning) {
-        warning.classList.add('hidden-row');
-        warning.classList.remove('show-row');
-    }
-    if (impacts) {
-        impacts.classList.add('hidden-row');
-        impacts.classList.remove('show-row');
-    }
+    // Reset state
+    if (fillBar) fillBar.style.width = '0%';
+    if (tokenCount) tokenCount.textContent = '0';
+    if (percentUsed) percentUsed.textContent = '0%';
+    if (warning) warning.classList.remove('show');
+    serverCards.forEach(card => card.classList.remove('active'));
 
-    // Animate rows one by one
-    const totals = [3750, 11250, 22500, 75000];
-    const delays = [300, 800, 1300, 1800, 2500, 3000];
+    let runningTotal = 0;
+    const delays = [400, 900, 1400, 2000];
 
-    rows.forEach((row, index) => {
+    mcpServers.forEach((server, index) => {
         setTimeout(() => {
-            row.classList.remove('hidden-row');
-            row.classList.add('show-row');
+            runningTotal += server.tokens;
+            const percent = (runningTotal / maxTokens) * 100;
 
-            // Animate the total counting up
-            const totalEl = row.querySelector('.token-total');
-            if (totalEl) {
-                animateNumber(totalEl, 0, totals[index], 400);
+            // Animate fill bar
+            if (fillBar) {
+                fillBar.style.width = `${percent}%`;
             }
+
+            // Animate token count
+            if (tokenCount) {
+                animateTokenCount(tokenCount, runningTotal - server.tokens, runningTotal, 400);
+            }
+
+            // Update percentage
+            if (percentUsed) {
+                percentUsed.textContent = `${percent.toFixed(1)}%`;
+            }
+
+            // Highlight server card
+            if (serverCards[index]) {
+                serverCards[index].classList.add('active');
+            }
+
         }, delays[index]);
     });
 
-    // Show warning banner
+    // Show warning banner after all servers
     setTimeout(() => {
         if (warning) {
-            warning.classList.remove('hidden-row');
-            warning.classList.add('show-row');
-        }
-    }, delays[4]);
-
-    // Show impact cards
-    setTimeout(() => {
-        if (impacts) {
-            impacts.classList.remove('hidden-row');
-            impacts.classList.add('show-row');
+            warning.classList.add('show');
         }
 
         // Re-enable button
@@ -74,13 +81,12 @@ function playTokenMath() {
             btn.style.opacity = '1';
             btn.style.pointerEvents = 'auto';
         }
-        tokenMathPlaying = false;
-    }, delays[5]);
+        contextFillPlaying = false;
+    }, 2800);
 }
 
-function animateNumber(element, start, end, duration) {
+function animateTokenCount(element, start, end, duration) {
     const startTime = performance.now();
-    element.classList.add('counting');
 
     function update(currentTime) {
         const elapsed = currentTime - startTime;
@@ -94,12 +100,33 @@ function animateNumber(element, start, end, duration) {
 
         if (progress < 1) {
             requestAnimationFrame(update);
-        } else {
-            element.classList.remove('counting');
         }
     }
 
     requestAnimationFrame(update);
+}
+
+function resetContextFill() {
+    const slide = document.getElementById('slide-10');
+    if (!slide) return;
+
+    const fillBar = document.getElementById('contextFill');
+    const tokenCount = document.getElementById('tokenCount');
+    const percentUsed = document.getElementById('percentUsed');
+    const warning = document.getElementById('contextWarning');
+    const serverCards = slide.querySelectorAll('.mcp-server-card');
+
+    // Set to final state
+    const totalTokens = mcpServers.reduce((sum, s) => sum + s.tokens, 0);
+    const percent = (totalTokens / maxTokens) * 100;
+
+    if (fillBar) fillBar.style.width = `${percent}%`;
+    if (tokenCount) tokenCount.textContent = totalTokens.toLocaleString();
+    if (percentUsed) percentUsed.textContent = `${percent.toFixed(1)}%`;
+    if (warning) warning.classList.add('show');
+    serverCards.forEach(card => card.classList.add('active'));
+
+    contextFillPlaying = false;
 }
 
 // Initialize observer for slide 10
@@ -109,8 +136,7 @@ function initSlide10Observer() {
 
     const observer = new MutationObserver((mutations) => {
         if (slide10.classList.contains('active')) {
-            // Reset to initial state when slide becomes active
-            resetTokenMath();
+            resetContextFill();
         }
     });
 
@@ -120,36 +146,7 @@ function initSlide10Observer() {
     });
 }
 
-function resetTokenMath() {
-    const slide = document.getElementById('slide-10');
-    if (!slide) return;
-
-    const rows = slide.querySelectorAll('.token-math-row');
-    const warning = slide.querySelector('.token-warning');
-    const impacts = slide.querySelector('.token-impacts');
-
-    // Show all elements in final state
-    rows.forEach((row, index) => {
-        row.classList.remove('hidden-row');
-        row.classList.add('show-row');
-        const totals = [3750, 11250, 22500, 75000];
-        const totalEl = row.querySelector('.token-total');
-        if (totalEl) totalEl.textContent = totals[index].toLocaleString();
-    });
-
-    if (warning) {
-        warning.classList.remove('hidden-row');
-        warning.classList.add('show-row');
-    }
-    if (impacts) {
-        impacts.classList.remove('hidden-row');
-        impacts.classList.add('show-row');
-    }
-
-    tokenMathPlaying = false;
-}
-
 // Initialize on load
 document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(resetTokenMath, 500);
+    setTimeout(resetContextFill, 500);
 });

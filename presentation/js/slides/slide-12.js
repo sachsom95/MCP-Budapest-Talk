@@ -1,8 +1,8 @@
-// Slide 12: "The Token Math"
+// Slide 11: "A Simple Task"
 // ============================
 
 let tokenMathAnimationRunning = false;
-let hasStartedSlide12 = false;
+let hasStartedSlide11 = false;
 
 // Play the token math animation
 async function playTokenMathAnimation() {
@@ -16,7 +16,7 @@ async function playTokenMathAnimation() {
     }
 
     // Reset first
-    resetSlide12State();
+    resetSlide11State();
     await delay(200);
 
     // Phase 1: Animate rows appearing with increasing intensity
@@ -67,7 +67,7 @@ async function playTokenMathAnimation() {
 }
 
 // Reset slide state
-function resetSlide12State() {
+function resetSlide11State() {
     // Reset rows
     const rows = document.querySelectorAll('.token-math-row');
     rows.forEach(row => {
@@ -101,24 +101,24 @@ function resetSlide12State() {
     }
 }
 
-// Initialize observer for slide 12
-function initSlide12Observer() {
-    const slide12 = document.getElementById('slide-12');
-    if (!slide12) return;
+// Initialize observer for slide 11
+function initSlide11Observer() {
+    const slide11 = document.getElementById('slide-11');
+    if (!slide11) return;
 
     const observer = new MutationObserver((mutations) => {
-        if (slide12.classList.contains('active')) {
-            if (!hasStartedSlide12) {
-                resetSlide12State();
-                hasStartedSlide12 = true;
+        if (slide11.classList.contains('active')) {
+            if (!hasStartedSlide11) {
+                resetSlide11State();
+                hasStartedSlide11 = true;
             }
         } else {
-            hasStartedSlide12 = false;
+            hasStartedSlide11 = false;
             tokenMathAnimationRunning = false;
         }
     });
 
-    observer.observe(slide12, {
+    observer.observe(slide11, {
         attributes: true,
         attributeFilter: ['class']
     });
